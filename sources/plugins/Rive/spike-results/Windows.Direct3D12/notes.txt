@@ -1,0 +1,13 @@
+circle_clips: 266.57422x225.79297, state machine False, mode rasterOrdering (preferred rasterOrdering, supported 0x13), target direct 1, record 233.2 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Microsoft Basic Render Driver
+off_road_car: 1000x1000, state machine False, mode rasterOrdering (preferred rasterOrdering, supported 0x13), target direct 1, record 428.6 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Microsoft Basic Render Driver
+juice: 1080x1080, state machine False, mode rasterOrdering (preferred rasterOrdering, supported 0x13), target direct 1, record 257.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Microsoft Basic Render Driver
+new_text: 500x500, state machine True, mode rasterOrdering (preferred rasterOrdering, supported 0x13), target direct 1, record 547.0 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Microsoft Basic Render Driver
+text_feather_falloff: 500x500, state machine True, mode rasterOrdering (preferred rasterOrdering, supported 0x13), target direct 1, record 372.0 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Microsoft Basic Render Driver
+feather_render_test: 800x200, state machine True, mode rasterOrdering (preferred rasterOrdering, supported 0x13), target direct 1, record 239.7 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Microsoft Basic Render Driver
+click_event: 500x500, state machine True, mode rasterOrdering (preferred rasterOrdering, supported 0x13), target direct 1, record 414.3 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Microsoft Basic Render Driver
+electrified_button_simple: 500x500, state machine True, mode rasterOrdering (preferred rasterOrdering, supported 0x13), target direct 1, record 454.4 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Microsoft Basic Render Driver
+still frames: settled after 60 advances, stays settled True, pointer hit 1, woke up True, 262144 pixels changed
+pattern texture: opaque #FF3080C0, half-transparent #80804000, disc edge #80804000
+colours (back buffer sRGB True): opaque expected #FF3080C0, gamma #FF2040A0, linear #FF3080C0; half-transparent gamma #FF2040A0 expected #FF906050; linear #FF824E74 expected (sampler) #FF824E74, (right) #FFBD6674
+Microsoft Basic Render Driver: unordered access False, mode rasterOrdering (supported 0x13), target direct 0, draw and wait median 31.1 ms, 0 pixels differ from the target with unordered access by more than 12
+Microsoft Basic Render Driver: unordered access True, mode rasterOrdering (supported 0x13), target direct 1, draw and wait median 31.3 ms, 0 pixels differ from the target with unordered access by more than 12

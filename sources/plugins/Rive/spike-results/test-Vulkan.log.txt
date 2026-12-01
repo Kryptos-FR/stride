@@ -1,9 +1,9 @@
 Test run for D:\a\stride\stride\bin\Tests\Stride.Rive.Spike.Tests\Windows-Vulkan\Debug\Stride.Rive.Spike.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
-[xUnit.net 00:00:00.14]   Discovering: Stride.Rive.Spike.Tests
-[xUnit.net 00:00:00.53]   Discovered:  Stride.Rive.Spike.Tests
-[xUnit.net 00:00:00.57]   Starting:    Stride.Rive.Spike.Tests
+[xUnit.net 00:00:00.40]   Discovering: Stride.Rive.Spike.Tests
+[xUnit.net 00:00:01.13]   Discovered:  Stride.Rive.Spike.Tests
+[xUnit.net 00:00:01.18]   Starting:    Stride.Rive.Spike.Tests
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: Vulkan validation layer enabled for debug instance
 [GraphicsDevice]: Info: Vulkan validation layer enabled for debug instance
@@ -39,8 +39,76 @@ A total of 1 test files matched the specified pattern.
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=152MB, private=88MB, GC=12MB
-vulkan usage 0x80 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 1, draw and wait 63.3 ms, 0 pixels differ from the plain target by more than 12
+[GameTester]: Info: Process memory: working set=148MB, private=80MB, GC=12MB
+circle_clips: 266.57422x225.79297, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 124.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+[Game]: Info: Debug-built engine: requesting graphics debug device
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "circle_clips", artboard: null) [6 s]
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GameTester]: Info: Process memory: working set=155MB, private=80MB, GC=8MB
+off_road_car: 1000x1000, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 416.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+[Game]: Info: Debug-built engine: requesting graphics debug device
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "off_road_car", artboard: null) [3 s]
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GameTester]: Info: Process memory: working set=153MB, private=76MB, GC=11MB
+juice: 1080x1080, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 79.5 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -72,9 +140,10 @@ vulkan usage 0x80 raster order False: device has it False, mode atomics (plain t
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: False) [2 s]
-[GameTester]: Info: Process memory: working set=160MB, private=90MB, GC=7MB
-vulkan usage 0x8 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 2, draw and wait 12.3 ms, 0 pixels differ from the plain target by more than 12
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "juice", artboard: null) [1 s]
+[GameTester]: Info: Process memory: working set=156MB, private=82MB, GC=15MB
+new_text: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 42.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "new_text", artboard: null) [1 s]
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -106,10 +175,10 @@ vulkan usage 0x8 raster order False: device has it False, mode atomics (plain ta
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 8, rasterOrder: False) [1 s]
-[GameTester]: Info: Process memory: working set=158MB, private=81MB, GC=5MB
-vulkan usage 0x0 raster order True: device has it True, mode rasterOrdering (plain target rasterOrdering, supported 0x1B), target direct 0, draw and wait 8.4 ms, 0 pixels differ from the plain target by more than 12
+[GameTester]: Info: Process memory: working set=156MB, private=81MB, GC=5MB
+text_feather_falloff: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 52.8 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "text_feather_falloff", artboard: null) [1 s]
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
@@ -140,282 +209,44 @@ vulkan usage 0x0 raster order True: device has it True, mode rasterOrdering (pla
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 0, rasterOrder: True) [1 s]
-[GameTester]: Info: Process memory: working set=169MB, private=112MB, GC=8MB
-vulkan usage 0x0 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 0, draw and wait 12.2 ms, 0 pixels differ from the plain target by more than 12
+[GameTester]: Info: Process memory: working set=162MB, private=88MB, GC=8MB
+clipping_and_draw_order: 786x786, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 61.9 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=148MB, private=70MB, GC=6MB
-vulkan usage 0x80 raster order True: device has it True, mode rasterOrdering (plain target rasterOrdering, supported 0x1B), target direct 1, draw and wait 166.2 ms, 0 pixels differ from the plain target by more than 12
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 0, rasterOrder: False) [941 ms]
-  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: True) [1 s]
-[GameTester]: Info: Process memory: working set=152MB, private=80MB, GC=9MB
-circle_clips: 266.57422x225.79297, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 38.3 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=158MB, private=81MB, GC=7MB
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "circle_clips", artboard: null) [753 ms]
-off_road_car: 1000x1000, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 113.0 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=169MB, private=97MB, GC=10MB
-juice: 1080x1080, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 79.6 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "off_road_car", artboard: null) [1 s]
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "juice", artboard: null) [877 ms]
-[GameTester]: Info: Process memory: working set=163MB, private=83MB, GC=8MB
-new_text: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 50.4 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=167MB, private=93MB, GC=6MB
-text_feather_falloff: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 45.2 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "new_text", artboard: null) [914 ms]
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "text_feather_falloff", artboard: null) [975 ms]
-[GameTester]: Info: Process memory: working set=167MB, private=88MB, GC=9MB
-clipping_and_draw_order: 786x786, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 74.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
   Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "clipping_and_draw_order", artboard: null) [1 s]
-[GameTester]: Info: Process memory: working set=164MB, private=95MB, GC=8MB
-feather_render_test: 800x200, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 60.5 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GameTester]: Info: Process memory: working set=160MB, private=83MB, GC=8MB
+feather_render_test: 800x200, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 91.9 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "feather_render_test", artboard: null) [1 s]
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
@@ -446,9 +277,10 @@ feather_render_test: 800x200, state machine True, mode atomics (preferred atomic
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=157MB, private=80MB, GC=11MB
-click_event: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 39.5 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+[GameTester]: Info: Process memory: working set=152MB, private=76MB, GC=11MB
+click_event: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 36.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "click_event", artboard: "art-2") [1 s]
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
@@ -479,11 +311,10 @@ click_event: 500x500, state machine True, mode atomics (preferred atomics, suppo
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "feather_render_test", artboard: null) [778 ms]
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "click_event", artboard: "art-2") [809 ms]
-[GameTester]: Info: Process memory: working set=188MB, private=139MB, GC=8MB
-electrified_button_simple: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 43.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+[GameTester]: Info: Process memory: working set=155MB, private=77MB, GC=8MB
+electrified_button_simple: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 46.3 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "electrified_button_simple", artboard: null) [1 s]
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
@@ -514,9 +345,10 @@ electrified_button_simple: 500x500, state machine True, mode atomics (preferred 
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=195MB, private=133MB, GC=6MB
+[GameTester]: Info: Process memory: working set=156MB, private=76MB, GC=5MB
 still frames: settled after 60 advances, stays settled True, pointer hit 1, woke up True, 62933 pixels changed
 [Game]: Info: Debug-built engine: requesting graphics debug device
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.SettledSceneWakesOnPointer [1 s]
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
@@ -547,9 +379,40 @@ still frames: settled after 60 advances, stays settled True, pointer hit 1, woke
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "electrified_button_simple", artboard: null) [820 ms]
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.SettledSceneWakesOnPointer [922 ms]
-[GameTester]: Info: Process memory: working set=166MB, private=87MB, GC=10MB
+[GameTester]: Info: Process memory: working set=159MB, private=78MB, GC=9MB
+[Game]: Info: Debug-built engine: requesting graphics debug device
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.SceneIsRedrawnOverSeveralFrames [2 s]
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GameTester]: Info: Process memory: working set=156MB, private=79MB, GC=8MB
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -581,41 +444,9 @@ still frames: settled after 60 advances, stays settled True, pointer hit 1, woke
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.SceneIsRedrawnOverSeveralFrames [1 s]
-[GameTester]: Info: Process memory: working set=202MB, private=152MB, GC=8MB
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.TargetIsResized [1 s]
 pattern texture: opaque #FF3080C0, half-transparent #80804000, disc edge #80804000
-[GameTester]: Info: Process memory: working set=196MB, private=133MB, GC=6MB
+[GameTester]: Info: Process memory: working set=177MB, private=122MB, GC=6MB
 colours (back buffer sRGB True): opaque expected #FF3080C0, gamma #FF3080C0, linear #FF3080C0; half-transparent gamma #FF906050 expected #FF906050; linear #FF824F74 expected (sampler) #FF824E74, (right) #FFBD6674
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -648,13 +479,182 @@ colours (back buffer sRGB True): opaque expected #FF3080C0, gamma #FF3080C0, lin
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.TargetIsResized [895 ms]
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.ColoursAndAlphaComeOutRight [720 ms]
-[GameTester]: Info: Process memory: working set=217MB, private=155MB, GC=8MB
-[xUnit.net 00:00:20.68]   Finished:    Stride.Rive.Spike.Tests
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.TwoScenesInOneFrame [847 ms]
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.ColoursAndAlphaComeOutRight [1 s]
+[GameTester]: Info: Process memory: working set=196MB, private=139MB, GC=8MB
+[Game]: Info: Debug-built engine: requesting graphics debug device
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.TwoScenesInOneFrame [1 s]
+[GameTester]: Info: Process memory: working set=209MB, private=145MB, GC=11MB
+vulkan usage 0x80 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 1, draw and wait 381.1 ms, 0 pixels differ from the plain target by more than 12
+[Game]: Info: Debug-built engine: requesting graphics debug device
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: False) [2 s]
+[GameTester]: Info: Process memory: working set=208MB, private=137MB, GC=6MB
+vulkan usage 0x8 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 2, draw and wait 11.8 ms, 0 pixels differ from the plain target by more than 12
+[Game]: Info: Debug-built engine: requesting graphics debug device
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 8, rasterOrder: False) [1 s]
+[GameTester]: Info: Process memory: working set=208MB, private=138MB, GC=9MB
+vulkan usage 0x0 raster order True: device has it True, mode rasterOrdering (plain target rasterOrdering, supported 0x1B), target direct 0, draw and wait 7.5 ms, 0 pixels differ from the plain target by more than 12
+[Game]: Info: Debug-built engine: requesting graphics debug device
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 0, rasterOrder: True) [1 s]
+[GameTester]: Info: Process memory: working set=210MB, private=139MB, GC=6MB
+vulkan usage 0x0 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 0, draw and wait 13.8 ms, 0 pixels differ from the plain target by more than 12
+[Game]: Info: Debug-built engine: requesting graphics debug device
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 0, rasterOrder: False) [1 s]
+[GameTester]: Info: Process memory: working set=157MB, private=79MB, GC=9MB
+vulkan usage 0x80 raster order True: device has it True, mode rasterOrdering (plain target rasterOrdering, supported 0x1B), target direct 1, draw and wait 267.4 ms, 0 pixels differ from the plain target by more than 12
+[xUnit.net 00:00:37.48]   Finished:    Stride.Rive.Spike.Tests
+  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: True) [1 s]
 
 Test Run Successful.
 Total tests: 19
      Passed: 19
- Total time: 21.2165 Seconds
+ Total time: 38.1417 Seconds

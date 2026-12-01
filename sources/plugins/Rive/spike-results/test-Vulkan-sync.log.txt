@@ -1,9 +1,9 @@
 Test run for D:\a\stride\stride\bin\Tests\Stride.Rive.Spike.Tests\Windows-Vulkan\Debug\Stride.Rive.Spike.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
-[xUnit.net 00:00:00.10]   Discovering: Stride.Rive.Spike.Tests
-[xUnit.net 00:00:00.37]   Discovered:  Stride.Rive.Spike.Tests
-[xUnit.net 00:00:00.40]   Starting:    Stride.Rive.Spike.Tests
+[xUnit.net 00:00:00.13]   Discovering: Stride.Rive.Spike.Tests
+[xUnit.net 00:00:00.45]   Discovered:  Stride.Rive.Spike.Tests
+[xUnit.net 00:00:00.49]   Starting:    Stride.Rive.Spike.Tests
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: Vulkan validation layer enabled for debug instance
 [GraphicsDevice]: Info: Vulkan validation layer enabled for debug instance
@@ -39,8 +39,8 @@ A total of 1 test files matched the specified pattern.
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=153MB, private=86MB, GC=12MB
-vulkan usage 0x80 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 1, draw and wait 64.3 ms, 0 pixels differ from the plain target by more than 12
+[GameTester]: Info: Process memory: working set=152MB, private=84MB, GC=12MB
+vulkan usage 0x80 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 1, draw and wait 389.1 ms, 0 pixels differ from the plain target by more than 12
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -72,9 +72,9 @@ vulkan usage 0x80 raster order False: device has it False, mode atomics (plain t
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: False) [2 s]
-[GameTester]: Info: Process memory: working set=155MB, private=78MB, GC=7MB
-vulkan usage 0x8 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 2, draw and wait 61.9 ms, 0 pixels differ from the plain target by more than 12
+  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: False) [3 s]
+[GameTester]: Info: Process memory: working set=161MB, private=88MB, GC=7MB
+vulkan usage 0x8 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 2, draw and wait 12.1 ms, 0 pixels differ from the plain target by more than 12
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -106,9 +106,10 @@ vulkan usage 0x8 raster order False: device has it False, mode atomics (plain ta
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x20ee46f4e20 submitted on the current VkQueue 0x20ee0981df8) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x20ee4fc5070 submitted on VkQueue 0x20ee0981df8). 
+  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 8, rasterOrder: False) [1 s]
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x134d8a05d60 submitted on the current VkQueue 0x134963b6b88) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x134dd91de50 submitted on VkQueue 0x134963b6b88). 
 No sufficient synchronization is present to ensure that a layout transition does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x20ee46f4e20 submitted on the current VkQueue 0x20ee0981df8) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x20ee4fc5070 submitted on VkQueue 0x20ee0981df8). 
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x134d8a05d60 submitted on the current VkQueue 0x134963b6b88) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x134dd91de50 submitted on VkQueue 0x134963b6b88). 
 No sufficient synchronization is present to ensure that a layout transition does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
 [GraphicsDebug]: Error: Scope tree:
 [!] Frame #2 (Errors=1, Copies=2, Barriers=3, CLs=5)
@@ -116,9 +117,8 @@ No sufficient synchronization is present to ensure that a layout transition does
 [GraphicsDebug]: Error: Scope tree:
 [!] Frame #2 (Errors=1, Copies=2, Barriers=3, CLs=5)
   GraphicsCompositor
-[GameTester]: Info: Process memory: working set=159MB, private=89MB, GC=5MB
+[GameTester]: Info: Process memory: working set=161MB, private=87MB, GC=5MB
 [Game]: Info: Debug-built engine: requesting graphics debug device
-[xUnit.net 00:00:04.21]     Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 0, rasterOrder: True) [FAIL]
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
@@ -137,34 +137,34 @@ No sufficient synchronization is present to ensure that a layout transition does
 [GraphicsDevice]: Info: [Vulkan]            Type: Explicit
 [GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
 [GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[xUnit.net 00:00:04.21]       GPU validation reported 2 error(s):
 [GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
 [GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[xUnit.net 00:00:04.21]       [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x20ee46f4e20 submitted on the current VkQueue 0x20ee0981df8) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x20ee4fc5070 submitted on VkQueue 0x20ee0981df8). 
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[xUnit.net 00:00:06.40]     Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 0, rasterOrder: True) [FAIL]
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[xUnit.net 00:00:06.41]       GPU validation reported 2 error(s):
+[xUnit.net 00:00:06.41]       [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x134d8a05d60 submitted on the current VkQueue 0x134963b6b88) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x134dd91de50 submitted on VkQueue 0x134963b6b88). 
 No sufficient synchronization is present to ensure that a layout transition does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:04.21]       Scope tree:
-[xUnit.net 00:00:04.21]       [!] Frame #2 (Errors=1, Copies=2, Barriers=3, CLs=5)
-[xUnit.net 00:00:04.21]         GraphicsCompositor
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[xUnit.net 00:00:04.21]       Stack Trace:
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[xUnit.net 00:00:04.21]         /_/sources/engine/Stride.Graphics.Regression/GameTestBase.cs(645,0): at Stride.Graphics.Regression.GameTestBase.RunGameTest(GameTestBase game, String callerName)
-[xUnit.net 00:00:04.21]         /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveVulkanTests.cs(62,0): at Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(UInt32 usage, Boolean rasterOrder)
-[xUnit.net 00:00:04.21]            at InvokeStub_RiveVulkanTests.TargetUsageAndRasterOrder(Object, Span`1)
-[xUnit.net 00:00:04.21]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:06.41]       Scope tree:
+[xUnit.net 00:00:06.41]       [!] Frame #2 (Errors=1, Copies=2, Barriers=3, CLs=5)
+[xUnit.net 00:00:06.41]         GraphicsCompositor
+[xUnit.net 00:00:06.41]       Stack Trace:
+[xUnit.net 00:00:06.41]         /_/sources/engine/Stride.Graphics.Regression/GameTestBase.cs(645,0): at Stride.Graphics.Regression.GameTestBase.RunGameTest(GameTestBase game, String callerName)
+[xUnit.net 00:00:06.41]         /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveVulkanTests.cs(62,0): at Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(UInt32 usage, Boolean rasterOrder)
+[xUnit.net 00:00:06.41]            at InvokeStub_RiveVulkanTests.TargetUsageAndRasterOrder(Object, Span`1)
+[xUnit.net 00:00:06.41]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 8, rasterOrder: False) [875 ms]
-  Failed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 0, rasterOrder: True) [864 ms]
+  Failed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 0, rasterOrder: True) [1 s]
   Error Message:
    GPU validation reported 2 error(s):
-[Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x20ee46f4e20 submitted on the current VkQueue 0x20ee0981df8) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x20ee4fc5070 submitted on VkQueue 0x20ee0981df8). 
+[Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x134d8a05d60 submitted on the current VkQueue 0x134963b6b88) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x134dd91de50 submitted on VkQueue 0x134963b6b88). 
 No sufficient synchronization is present to ensure that a layout transition does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
 Scope tree:
 [!] Frame #2 (Errors=1, Copies=2, Barriers=3, CLs=5)
@@ -174,8 +174,8 @@ Scope tree:
    at Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(UInt32 usage, Boolean rasterOrder) in /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveVulkanTests.cs:line 62
    at InvokeStub_RiveVulkanTests.TargetUsageAndRasterOrder(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
-[GameTester]: Info: Process memory: working set=166MB, private=90MB, GC=7MB
-vulkan usage 0x0 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 0, draw and wait 12.3 ms, 0 pixels differ from the plain target by more than 12
+[GameTester]: Info: Process memory: working set=153MB, private=78MB, GC=7MB
+vulkan usage 0x0 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 0, draw and wait 13.0 ms, 0 pixels differ from the plain target by more than 12
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -207,9 +207,9 @@ vulkan usage 0x0 raster order False: device has it False, mode atomics (plain ta
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x20e9e122580 submitted on the current VkQueue 0x20ee0981df8) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x20ee5b93ef0 submitted on VkQueue 0x20ee0981df8). 
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x134d780bb30 submitted on the current VkQueue 0x134963b6b88) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x134dd4ff450 submitted on VkQueue 0x134963b6b88). 
 No sufficient synchronization is present to ensure that a layout transition does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x20e9e122580 submitted on the current VkQueue 0x20ee0981df8) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x20ee5b93ef0 submitted on VkQueue 0x20ee0981df8). 
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x134d780bb30 submitted on the current VkQueue 0x134963b6b88) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x134dd4ff450 submitted on VkQueue 0x134963b6b88). 
 No sufficient synchronization is present to ensure that a layout transition does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
   Passed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 0, rasterOrder: False) [1 s]
 [GraphicsDebug]: Error: Scope tree:
@@ -218,19 +218,19 @@ No sufficient synchronization is present to ensure that a layout transition does
 [GraphicsDebug]: Error: Scope tree:
 [!] Frame #2 (Errors=1, Copies=2, Barriers=3, CLs=5)
   GraphicsCompositor
-[GameTester]: Info: Process memory: working set=166MB, private=85MB, GC=10MB
-[xUnit.net 00:00:06.27]     Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: True) [FAIL]
-[xUnit.net 00:00:06.27]       GPU validation reported 2 error(s):
-[xUnit.net 00:00:06.27]       [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x20e9e122580 submitted on the current VkQueue 0x20ee0981df8) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x20ee5b93ef0 submitted on VkQueue 0x20ee0981df8). 
+[GameTester]: Info: Process memory: working set=155MB, private=79MB, GC=10MB
+[xUnit.net 00:00:09.49]     Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: True) [FAIL]
+[xUnit.net 00:00:09.49]       GPU validation reported 2 error(s):
+[xUnit.net 00:00:09.49]       [Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x134d780bb30 submitted on the current VkQueue 0x134963b6b88) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x134dd4ff450 submitted on VkQueue 0x134963b6b88). 
 No sufficient synchronization is present to ensure that a layout transition does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:06.27]       Scope tree:
-[xUnit.net 00:00:06.27]       [!] Frame #2 (Errors=1, Copies=2, Barriers=3, CLs=5)
-[xUnit.net 00:00:06.27]         GraphicsCompositor
-[xUnit.net 00:00:06.27]       Stack Trace:
-[xUnit.net 00:00:06.27]         /_/sources/engine/Stride.Graphics.Regression/GameTestBase.cs(645,0): at Stride.Graphics.Regression.GameTestBase.RunGameTest(GameTestBase game, String callerName)
-[xUnit.net 00:00:06.27]         /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveVulkanTests.cs(62,0): at Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(UInt32 usage, Boolean rasterOrder)
-[xUnit.net 00:00:06.27]            at InvokeStub_RiveVulkanTests.TargetUsageAndRasterOrder(Object, Span`1)
-[xUnit.net 00:00:06.27]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:09.49]       Scope tree:
+[xUnit.net 00:00:09.49]       [!] Frame #2 (Errors=1, Copies=2, Barriers=3, CLs=5)
+[xUnit.net 00:00:09.49]         GraphicsCompositor
+[xUnit.net 00:00:09.49]       Stack Trace:
+[xUnit.net 00:00:09.49]         /_/sources/engine/Stride.Graphics.Regression/GameTestBase.cs(645,0): at Stride.Graphics.Regression.GameTestBase.RunGameTest(GameTestBase game, String callerName)
+[xUnit.net 00:00:09.49]         /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveVulkanTests.cs(62,0): at Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(UInt32 usage, Boolean rasterOrder)
+[xUnit.net 00:00:09.49]            at InvokeStub_RiveVulkanTests.TargetUsageAndRasterOrder(Object, Span`1)
+[xUnit.net 00:00:09.49]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -262,105 +262,10 @@ No sufficient synchronization is present to ensure that a layout transition does
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=160MB, private=84MB, GC=5MB
-circle_clips: 266.57422x225.79297, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 27.9 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4c200000004c2[atomic coverage backing], which was previously written by vkCmdDraw. 
-The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at the same stage.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4c200000004c2[atomic coverage backing], which was previously written by vkCmdDraw. 
-The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at the same stage.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: (Warning - This VUID has now been reported 10 times, which is the duplicate_message_limit value, this will be the last time reporting it).
-vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: (Warning - This VUID has now been reported 10 times, which is the duplicate_message_limit value, this will be the last time reporting it).
-vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-  Failed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: True) [990 ms]
+  Failed Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(usage: 128, rasterOrder: True) [1 s]
   Error Message:
    GPU validation reported 2 error(s):
-[Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x20e9e122580 submitted on the current VkQueue 0x20ee0981df8) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x20ee5b93ef0 submitted on VkQueue 0x20ee0981df8). 
+[Vulkan] [Frame #2]: vkQueueSubmit(): WRITE_AFTER_WRITE hazard detected. vkCmdBeginRenderPass (from VkCommandBuffer 0x134d780bb30 submitted on the current VkQueue 0x134963b6b88) writes to resource, which was previously written by vkCmdNextSubpass (from VkCommandBuffer 0x134dd4ff450 submitted on VkQueue 0x134963b6b88). 
 No sufficient synchronization is present to ensure that a layout transition does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
 Scope tree:
 [!] Frame #2 (Errors=1, Copies=2, Barriers=3, CLs=5)
@@ -370,89 +275,151 @@ Scope tree:
    at Stride.Rive.Spike.Tests.RiveVulkanTests.TargetUsageAndRasterOrder(UInt32 usage, Boolean rasterOrder) in /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveVulkanTests.cs:line 62
    at InvokeStub_RiveVulkanTests.TargetUsageAndRasterOrder(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "circle_clips", artboard: null) [770 ms]
-[GraphicsDebug]: Error: Scope tree:
-[!] Frame #2 (Errors=10, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
-  GraphicsCompositor
-[GraphicsDebug]: Error: Scope tree:
-[!] Frame #2 (Errors=10, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
-  GraphicsCompositor
-[GameTester]: Info: Process memory: working set=164MB, private=85MB, GC=9MB
+[GameTester]: Info: Process memory: working set=157MB, private=76MB, GC=6MB
+circle_clips: 266.57422x225.79297, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 25.2 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
-[xUnit.net 00:00:08.04]     Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "off_road_car", artboard: null) [FAIL]
-[xUnit.net 00:00:08.04]       GPU validation reported 11 error(s):
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4c200000004c2[atomic coverage backing], which was previously written by vkCmdDraw. 
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4c200000004c2[atomic coverage backing], which was previously written by vkCmdDraw. 
 The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at the same stage.
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4c200000004c2[atomic coverage backing], which was previously written by vkCmdDraw. 
+The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at the same stage.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
 The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
 The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
 The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
 The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
 The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
 The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:08.04]       [Vulkan] [Frame #2]: (Warning - This VUID has now been reported 10 times, which is the duplicate_message_limit value, this will be the last time reporting it).
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: (Warning - This VUID has now been reported 10 times, which is the duplicate_message_limit value, this will be the last time reporting it).
 vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
 The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
-[xUnit.net 00:00:08.04]       Scope tree:
-[xUnit.net 00:00:08.04]       [!] Frame #2 (Errors=10, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
-[xUnit.net 00:00:08.04]         GraphicsCompositor
-[xUnit.net 00:00:08.04]       Stack Trace:
-[xUnit.net 00:00:08.04]         /_/sources/engine/Stride.Graphics.Regression/GameTestBase.cs(645,0): at Stride.Graphics.Regression.GameTestBase.RunGameTest(GameTestBase game, String callerName)
-[xUnit.net 00:00:08.04]         /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveSpikeTests.cs(74,0): at Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(String file, String artboard)
-[xUnit.net 00:00:08.04]            at InvokeStub_RiveSpikeTests.FileIsDrawnOverTheFrame(Object, Span`1)
-[xUnit.net 00:00:08.04]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=174MB, private=101MB, GC=11MB
-juice: 1080x1080, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 77.5 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: (Warning - This VUID has now been reported 10 times, which is the duplicate_message_limit value, this will be the last time reporting it).
+vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "circle_clips", artboard: null) [1 s]
+[GraphicsDebug]: Error: Scope tree:
+[!] Frame #2 (Errors=10, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
+  GraphicsCompositor
+[GraphicsDebug]: Error: Scope tree:
+[!] Frame #2 (Errors=10, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
+  GraphicsCompositor
+[GameTester]: Info: Process memory: working set=163MB, private=86MB, GC=9MB
 [Game]: Info: Debug-built engine: requesting graphics debug device
+[xUnit.net 00:00:12.25]     Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "off_road_car", artboard: null) [FAIL]
+[xUnit.net 00:00:12.25]       GPU validation reported 11 error(s):
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4c200000004c2[atomic coverage backing], which was previously written by vkCmdDraw. 
+The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at the same stage.
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4d500000004d5[plsTransientScratchColorTexture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 1 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[xUnit.net 00:00:12.25]       [Vulkan] [Frame #2]: (Warning - This VUID has now been reported 10 times, which is the duplicate_message_limit value, this will be the last time reporting it).
+vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4cf00000004cf[offscreen color texture], which was previously written by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 0 (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT) from descriptor set 2 (VkDescriptorSet 0x4d700000004d7), VkPipeline 0x4dc00000004dc, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a read (VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior write (VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT) at VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT.
+[xUnit.net 00:00:12.25]       Scope tree:
+[xUnit.net 00:00:12.25]       [!] Frame #2 (Errors=10, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
+[xUnit.net 00:00:12.25]         GraphicsCompositor
+[xUnit.net 00:00:12.25]       Stack Trace:
+[xUnit.net 00:00:12.25]         /_/sources/engine/Stride.Graphics.Regression/GameTestBase.cs(645,0): at Stride.Graphics.Regression.GameTestBase.RunGameTest(GameTestBase game, String callerName)
+[xUnit.net 00:00:12.25]         /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveSpikeTests.cs(74,0): at Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(String file, String artboard)
+[xUnit.net 00:00:12.25]            at InvokeStub_RiveSpikeTests.FileIsDrawnOverTheFrame(Object, Span`1)
+[xUnit.net 00:00:12.25]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
@@ -483,7 +450,7 @@ juice: 1080x1080, state machine False, mode atomics (preferred atomics, supporte
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Failed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "off_road_car", artboard: null) [996 ms]
+  Failed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "off_road_car", artboard: null) [1 s]
   Error Message:
    GPU validation reported 11 error(s):
 [Vulkan] [Frame #2]: vkCmdDrawIndexed(): READ_AFTER_WRITE hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT reads VkImageView 0x4c200000004c2[atomic coverage backing], which was previously written by vkCmdDraw. 
@@ -525,9 +492,8 @@ Scope tree:
    at Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(String file, String artboard) in /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveSpikeTests.cs:line 74
    at InvokeStub_RiveSpikeTests.FileIsDrawnOverTheFrame(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "juice", artboard: null) [885 ms]
-[GameTester]: Info: Process memory: working set=165MB, private=84MB, GC=8MB
-new_text: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 39.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+[GameTester]: Info: Process memory: working set=167MB, private=89MB, GC=6MB
+juice: 1080x1080, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 57.9 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -559,9 +525,43 @@ new_text: 500x500, state machine True, mode atomics (preferred atomics, supporte
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "new_text", artboard: null) [814 ms]
-[GameTester]: Info: Process memory: working set=169MB, private=92MB, GC=7MB
-text_feather_falloff: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 38.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "juice", artboard: null) [1 s]
+[GameTester]: Info: Process memory: working set=165MB, private=83MB, GC=9MB
+new_text: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 36.3 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+[Game]: Info: Debug-built engine: requesting graphics debug device
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "new_text", artboard: null) [1 s]
+[GameTester]: Info: Process memory: working set=169MB, private=87MB, GC=7MB
+text_feather_falloff: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 35.7 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -594,14 +594,6 @@ text_feather_falloff: 500x500, state machine True, mode atomics (preferred atomi
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a300000007a3, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
-Vulkan insight: an execution dependency is sufficient to prevent this hazard.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a300000007a3, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
-Vulkan insight: an execution dependency is sufficient to prevent this hazard.
-[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
 The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a200000007a2, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
 Vulkan insight: an execution dependency is sufficient to prevent this hazard.
@@ -609,32 +601,41 @@ Vulkan insight: an execution dependency is sufficient to prevent this hazard.
 The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a200000007a2, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
 Vulkan insight: an execution dependency is sufficient to prevent this hazard.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a300000007a3, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
+Vulkan insight: an execution dependency is sufficient to prevent this hazard.
+[GraphicsDebug]: Error: [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a300000007a3, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
+Vulkan insight: an execution dependency is sufficient to prevent this hazard.
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "text_feather_falloff", artboard: null) [1 s]
 [GraphicsDebug]: Error: Scope tree:
 [!] Frame #2 (Errors=2, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
   GraphicsCompositor
 [GraphicsDebug]: Error: Scope tree:
 [!] Frame #2 (Errors=2, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
   GraphicsCompositor
-[GameTester]: Info: Process memory: working set=169MB, private=89MB, GC=10MB
+[GameTester]: Info: Process memory: working set=171MB, private=92MB, GC=10MB
 [Game]: Info: Debug-built engine: requesting graphics debug device
-[xUnit.net 00:00:11.70]     Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "clipping_and_draw_order", artboard: null) [FAIL]
-[xUnit.net 00:00:11.70]       GPU validation reported 3 error(s):
-[xUnit.net 00:00:11.70]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a300000007a3, image layout VK_IMAGE_LAYOUT_GENERAL.
-No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
-Vulkan insight: an execution dependency is sufficient to prevent this hazard.
-[xUnit.net 00:00:11.70]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
+[xUnit.net 00:00:17.99]     Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "clipping_and_draw_order", artboard: null) [FAIL]
+[xUnit.net 00:00:17.99]       GPU validation reported 3 error(s):
+[xUnit.net 00:00:17.99]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
 The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a200000007a2, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
 Vulkan insight: an execution dependency is sufficient to prevent this hazard.
-[xUnit.net 00:00:11.70]       Scope tree:
-[xUnit.net 00:00:11.70]       [!] Frame #2 (Errors=2, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
-[xUnit.net 00:00:11.70]         GraphicsCompositor
-[xUnit.net 00:00:11.70]       Stack Trace:
-[xUnit.net 00:00:11.70]         /_/sources/engine/Stride.Graphics.Regression/GameTestBase.cs(645,0): at Stride.Graphics.Regression.GameTestBase.RunGameTest(GameTestBase game, String callerName)
-[xUnit.net 00:00:11.70]         /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveSpikeTests.cs(74,0): at Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(String file, String artboard)
-[xUnit.net 00:00:11.70]            at InvokeStub_RiveSpikeTests.FileIsDrawnOverTheFrame(Object, Span`1)
-[xUnit.net 00:00:11.70]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:17.99]       [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
+The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a300000007a3, image layout VK_IMAGE_LAYOUT_GENERAL.
+No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
+Vulkan insight: an execution dependency is sufficient to prevent this hazard.
+[xUnit.net 00:00:17.99]       Scope tree:
+[xUnit.net 00:00:17.99]       [!] Frame #2 (Errors=2, Draws=1, Clears=1, Copies=1, Barriers=4, CLs=2)
+[xUnit.net 00:00:17.99]         GraphicsCompositor
+[xUnit.net 00:00:17.99]       Stack Trace:
+[xUnit.net 00:00:17.99]         /_/sources/engine/Stride.Graphics.Regression/GameTestBase.cs(645,0): at Stride.Graphics.Regression.GameTestBase.RunGameTest(GameTestBase game, String callerName)
+[xUnit.net 00:00:17.99]         /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveSpikeTests.cs(74,0): at Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(String file, String artboard)
+[xUnit.net 00:00:17.99]            at InvokeStub_RiveSpikeTests.FileIsDrawnOverTheFrame(Object, Span`1)
+[xUnit.net 00:00:17.99]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
@@ -665,16 +666,15 @@ Vulkan insight: an execution dependency is sufficient to prevent this hazard.
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "text_feather_falloff", artboard: null) [898 ms]
   Failed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "clipping_and_draw_order", artboard: null) [1 s]
   Error Message:
    GPU validation reported 3 error(s):
 [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a300000007a3, image layout VK_IMAGE_LAYOUT_GENERAL.
+The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a200000007a2, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
 Vulkan insight: an execution dependency is sufficient to prevent this hazard.
 [Vulkan] [Frame #2]: vkCmdDrawIndexed(): WRITE_AFTER_READ hazard detected. Shader stage VK_SHADER_STAGE_FRAGMENT_BIT writes to VkImageView 0x77d000000077d[atomic coverage backing], which was previously read by another vkCmdDrawIndexed command. 
-The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a200000007a2, image layout VK_IMAGE_LAYOUT_GENERAL.
+The image is referenced by descriptor binding 3 (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) from descriptor set 2 (VkDescriptorSet 0x7900000000790), VkPipeline 0x7a300000007a3, image layout VK_IMAGE_LAYOUT_GENERAL.
 No sufficient synchronization is present to ensure that a write (VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT) at VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT does not conflict with a prior read (VK_ACCESS_2_SHADER_STORAGE_READ_BIT) at the same stage.
 Vulkan insight: an execution dependency is sufficient to prevent this hazard.
 Scope tree:
@@ -685,8 +685,8 @@ Scope tree:
    at Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(String file, String artboard) in /_/sources/plugins/Rive/Stride.Rive.Spike.Tests/RiveSpikeTests.cs:line 74
    at InvokeStub_RiveSpikeTests.FileIsDrawnOverTheFrame(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
-[GameTester]: Info: Process memory: working set=171MB, private=99MB, GC=6MB
-feather_render_test: 800x200, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 65.4 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+[GameTester]: Info: Process memory: working set=164MB, private=85MB, GC=6MB
+feather_render_test: 800x200, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 67.3 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -718,8 +718,9 @@ feather_render_test: 800x200, state machine True, mode atomics (preferred atomic
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=165MB, private=81MB, GC=9MB
-click_event: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 37.2 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "feather_render_test", artboard: null) [1 s]
+[GameTester]: Info: Process memory: working set=161MB, private=81MB, GC=9MB
+click_event: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 34.0 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -751,10 +752,9 @@ click_event: 500x500, state machine True, mode atomics (preferred atomics, suppo
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "feather_render_test", artboard: null) [894 ms]
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "click_event", artboard: "art-2") [778 ms]
-[GameTester]: Info: Process memory: working set=191MB, private=140MB, GC=7MB
-electrified_button_simple: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 37.3 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "click_event", artboard: "art-2") [1 s]
+[GameTester]: Info: Process memory: working set=164MB, private=84MB, GC=7MB
+electrified_button_simple: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 35.8 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -786,8 +786,8 @@ electrified_button_simple: 500x500, state machine True, mode atomics (preferred 
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "electrified_button_simple", artboard: null) [776 ms]
-[GameTester]: Info: Process memory: working set=200MB, private=136MB, GC=10MB
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.FileIsDrawnOverTheFrame(file: "electrified_button_simple", artboard: null) [1 s]
+[GameTester]: Info: Process memory: working set=164MB, private=86MB, GC=10MB
 still frames: settled after 60 advances, stays settled True, pointer hit 1, woke up True, 62933 pixels changed
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -820,40 +820,8 @@ still frames: settled after 60 advances, stays settled True, pointer hit 1, woke
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.SettledSceneWakesOnPointer [869 ms]
-[GameTester]: Info: Process memory: working set=210MB, private=141MB, GC=9MB
-[Game]: Info: Debug-built engine: requesting graphics debug device
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]    <Application>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]    <Loader>
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]      ||
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]    <Device>
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
-  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=172MB, private=100MB, GC=6MB
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.SettledSceneWakesOnPointer [1 s]
+[GameTester]: Info: Process memory: working set=200MB, private=142MB, GC=9MB
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -886,9 +854,41 @@ still frames: settled after 60 advances, stays settled True, pointer hit 1, woke
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
   Passed Stride.Rive.Spike.Tests.RiveSpikeTests.SceneIsRedrawnOverSeveralFrames [1 s]
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.TargetIsResized [923 ms]
+[GameTester]: Info: Process memory: working set=167MB, private=86MB, GC=6MB
+[Game]: Info: Debug-built engine: requesting graphics debug device
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan] vkCreateDevice layer callstack setup to:
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]    <Application>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]    <Loader>
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]    VK_LAYER_KHRONOS_validation
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Type: Explicit
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Manifest: C:\VulkanSDK\1.4.341.1\Bin\VkLayer_khronos_validation.json
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]            Library:  C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]      ||
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]    <Device>
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: [Vulkan]        Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\_temp\nuget\packages\stride.dependencies.lavapipe\26.3.1.1\runtimes\win-x64\native\.\vulkan_lvp.dll"
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+[GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
+  Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.TargetIsResized [1 s]
 pattern texture: opaque #FF3080C0, half-transparent #80804000, disc edge #80804000
-[GameTester]: Info: Process memory: working set=188MB, private=136MB, GC=9MB
+[GameTester]: Info: Process memory: working set=188MB, private=133MB, GC=9MB
 colours (back buffer sRGB True): opaque expected #FF3080C0, gamma #FF3080C0, linear #FF3080C0; half-transparent gamma #FF906050 expected #FF906050; linear #FF824F74 expected (sampler) #FF824E74, (right) #FFBD6674
 [Game]: Info: Debug-built engine: requesting graphics debug device
 [GraphicsDevice]: Info: [Vulkan] Inserted device layer "VK_LAYER_KHRONOS_validation" (C:\VulkanSDK\1.4.341.1\Bin\.\VkLayer_khronos_validation.dll)
@@ -921,13 +921,13 @@ colours (back buffer sRGB True): opaque expected #FF3080C0, gamma #FF3080C0, lin
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
 [GraphicsDevice]: Info: Graphics device: Mesa llvmpipe (LLVM 23.1.6, 256 bits) (Vulkan)
   Requested: Level_11_0, Current: Level_11_0, HasComputeShaders: True, HasDoublePrecision: False, HasMultiThreadingConcurrentResources: True, HasDriverCommandLists: True, HasSRgb: True, HasDepthAsSRV: True, HasDepthAsReadOnlyRT: True, HasMultiSampleDepthAsSRV: True, HasResourceRenaming: False, HasIndex32Bits: True, HasGeometryShaders: True, HasPixelShaderUnorderedAccess: True, BindlessTier: None (GPU: NonUniform), MaxBindlessSampledTextureCount: 0 (GPU: 1015808)
-[GameTester]: Info: Process memory: working set=214MB, private=156MB, GC=6MB
-[xUnit.net 00:00:19.03]   Finished:    Stride.Rive.Spike.Tests
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.ColoursAndAlphaComeOutRight [654 ms]
-  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.TwoScenesInOneFrame [892 ms]
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.ColoursAndAlphaComeOutRight [1 s]
+[GameTester]: Info: Process memory: working set=211MB, private=146MB, GC=6MB
+[xUnit.net 00:00:29.30]   Finished:    Stride.Rive.Spike.Tests
+  Passed Stride.Rive.Spike.Tests.RiveSpikeTests.TwoScenesInOneFrame [1 s]
 
 Test Run Failed.
 Total tests: 19
      Passed: 15
      Failed: 4
- Total time: 19.5059 Seconds
+ Total time: 29.8080 Seconds
