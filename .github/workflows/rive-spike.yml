@@ -43,7 +43,7 @@ jobs:
       - name: python3, make, Vulkan SDK tools
         run: |
           # Rive's shader Makefile calls python3
-          cp "$pythonLocation/python.exe" "$pythonLocation/python3.exe"
+          [ -f "$pythonLocation/python3.exe" ] || cp "$pythonLocation/python.exe" "$pythonLocation/python3.exe"
           choco install make --no-progress -y
       - name: Install Vulkan SDK
         uses: jakoch/install-vulkan-sdk-action@v1
@@ -197,7 +197,8 @@ jobs:
           git lfs install --local
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$dest" deps/Rive/win-x64
+          git add "$dest"
+          [ -d deps/Rive/win-x64 ] && git add deps/Rive/win-x64
           git commit -m "test(rive): spike results of run ${{ github.run_id }} [skip ci]" || exit 0
           for attempt in 1 2 3; do
             if git push origin HEAD:${{ github.ref_name }}; then exit 0; fi
