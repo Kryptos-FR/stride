@@ -1064,6 +1064,17 @@ namespace Stride.Graphics
                 }
             }
 
+            // A texture another renderer draws into in UNorm can also be viewed as sRGB (IsFormatMutable)
+            if (IsFormatMutable)
+            {
+                format = textureDescription.Format switch
+                {
+                    PixelFormat.R8G8B8A8_UNorm or PixelFormat.R8G8B8A8_UNorm_SRgb => Silk.NET.DXGI.Format.FormatR8G8B8A8Typeless,
+                    PixelFormat.B8G8R8A8_UNorm or PixelFormat.B8G8R8A8_UNorm_SRgb => Silk.NET.DXGI.Format.FormatB8G8R8A8Typeless,
+                    _ => format
+                };
+            }
+
             return new ResourceDesc
             {
                 Dimension = ResourceDimension.Texture2D,

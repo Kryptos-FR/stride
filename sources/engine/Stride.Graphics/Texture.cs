@@ -58,6 +58,14 @@ namespace Stride.Graphics
     [DataSerializer(typeof(TextureSerializer))]
     public sealed partial class Texture : GraphicsResource
     {
+        /// <summary>
+        ///   Whether the Texture can also be viewed in a format of the same size and class, such as the sRGB format of a
+        ///   UNorm one, for another renderer that draws into it in UNorm while Stride samples it as sRGB. Vulkan creates
+        ///   the image with <c>VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT</c>, Direct3D creates the resource typeless.
+        ///   Set before the Texture is initialized.
+        /// </summary>
+        internal bool IsFormatMutable;
+
         internal const int DepthStencilReadOnlyFlags = 16;
 
         private TextureDescription textureDescription;

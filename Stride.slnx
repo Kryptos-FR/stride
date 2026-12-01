@@ -254,6 +254,9 @@
     <Project Path="sources/plugins/Particles/Stride.Particles.Tests/Stride.Particles.Tests.csproj" />
     <Project Path="sources/plugins/Particles/Stride.Particles/Stride.Particles.csproj" />
   </Folder>
+  <Folder Name="/80-Plugins/Rive/">
+    <Project Path="sources/plugins/Rive/Stride.Rive.Spike.Tests/Stride.Rive.Spike.Tests.csproj" />
+  </Folder>
   <Folder Name="/80-Plugins/SpriteStudio/">
     <Project Path="sources/plugins/SpriteStudio/Stride.SpriteStudio.Assets/Stride.SpriteStudio.Assets.csproj" />
     <Project Path="sources/plugins/SpriteStudio/Stride.SpriteStudio.Editor.Avalonia/Stride.SpriteStudio.Editor.Avalonia.csproj" />

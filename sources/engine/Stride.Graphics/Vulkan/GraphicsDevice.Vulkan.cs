@@ -38,6 +38,12 @@ namespace Stride.Graphics
         /// </summary>
         internal VkPhysicalDeviceFeatures EnabledFeatures;
 
+        /// <summary>
+        ///   Whether the device enabled <c>VK_EXT_rasterization_order_attachment_access</c> for color attachments
+        ///   (<see cref="VulkanInterop.EnableRasterizationOrderAttachmentAccess"/>).
+        /// </summary>
+        internal bool HasRasterizationOrderAttachmentAccess { get; private set; }
+
         private bool simulateReset = false;
         // Set by the first VK_ERROR_DEVICE_LOST: Vulkan has no query for it, a lost device only answers that to its calls
         private bool deviceLost;
@@ -593,6 +599,8 @@ namespace Stride.Graphics
                 VK_KHR_EXTERNAL_SEMAPHORE_FD_EXTENSION_NAME,
                 // Exclusive full screen controlled by the swapchain (Windows)
                 VK_EXT_FULL_SCREEN_EXCLUSIVE_EXTENSION_NAME,
+                // Another renderer reading its render target in the fragment shader (VulkanInterop, opt-in)
+                VK_EXT_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXTENSION_NAME,
 #if STRIDE_PLATFORM_IOS || STRIDE_PLATFORM_MACOS
                 // IOSurface-backed VkImage import (zero-copy CVPixelBuffer upload on Apple platforms).
                 VK_EXT_METAL_OBJECTS_EXTENSION_NAME,
@@ -672,6 +680,27 @@ namespace Stride.Graphics
             if (HasFullScreenExclusiveSupport)
                 desiredExtensionProperties.Add(VK_EXT_FULL_SCREEN_EXCLUSIVE_EXTENSION_NAME);
 
+            // Only a host that opts in gets it (VulkanInterop.EnableRasterizationOrderAttachmentAccess)
+            var rasterizationOrderFeatures = new VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT
+            {
+                sType = VkStructureType.PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT,
+            };
+            if (VulkanInterop.EnableRasterizationOrderAttachmentAccess
+                && availableExtensionProperties.Contains(VK_EXT_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXTENSION_NAME))
+            {
+                var queriedFeatures = new VkPhysicalDeviceFeatures2
+                {
+                    sType = VkStructureType.PhysicalDeviceFeatures2,
+                    pNext = &rasterizationOrderFeatures,
+                };
+                NativeInstanceApi.vkGetPhysicalDeviceFeatures2(NativePhysicalDevice, &queriedFeatures);
+                HasRasterizationOrderAttachmentAccess = rasterizationOrderFeatures.rasterizationOrderColorAttachmentAccess;
+                rasterizationOrderFeatures.rasterizationOrderDepthAttachmentAccess = VkBool32.False;
+                rasterizationOrderFeatures.rasterizationOrderStencilAttachmentAccess = VkBool32.False;
+                if (HasRasterizationOrderAttachmentAccess)
+                    desiredExtensionProperties.Add(VK_EXT_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXTENSION_NAME);
+            }
+
             // Profiling labels travel through VK_EXT_debug_utils (instance-level, enabled at factory init).
             // Replaces the deprecated VK_EXT_debug_marker which required a separate device extension and
             // a VK_EXT_debug_report dependency to satisfy validation.
@@ -735,6 +764,11 @@ namespace Stride.Graphics
             };
 
             void* pNextChainHead = &enabledVulkan11Features;
+            if (HasRasterizationOrderAttachmentAccess)
+            {
+                rasterizationOrderFeatures.pNext = pNextChainHead;
+                pNextChainHead = &rasterizationOrderFeatures;
+            }
             // Re-attach portability subset at the head of the create-info chain so MoltenVK sees the
             // feature flags it reported. The values were populated by the query above; pass them back as-is.
             if (isPortabilitySubsetDevice)

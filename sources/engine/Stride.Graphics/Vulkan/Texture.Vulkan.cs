@@ -27,6 +27,13 @@ namespace Stride.Graphics
         ///   The size of the dedicated memory of an exportable image, which the importer needs.
         /// </summary>
         internal ulong ExportableMemorySize;
+
+        /// <summary>
+        ///   Usage flags the image is created with on top of those its <see cref="TextureFlags"/> give, such as
+        ///   <c>VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT</c> for another renderer that reads the target it draws into
+        ///   (<see cref="VulkanInterop.CreateRenderTarget"/>). Set before the Texture is initialized.
+        /// </summary>
+        internal VkImageUsageFlags AdditionalNativeImageUsage;
         internal VkBuffer NativeBuffer;
         internal VkImageView NativeColorAttachmentView;
         internal VkImageView NativeDepthStencilView;
@@ -282,6 +289,32 @@ namespace Stride.Graphics
             }
         }
 
+        /// <summary>
+        ///   Gets the usage the image is created with.
+        /// </summary>
+        internal VkImageUsageFlags NativeImageUsage
+        {
+            get
+            {
+                // TODO VULKAN: Can we restrict more based on GraphicsResourceUsage?
+                var usage = VkImageUsageFlags.TransferSrc | VkImageUsageFlags.TransferDst | AdditionalNativeImageUsage;
+
+                if (IsRenderTarget)
+                    usage |= VkImageUsageFlags.ColorAttachment;
+
+                if (IsDepthStencil)
+                    usage |= VkImageUsageFlags.DepthStencilAttachment;
+
+                if (IsShaderResource)
+                    usage |= VkImageUsageFlags.Sampled; // TODO VULKAN: Input attachments
+
+                if (IsUnorderedAccess)
+                    usage |= VkImageUsageFlags.Storage;
+
+                return usage;
+            }
+        }
+
         private unsafe void CreateImage()
         {
             // Create a new image
@@ -316,20 +349,9 @@ namespace Stride.Graphics
                     break;
             }
 
-            // TODO VULKAN: Can we restrict more based on GraphicsResourceUsage?
-            createInfo.usage |= VkImageUsageFlags.TransferSrc | VkImageUsageFlags.TransferDst;
-
-            if (IsRenderTarget)
-                createInfo.usage |= VkImageUsageFlags.ColorAttachment;
-
-            if (IsDepthStencil)
-                createInfo.usage |= VkImageUsageFlags.DepthStencilAttachment;
-
-            if (IsShaderResource)
-                createInfo.usage |= VkImageUsageFlags.Sampled; // TODO VULKAN: Input attachments
-
-            if (IsUnorderedAccess)
-                createInfo.usage |= VkImageUsageFlags.Storage;
+            createInfo.usage = NativeImageUsage;
+            if (IsFormatMutable)
+                createInfo.flags |= VkImageCreateFlags.MutableFormat;
 
             var memoryProperties = VkMemoryPropertyFlags.DeviceLocal;
 
