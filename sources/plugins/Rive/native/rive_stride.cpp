@@ -64,6 +64,10 @@ struct D3D12Slot
 {
   ComPtr<ID3D12CommandAllocator> allocator;
   ComPtr<ID3D12GraphicsCommandList> list;
+  // Rive's uploads (images, buffers), executed before `list`: Rive counts on the resources decaying back to COMMON
+  // between the two (implicit promotion to COPY_DEST in the same list breaks its legacy barriers).
+  ComPtr<ID3D12CommandAllocator> copyAllocator;
+  ComPtr<ID3D12GraphicsCommandList> copyList;
   uint64_t frameNumber = 0;
   bool pending = false;
 };
@@ -450,6 +454,17 @@ D3D12Slot* acquireD3D12Slot(RiveStrideContext* ctx)
                                                  IID_PPV_ARGS(&slot.list))))
     return nullptr;
   slot.list->Close();
+  if (FAILED(ctx->d3d12Device->CreateCommandAllocator(
+          D3D12_COMMAND_LIST_TYPE_DIRECT,
+          IID_PPV_ARGS(&slot.copyAllocator))))
+    return nullptr;
+  if (FAILED(ctx->d3d12Device->CreateCommandList(0,
+                                                 D3D12_COMMAND_LIST_TYPE_DIRECT,
+                                                 slot.copyAllocator.Get(),
+                                                 nullptr,
+                                                 IID_PPV_ARGS(&slot.copyList))))
+    return nullptr;
+  slot.copyList->Close();
   ctx->d3d12Slots.push_back(slot);
   return &ctx->d3d12Slots.back();
 }
@@ -470,6 +485,8 @@ int32_t drawD3D12(RiveStrideContext* ctx,
   }
   slot->allocator->Reset();
   slot->list->Reset(slot->allocator.Get(), nullptr);
+  slot->copyAllocator->Reset();
+  slot->copyList->Reset(slot->copyAllocator.Get(), nullptr);
 
   auto& target = ctx->d3d12Targets[std::make_pair(width, height)];
   if (target == nullptr)
@@ -483,7 +500,7 @@ int32_t drawD3D12(RiveStrideContext* ctx,
   drawScene(ctx->renderContext.get(), scene, width, height);
   ctx->lastMode = (int32_t)ctx->renderContext->frameInterlockMode();
   RenderContextD3D12Impl::CommandLists lists = {
-      .copyComandList = nullptr,
+      .copyComandList = slot->copyList.Get(),
       .directComandList = slot->list.Get(),
   };
   ctx->renderContext->flush({
@@ -499,6 +516,8 @@ int32_t drawD3D12(RiveStrideContext* ctx,
                                 target->targetTexture(),
                                 D3D12_RESOURCE_STATE_COMMON);
   HRESULT closed = slot->list->Close();
+  if (SUCCEEDED(closed))
+    closed = slot->copyList->Close();
   // Not the ComPtr overload: it wraps the resource in a D3D12Texture that calls GetDesc() on it, null or not.
   target->setTargetTexture(rcp<D3D12Texture>());
   if (FAILED(closed))
@@ -521,6 +540,9 @@ int32_t submitD3D12(RiveStrideContext* ctx)
   });
   for (auto* slot : pending)
   {
+    // Two executions: resources decay to COMMON between them
+    ID3D12CommandList* copyLists[] = {slot->copyList.Get()};
+    ctx->d3d12Queue->ExecuteCommandLists(1, copyLists);
     ID3D12CommandList* lists[] = {slot->list.Get()};
     ctx->d3d12Queue->ExecuteCommandLists(1, lists);
     ctx->d3d12Queue->Signal(ctx->d3d12Fence.Get(), slot->frameNumber);

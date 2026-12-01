@@ -95,28 +95,38 @@ public sealed class RiveSpikeTests : GameTestBase
         Image? linearFrame = null, gammaFrame = null;
         bool backBufferIsSRgb = false;
 
+        // One composite and read-back per frame: on Direct3D 12 a second SpriteBatch composite after a read-back in
+        // the same frame drew nothing (a Stride matter, Rive's texture was fine)
+        RiveHost? host = null;
+        RiveTarget? target = null;
+        var destination = new RectangleF(0, 0, 256, 128);
         game.FrameGameSystem.Draw(1, () =>
         {
             backBufferIsSRgb = game.IsBackBufferSRgb;
-            using var host = RiveHost.Create(game.GraphicsDevice);
-            using var target = host.CreateTarget(256, 128);
+            host = RiveHost.Create(game.GraphicsDevice);
+            target = host.CreateTarget(256, 128);
             host.Draw(scene: null, target, game.GraphicsContext.CommandList);
 
-            var destination = new RectangleF(0, 0, 256, 128);
             using var srgbTarget = Texture.New2D(game.GraphicsDevice, 256, 128, PixelFormat.R8G8B8A8_UNorm_SRgb, TextureFlags.RenderTarget | TextureFlags.ShaderResource);
             game.Composite(srgbTarget, sampleAsSRgb: true, (target, destination));
             linearFrame = srgbTarget.GetDataAsImage(game.GraphicsContext.CommandList);
-
+        });
+        game.FrameGameSystem.Draw(2, () =>
+        {
             using var unormTarget = Texture.New2D(game.GraphicsDevice, 256, 128, PixelFormat.R8G8B8A8_UNorm, TextureFlags.RenderTarget | TextureFlags.ShaderResource);
-            game.Composite(unormTarget, sampleAsSRgb: false, (target, destination));
+            game.Composite(unormTarget, sampleAsSRgb: false, (target!, destination));
             gammaFrame = unormTarget.GetDataAsImage(game.GraphicsContext.CommandList);
-
+        });
+        game.FrameGameSystem.Draw(3, () =>
+        {
             // The texture itself, as Rive left it
-            using var raw = target.Texture.GetDataAsImage(game.GraphicsContext.CommandList);
+            using var raw = target!.Texture.GetDataAsImage(game.GraphicsContext.CommandList);
             game.SaveFrame(raw, "pattern-texture");
             game.Note($"pattern texture: opaque {RiveSpikeGame.GetPixel(raw, 32, 16)}, half-transparent {RiveSpikeGame.GetPixel(raw, 224, 16)}, "
                 + $"disc edge {RiveSpikeGame.GetPixel(raw, 128 + 32, 64)}");
-            host.WaitIdle();
+            host!.WaitIdle();
+            target.Dispose();
+            host.Dispose();
         });
 
         RunGameTest(game);
@@ -176,11 +186,14 @@ public sealed class RiveSpikeTests : GameTestBase
         int framesToSettle = -1, hit = -1;
         bool stillSettled = true, wokeUp = false;
 
+        RiveHost? host = null;
+        RiveScene? scene = null;
+        RiveTarget? target = null;
         game.FrameGameSystem.Draw(1, () =>
         {
-            using var host = RiveHost.Create(game.GraphicsDevice);
-            using var scene = host.Load(AssetPath("click_event"), "art-2");
-            using var target = host.CreateTarget(TargetSize, TargetSize);
+            host = RiveHost.Create(game.GraphicsDevice);
+            scene = host.Load(AssetPath("click_event"), "art-2");
+            target = host.CreateTarget(TargetSize, TargetSize);
 
             for (var i = 0; i < 600; i++)
             {
@@ -193,18 +206,23 @@ public sealed class RiveSpikeTests : GameTestBase
             stillSettled = !scene.Advance(1 / 60f);
             host.Draw(scene, target, game.GraphicsContext.CommandList);
             before = game.CompositeToBackBuffer((target, new RectangleF(0, 0, TargetSize, TargetSize)));
-
+        });
+        game.FrameGameSystem.Draw(2, () =>
+        {
             // (75, 75) in the artboard: the hover target of art-2 (rive-runtime's artboard_transform_test.cpp)
-            var scale = TargetSize / Math.Max(scene.Width, scene.Height);
+            var scale = TargetSize / Math.Max(scene!.Width, scene.Height);
             var x = TargetSize / 2f + (75 - scene.Width / 2) * scale;
             var y = TargetSize / 2f + (75 - scene.Height / 2) * scale;
             hit = scene.Pointer(RiveNative.PointerMove, x, y, TargetSize, TargetSize);
             wokeUp = scene.Advance(1 / 60f);
             for (var i = 0; i < 120 && scene.Advance(1 / 60f); i++) { }
 
-            host.Draw(scene, target, game.GraphicsContext.CommandList);
-            after = game.CompositeToBackBuffer((target, new RectangleF(0, 0, TargetSize, TargetSize)));
+            host!.Draw(scene, target!, game.GraphicsContext.CommandList);
+            after = game.CompositeToBackBuffer((target!, new RectangleF(0, 0, TargetSize, TargetSize)));
             host.WaitIdle();
+            target!.Dispose();
+            scene.Dispose();
+            host.Dispose();
         });
 
         RunGameTest(game);
