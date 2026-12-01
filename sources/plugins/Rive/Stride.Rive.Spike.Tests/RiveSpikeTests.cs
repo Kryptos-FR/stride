@@ -68,7 +68,7 @@ public sealed class RiveSpikeTests : GameTestBase
             host.WaitIdle();
             notes = $"{file}: {scene.Width}x{scene.Height}, state machine {scene.HasStateMachine}, mode {RiveNative.ModeName(host.LastMode)} "
                 + $"(preferred {RiveNative.ModeName(host.PreferredMode)}, supported 0x{host.SupportedModes:X}), target direct {host.LastTargetDirect}, "
-                + $"record {recordMs:F1} ms, back buffer {game.GraphicsDevice.Presenter.BackBuffer.Format}";
+                + $"record {recordMs:F1} ms, back buffer {game.GraphicsDevice.Presenter.BackBuffer.Format}, adapter {game.GraphicsDevice.Adapter.Description}";
         });
 
         RunGameTest(game);
@@ -303,6 +303,45 @@ public sealed class RiveSpikeTests : GameTestBase
         {
             Assert.NotNull(last);
             game.SaveFrame(last!, "off_road_car-frame6");
+        }
+    }
+
+    /// <summary>
+    ///   One context drawing a scene into targets of changing sizes (a resized view), then a target released and a
+    ///   new one made, the way a resize does it.
+    /// </summary>
+    [Fact]
+    public void TargetIsResized()
+    {
+        var game = new RiveSpikeGame();
+        Image? frame = null;
+
+        game.FrameGameSystem.Draw(1, () =>
+        {
+            using var host = RiveHost.Create(game.GraphicsDevice);
+            using var scene = host.Load(AssetPath("juice"));
+            scene.Advance(AnimationTime);
+            var first = host.CreateTarget(512, 512);
+            host.Draw(scene, first, game.GraphicsContext.CommandList);
+            host.WaitIdle();
+            first.Dispose();
+            using var wide = host.CreateTarget(320, 160);
+            host.Draw(scene, wide, game.GraphicsContext.CommandList);
+            using var tall = host.CreateTarget(160, 320);
+            host.Draw(scene, tall, game.GraphicsContext.CommandList);
+            frame = game.CompositeToBackBuffer(
+                (wide, new RectangleF(0, 0, 320, 160)),
+                (tall, new RectangleF(340, 0, 160, 320)));
+            host.WaitIdle();
+        });
+
+        RunGameTest(game);
+
+        using (frame)
+        {
+            game.SaveFrame(frame!, "resized");
+            Assert.True(CountPixels(frame!, 0, 0, 320, 160, p => Difference(p, RiveSpikeGame.BackgroundColor) > 12) > 100);
+            Assert.True(CountPixels(frame!, 340, 0, 160, 320, p => Difference(p, RiveSpikeGame.BackgroundColor) > 12) > 100);
         }
     }
 

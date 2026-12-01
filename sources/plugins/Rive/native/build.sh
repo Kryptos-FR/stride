@@ -17,8 +17,12 @@ if [ ! -d "$RIVE_RUNTIME_DIR" ]; then
 fi
 git -C "$RIVE_RUNTIME_DIR" log -1 --format='rive-runtime %H %cd'
 
-# Text and layout; no audio, scripting or canvas (Ore). PIC: the static libraries go into a shared one.
-export RIVE_PREMAKE_ARGS="--with_rive_text --with_rive_layout --with-pic --with_vulkan"
+# Text and layout; no audio, scripting or canvas (Ore).
+export RIVE_PREMAKE_ARGS="--with_rive_text --with_rive_layout --with_vulkan"
+case "$(uname -s)" in
+    MINGW*|MSYS*) ;; # clang-cl rejects -fPIC
+    *) RIVE_PREMAKE_ARGS="$RIVE_PREMAKE_ARGS --with-pic" ;; # the static libraries go into a shared one
+esac
 
 cd "$HERE"
 "$RIVE_RUNTIME_DIR/build/build_rive.sh" release "$@"
