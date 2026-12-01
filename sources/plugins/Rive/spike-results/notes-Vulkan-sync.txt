@@ -1,13 +1,13 @@
-vulkan usage 0x80 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 1, draw and wait 119.8 ms, 0 pixels differ from the plain target by more than 12
-vulkan usage 0x8 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 2, draw and wait 12.5 ms, 0 pixels differ from the plain target by more than 12
-vulkan usage 0x0 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 0, draw and wait 12.3 ms, 0 pixels differ from the plain target by more than 12
-circle_clips: 266.57422x225.79297, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 27.4 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-juice: 1080x1080, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 64.9 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-new_text: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 37.0 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-text_feather_falloff: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 37.3 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-feather_render_test: 800x200, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 65.8 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-click_event: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 37.3 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
-electrified_button_simple: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 37.6 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+circle_clips: 266.57422x225.79297, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 85.2 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+juice: 1080x1080, state machine False, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 74.2 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+new_text: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 38.6 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+text_feather_falloff: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 41.9 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+feather_render_test: 800x200, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 69.1 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+click_event: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 43.5 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
+electrified_button_simple: 500x500, state machine True, mode atomics (preferred atomics, supported 0x1A), target direct 0, record 39.8 ms, back buffer R8G8B8A8_UNorm_SRgb, adapter Mesa llvmpipe (LLVM 23.1.6, 256 bits)
 still frames: settled after 60 advances, stays settled True, pointer hit 1, woke up True, 62933 pixels changed
 pattern texture: opaque #FF3080C0, half-transparent #80804000, disc edge #80804000
 colours (back buffer sRGB True): opaque expected #FF3080C0, gamma #FF3080C0, linear #FF3080C0; half-transparent gamma #FF906050 expected #FF906050; linear #FF824F74 expected (sampler) #FF824E74, (right) #FFBD6674
+vulkan usage 0x80 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 1, draw and wait 66.8 ms, 0 pixels differ from the plain target by more than 12
+vulkan usage 0x8 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 2, draw and wait 11.5 ms, 0 pixels differ from the plain target by more than 12
+vulkan usage 0x0 raster order False: device has it False, mode atomics (plain target atomics, supported 0x1A), target direct 0, draw and wait 12.1 ms, 0 pixels differ from the plain target by more than 12
