@@ -1,0 +1,207 @@
+name: Rive spike
+
+# Spike only, never for upstream: builds rive_stride.dll with Rive's own build, runs the spike tests on Direct3D 11,
+# Direct3D 12 and Vulkan, and commits the DLL, the frames and the logs back to the branch, because the spike's
+# container can't download artifacts.
+
+on:
+  push:
+    branches: [feature/rive-spike]
+    paths:
+      - .github/workflows/rive-spike.yml
+      - sources/plugins/Rive/native/**
+      - sources/plugins/Rive/Stride.Rive.Spike.Tests/**
+      - sources/engine/Stride.Graphics/**
+  workflow_dispatch:
+
+concurrency:
+  group: rive-spike-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RIVE_TAG: runtime-v0.1.844
+
+jobs:
+  Native:
+    name: Native (Windows x64)
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      # fxc's switches (/D, /T, /Fh) reach it through the shader Makefile's sh: keep MSYS from turning them into
+      # paths. Environment variables (PREMAKE_PATH) are still converted.
+      MSYS2_ARG_CONV_EXCL: '*'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: sources/plugins/Rive/native
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: python3, make, Vulkan SDK tools
+        run: |
+          # Rive's shader Makefile calls python3
+          cp "$pythonLocation/python.exe" "$pythonLocation/python3.exe"
+          choco install make --no-progress -y
+      - name: Install Vulkan SDK
+        uses: jakoch/install-vulkan-sdk-action@v1
+        with:
+          vulkan_version: '1.4.341.1'
+          install_runtime: false
+          cache: true
+      - name: Build
+        run: |
+          echo "$VULKAN_SDK/Bin" >> "$GITHUB_PATH"
+          export PATH="$(cygpath -u "$VULKAN_SDK")/Bin:$PATH"
+          # D:/a/_temp form: bash and the native tools (premake) both read it
+          export RIVE_RUNTIME_DIR="$(cygpath -m "$RUNNER_TEMP")/rive-runtime"
+          git clone --depth 1 --branch "$RIVE_TAG" https://github.com/rive-app/rive-runtime.git "$RIVE_RUNTIME_DIR"
+          source "$RIVE_RUNTIME_DIR/build/setup_windows_dev.sh"
+          mkdir -p results
+          {
+            echo "runner: $ImageOS $ImageVersion, $NUMBER_OF_PROCESSORS cores"
+            for tool in msbuild.exe clang-cl.exe fxc.exe glslangValidator.exe spirv-opt.exe make python3; do
+              echo "$tool: $(command -v $tool || echo missing)"
+            done
+            clang-cl.exe --version | head -1 || true
+          } | tee results/native-windows.txt
+          start=$(date +%s)
+          sources/plugins/Rive/native/build.sh 2>&1 | tee results/native-windows-build.log
+          echo "build seconds (clean, premake included): $(( $(date +%s) - start ))" | tee -a results/native-windows.txt
+      - name: Inspect
+        run: |
+          source "$(cygpath -m "$RUNNER_TEMP")/rive-runtime/build/setup_windows_dev.sh" || true
+          dll=$(find sources/plugins/Rive/native/out -name rive_stride.dll | head -1)
+          echo "dll: $dll" | tee -a results/native-windows.txt
+          ls -l "$dll" | tee -a results/native-windows.txt
+          mkdir -p native
+          cp "$dll" native/
+          pdb="${dll%.dll}.pdb"; [ -f "$pdb" ] && ls -l "$pdb" | tee -a results/native-windows.txt
+          dumpbin.exe -nologo -exports "$dll" | tee -a results/native-windows.txt
+          dumpbin.exe -nologo -dependents "$dll" | tee -a results/native-windows.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rive-native-windows
+          path: native/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-native
+          path: results/
+
+  Test:
+    name: Test (${{ matrix.api }})
+    needs: Native
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [Direct3D11, Direct3D12, Vulkan]
+    env:
+      STRIDE_GRAPHICS_SOFTWARE_RENDERING: '1'
+      STRIDE_MAX_PARALLELISM: '8'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
+      - uses: ./.github/actions/stride-checkout
+        with:
+          exclude: samples
+      - uses: ./.github/actions/runner-folders
+      - uses: ./.github/actions/unpublished-packages
+      - name: Set up Vulkan
+        if: matrix.api == 'Vulkan'
+        uses: ./.github/actions/setup-vulkan-windows
+      - uses: actions/download-artifact@v4
+        with:
+          name: rive-native-windows
+          path: deps/Rive/win-x64
+      - name: Build
+        env:
+          StrideGraphicsApis: ${{ matrix.api }}
+        run: |
+          dotnet build sources/plugins/Rive/Stride.Rive.Spike.Tests/Stride.Rive.Spike.Tests.csproj `
+            -p:StrideTestGraphicsApis=${{ matrix.api }} `
+            -p:StrideTestRuntimeIdentifier=win-x64 `
+            -p:StrideSkipAutoPack=true `
+            -nr:false -v:m -p:WarningLevel=0 `
+            -p:Configuration=Debug `
+            -p:StridePlatforms=Windows
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test
+        run: |
+          $api = '${{ matrix.api }}'
+          $project = 'sources/plugins/Rive/Stride.Rive.Spike.Tests/Stride.Rive.Spike.Tests.csproj'
+          $frames = "tests/local/Stride.Rive.Spike.Tests/frames/Windows.$api"
+          New-Item -ItemType Directory -Force -Path results | Out-Null
+          $env:STRIDE_GRAPHICS_API = $api
+          $failed = $false
+          dotnet test $project --no-build -p:Configuration=Debug -p:StrideTestGraphicsApis=$api `
+            --logger "console;verbosity=normal" 2>&1 | Tee-Object -FilePath "results/test-$api.log"
+          if ($LASTEXITCODE -ne 0) { $failed = $true }
+          if (Test-Path $frames) { Copy-Item -Recurse $frames "results/Windows.$api" }
+          if ($api -eq 'Vulkan') {
+            # Again with synchronization validation: its findings are counted, they don't fail the job
+            Remove-Item -Recurse -Force $frames -ErrorAction SilentlyContinue
+            $env:STRIDE_VULKAN_SYNC_VALIDATION = '1'
+            dotnet test $project --no-build -p:Configuration=Debug -p:StrideTestGraphicsApis=$api `
+              --logger "console;verbosity=normal" 2>&1 | Tee-Object -FilePath "results/test-$api-sync.log"
+            if (Test-Path "$frames/notes.txt") { Copy-Item "$frames/notes.txt" "results/notes-$api-sync.txt" }
+          }
+          if ($failed) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.api }}
+          path: results/
+          if-no-files-found: ignore
+
+  Commit:
+    name: Commit results to the branch
+    needs: [Native, Test]
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            sources/plugins/Rive
+            deps/Rive
+          lfs: false
+        env:
+          GIT_LFS_SKIP_SMUDGE: '1'
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Commit
+        run: |
+          set -e
+          dest=sources/plugins/Rive/spike-results
+          rm -rf "$dest"
+          mkdir -p "$dest"
+          for dir in artifacts/results-*; do
+            [ -d "$dir" ] && cp -r "$dir"/. "$dest/"
+          done
+          if [ -f artifacts/rive-native-windows/rive_stride.dll ]; then
+            mkdir -p deps/Rive/win-x64
+            cp artifacts/rive-native-windows/rive_stride.dll deps/Rive/win-x64/
+          fi
+          echo "run ${{ github.run_id }}, commit ${{ github.sha }}, $(date -u +%FT%TZ)" > "$dest/run.txt"
+          git lfs install --local
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest" deps/Rive/win-x64
+          git commit -m "test(rive): spike results of run ${{ github.run_id }} [skip ci]" || exit 0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:${{ github.ref_name }}; then exit 0; fi
+            git fetch --depth=20 origin ${{ github.ref_name }}
+            git rebase FETCH_HEAD
+          done
+          exit 1

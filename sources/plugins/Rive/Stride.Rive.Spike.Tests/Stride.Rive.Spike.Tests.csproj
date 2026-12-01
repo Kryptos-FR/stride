@@ -1,0 +1,33 @@
+<Project>
+  <Import Project="$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), 'Directory.Build.props'))/sdk/Stride.Build.Sdk.MultiPlatform.Tests/Sdk/Sdk.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(StrideTestTargetFrameworks)</TargetFrameworks>
+  </PropertyGroup>
+  <!-- Spike, throwaway: Rive's own GPU renderer drawing into Stride textures on Stride's device. It reads the native
+       objects of each graphics backend, so it is built once per graphics API. -->
+  <PropertyGroup>
+    <StrideTestPerGraphicsApi>true</StrideTestPerGraphicsApi>
+    <AssemblyName>Stride.Rive.Spike.Tests</AssemblyName>
+    <RootNamespace>Stride.Rive.Spike.Tests</RootNamespace>
+    <StrideCompileAssets>false</StrideCompileAssets>
+    <StrideGraphicsRegression>true</StrideGraphicsRegression>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\tests\Stride.XunitRunner\Stride.XunitRunner.csproj" />
+    <ProjectReference Include="..\..\..\engine\Stride.Engine\Stride.Engine.csproj" />
+    <ProjectReference Include="..\..\..\engine\Stride.Graphics.Regression\Stride.Graphics.Regression.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(StrideGraphicsApi)' == 'Vulkan'">
+    <PackageReference Include="Vortice.Vulkan" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Test files from rive-runtime's tests/unit_tests/assets (MIT, see Assets/LICENSE-rive-runtime.txt) -->
+    <None Include="Assets\*.riv" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The native library, built by sources/plugins/Rive/native/build.sh (Linux) or the Rive spike workflow (Windows) -->
+    <None Include="$(StrideRoot)deps\Rive\linux-x64\librive_stride.so" Link="librive_stride.so" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(StrideRoot)deps\Rive\linux-x64\librive_stride.so') And '$(OS)' != 'Windows_NT'" />
+    <None Include="$(StrideRoot)deps\Rive\win-x64\rive_stride.dll" Link="rive_stride.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(StrideRoot)deps\Rive\win-x64\rive_stride.dll') And '$(OS)' == 'Windows_NT'" />
+  </ItemGroup>
+  <Import Project="$(StrideRoot)sources/sdk/Stride.Build.Sdk.MultiPlatform.Tests/Sdk/Sdk.targets" />
+</Project>
