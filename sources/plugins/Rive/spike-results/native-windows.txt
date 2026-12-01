@@ -1,0 +1,9 @@
+runner: win22 20261123.376.1, 4 cores
+msbuild.exe: /c/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/msbuild.exe
+clang-cl.exe: /c/Program Files/LLVM/bin/clang-cl.exe
+fxc.exe: /c/Program Files (x86)/Windows Kits/10/bin/10.0.26100.0/x86/fxc.exe
+glslangValidator.exe: /c/VulkanSDK/1.4.341.1/Bin/glslangValidator.exe
+spirv-opt.exe: /c/VulkanSDK/1.4.341.1/Bin/spirv-opt.exe
+make: /c/mingw64/bin/make
+python3: /c/hostedtoolcache/windows/Python/3.12.10/x64/python3
+clang version 20.1.8
