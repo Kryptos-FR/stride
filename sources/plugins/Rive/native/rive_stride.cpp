@@ -499,7 +499,8 @@ int32_t drawD3D12(RiveStrideContext* ctx,
                                 target->targetTexture(),
                                 D3D12_RESOURCE_STATE_COMMON);
   HRESULT closed = slot->list->Close();
-  target->setTargetTexture(ComPtr<ID3D12Resource>());
+  // Not the ComPtr overload: it wraps the resource in a D3D12Texture that calls GetDesc() on it, null or not.
+  target->setTargetTexture(rcp<D3D12Texture>());
   if (FAILED(closed))
   {
     setError("ID3D12GraphicsCommandList::Close failed");
