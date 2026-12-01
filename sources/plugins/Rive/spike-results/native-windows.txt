@@ -7,10 +7,10 @@ spirv-opt.exe: /c/VulkanSDK/1.4.341.1/Bin/spirv-opt.exe
 make: /c/mingw64/bin/make
 python3: /c/hostedtoolcache/windows/Python/3.12.10/x64/python3
 clang version 20.1.8
-build seconds (clean, premake included): 304
+build seconds (clean, premake included): 435
 dll: sources/plugins/Rive/native/out/release/rive_stride.dll
--rwxr-xr-x 1 runneradmin 197121 5763072 Dec  1 19:52 sources/plugins/Rive/native/out/release/rive_stride.dll
--rw-r--r-- 1 runneradmin 197121 54575104 Dec  1 19:52 sources/plugins/Rive/native/out/release/rive_stride.pdb
+-rwxr-xr-x 1 runneradmin 197121 5765632 Dec  1 20:09 sources/plugins/Rive/native/out/release/rive_stride.dll
+-rw-r--r-- 1 runneradmin 197121 54575104 Dec  1 20:09 sources/plugins/Rive/native/out/release/rive_stride.pdb
 
 Dump of file sources\plugins\Rive\native\out\release\rive_stride.dll
 
@@ -27,26 +27,26 @@ File Type: DLL
 
     ordinal hint RVA      name
 
-          1    0 00002250 rive_stride_context_destroy = rive_stride_context_destroy
-          2    1 00001840 rive_stride_create_d3d11 = rive_stride_create_d3d11
-          3    2 00001B80 rive_stride_create_d3d12 = rive_stride_create_d3d12
+          1    0 00002290 rive_stride_context_destroy = rive_stride_context_destroy
+          2    1 00001880 rive_stride_create_d3d11 = rive_stride_create_d3d11
+          3    2 00001BC0 rive_stride_create_d3d12 = rive_stride_create_d3d12
           4    3 00001120 rive_stride_create_vulkan = rive_stride_create_vulkan
-          5    4 00002E20 rive_stride_draw = rive_stride_draw
-          6    5 00004340 rive_stride_draw_pattern = rive_stride_draw_pattern
+          5    4 00002E90 rive_stride_draw = rive_stride_draw
+          6    5 00004600 rive_stride_draw_pattern = rive_stride_draw_pattern
           7    6 000010C0 rive_stride_last_error = rive_stride_last_error
-          8    7 00002550 rive_stride_last_mode = rive_stride_last_mode
-          9    8 00002560 rive_stride_last_target_direct = rive_stride_last_target_direct
-         10    9 00002490 rive_stride_preferred_mode = rive_stride_preferred_mode
-         11    A 00002C20 rive_stride_scene_advance = rive_stride_scene_advance
-         12    B 00002B60 rive_stride_scene_destroy = rive_stride_scene_destroy
-         13    C 00002C10 rive_stride_scene_has_state_machine = ?keepGoing@?$BlendStateInstance@VBlendState1D@rive@@VBlendAnimation1D@2@@rive@@UEBA_NXZ (public: virtual bool __cdecl rive::BlendStateInstance<class rive::BlendState1D,class rive::BlendAnimation1D>::keepGoing(void)const )
-         14    D 00002C00 rive_stride_scene_height = rive_stride_scene_height
-         15    E 00002570 rive_stride_scene_load = rive_stride_scene_load
-         16    F 00002C50 rive_stride_scene_pointer = rive_stride_scene_pointer
-         17   10 00002BF0 rive_stride_scene_width = rive_stride_scene_width
-         18   11 00004380 rive_stride_submit = rive_stride_submit
-         19   12 00002520 rive_stride_supported_modes = rive_stride_supported_modes
-         20   13 00002110 rive_stride_wait_idle = rive_stride_wait_idle
+          8    7 000025C0 rive_stride_last_mode = rive_stride_last_mode
+          9    8 000025D0 rive_stride_last_target_direct = rive_stride_last_target_direct
+         10    9 00002500 rive_stride_preferred_mode = rive_stride_preferred_mode
+         11    A 00002C90 rive_stride_scene_advance = rive_stride_scene_advance
+         12    B 00002BD0 rive_stride_scene_destroy = rive_stride_scene_destroy
+         13    C 00002C80 rive_stride_scene_has_state_machine = ?keepGoing@?$BlendStateInstance@VBlendState1D@rive@@VBlendAnimation1D@2@@rive@@UEBA_NXZ (public: virtual bool __cdecl rive::BlendStateInstance<class rive::BlendState1D,class rive::BlendAnimation1D>::keepGoing(void)const )
+         14    D 00002C70 rive_stride_scene_height = rive_stride_scene_height
+         15    E 000025E0 rive_stride_scene_load = rive_stride_scene_load
+         16    F 00002CC0 rive_stride_scene_pointer = rive_stride_scene_pointer
+         17   10 00002C60 rive_stride_scene_width = rive_stride_scene_width
+         18   11 00004640 rive_stride_submit = rive_stride_submit
+         19   12 00002590 rive_stride_supported_modes = rive_stride_supported_modes
+         20   13 00002150 rive_stride_wait_idle = rive_stride_wait_idle
 
   Summary
 
@@ -57,7 +57,7 @@ File Type: DLL
         7000 .reloc
         1000 .retplne
         1000 .rsrc
-      323000 .text
+      324000 .text
         1000 .tls
         1000 _RDATA
 
@@ -80,6 +80,6 @@ File Type: DLL
         7000 .reloc
         1000 .retplne
         1000 .rsrc
-      323000 .text
+      324000 .text
         1000 .tls
         1000 _RDATA
