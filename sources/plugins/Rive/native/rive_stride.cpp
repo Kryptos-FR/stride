@@ -64,8 +64,7 @@ struct D3D12Slot
 {
   ComPtr<ID3D12CommandAllocator> allocator;
   ComPtr<ID3D12GraphicsCommandList> list;
-  // Rive's uploads (images, buffers), executed before `list`: Rive counts on the resources decaying back to COMMON
-  // between the two (implicit promotion to COPY_DEST in the same list breaks its legacy barriers).
+  // Rive's uploads (images, buffers), on the copy queue before `list` runs.
   ComPtr<ID3D12CommandAllocator> copyAllocator;
   ComPtr<ID3D12GraphicsCommandList> copyList;
   uint64_t frameNumber = 0;
@@ -106,6 +105,11 @@ struct RiveStrideContext
   ComPtr<ID3D12Device> d3d12Device;
   ComPtr<ID3D12CommandQueue> d3d12Queue;
   ComPtr<ID3D12Fence> d3d12Fence;
+  // Rive's uploads go through a copy queue of the library's own: a texture written by a copy on a direct queue stays
+  // in COPY_DEST, and Rive's next barrier expects COMMON (it decays only after a copy queue).
+  ComPtr<ID3D12CommandQueue> d3d12CopyQueue;
+  ComPtr<ID3D12Fence> d3d12CopyFence;
+  uint64_t copyFenceValue = 0;
   HANDLE d3d12Event = nullptr;
   std::vector<D3D12Slot> d3d12Slots;
   std::map<std::pair<uint32_t, uint32_t>, rcp<RenderTargetD3D12>> d3d12Targets;
@@ -455,11 +459,11 @@ D3D12Slot* acquireD3D12Slot(RiveStrideContext* ctx)
     return nullptr;
   slot.list->Close();
   if (FAILED(ctx->d3d12Device->CreateCommandAllocator(
-          D3D12_COMMAND_LIST_TYPE_DIRECT,
+          D3D12_COMMAND_LIST_TYPE_COPY,
           IID_PPV_ARGS(&slot.copyAllocator))))
     return nullptr;
   if (FAILED(ctx->d3d12Device->CreateCommandList(0,
-                                                 D3D12_COMMAND_LIST_TYPE_DIRECT,
+                                                 D3D12_COMMAND_LIST_TYPE_COPY,
                                                  slot.copyAllocator.Get(),
                                                  nullptr,
                                                  IID_PPV_ARGS(&slot.copyList))))
@@ -540,9 +544,11 @@ int32_t submitD3D12(RiveStrideContext* ctx)
   });
   for (auto* slot : pending)
   {
-    // Two executions: resources decay to COMMON between them
+    // Uploads on the copy queue; Stride's queue waits for them, then runs the draw list
     ID3D12CommandList* copyLists[] = {slot->copyList.Get()};
-    ctx->d3d12Queue->ExecuteCommandLists(1, copyLists);
+    ctx->d3d12CopyQueue->ExecuteCommandLists(1, copyLists);
+    ctx->d3d12CopyQueue->Signal(ctx->d3d12CopyFence.Get(), ++ctx->copyFenceValue);
+    ctx->d3d12Queue->Wait(ctx->d3d12CopyFence.Get(), ctx->copyFenceValue);
     ID3D12CommandList* lists[] = {slot->list.Get()};
     ctx->d3d12Queue->ExecuteCommandLists(1, lists);
     ctx->d3d12Queue->Signal(ctx->d3d12Fence.Get(), slot->frameNumber);
@@ -711,6 +717,17 @@ RIVE_STRIDE_API RiveStrideContext* rive_stride_create_d3d12(
   ctx->d3d12Device = d3dDevice;
   ctx->d3d12Queue = queue;
   ctx->d3d12Fence = fence;
+  D3D12_COMMAND_QUEUE_DESC copyQueueDesc = {.Type = D3D12_COMMAND_LIST_TYPE_COPY};
+  if (FAILED(d3dDevice->CreateCommandQueue(&copyQueueDesc,
+                                           IID_PPV_ARGS(&ctx->d3d12CopyQueue))) ||
+      FAILED(d3dDevice->CreateFence(0,
+                                    D3D12_FENCE_FLAG_NONE,
+                                    IID_PPV_ARGS(&ctx->d3d12CopyFence))))
+  {
+    setError("can't create the copy queue");
+    delete ctx;
+    return nullptr;
+  }
   ctx->d3d12Event = CreateEvent(nullptr, FALSE, FALSE, nullptr);
   // Frame 1 is the init list: wait for it here, so the allocator can go.
   ctx->frameNumber = 1;
