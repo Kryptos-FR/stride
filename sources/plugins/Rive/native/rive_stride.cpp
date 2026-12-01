@@ -492,12 +492,19 @@ int32_t drawD3D12(RiveStrideContext* ctx,
       .currentFrameNumber = slot->frameNumber,
       .safeFrameNumber = ctx->completedFrameNumber,
   });
-  // Back to COMMON, which Stride's enhanced barriers see as BarrierLayout.Common.
-  impl->manager()->transition(slot->list.Get(),
-                              target->targetTexture(),
-                              D3D12_RESOURCE_STATE_COMMON);
-  slot->list->Close();
+  // Back to COMMON, which Stride's enhanced barriers see as BarrierLayout.Common. Rive may have left it there
+  // already (PRESENT == COMMON), and a barrier to the same state is an error that fails Close().
+  if (target->targetTexture()->lastState() != D3D12_RESOURCE_STATE_COMMON)
+    impl->manager()->transition(slot->list.Get(),
+                                target->targetTexture(),
+                                D3D12_RESOURCE_STATE_COMMON);
+  HRESULT closed = slot->list->Close();
   target->setTargetTexture(ComPtr<ID3D12Resource>());
+  if (FAILED(closed))
+  {
+    setError("ID3D12GraphicsCommandList::Close failed");
+    return 0;
+  }
   slot->pending = true;
   return 1;
 }

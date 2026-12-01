@@ -153,7 +153,8 @@ jobs:
               --logger "console;verbosity=normal" 2>&1 | Tee-Object -FilePath "results/test-$api-sync.log"
             if (Test-Path "$frames/notes.txt") { Copy-Item "$frames/notes.txt" "results/notes-$api-sync.txt" }
           }
-          if ($failed) { exit 1 }
+          # The step's result is the first run's, not the synchronization run's
+          if ($failed) { exit 1 } else { exit 0 }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -189,6 +190,8 @@ jobs:
           for dir in artifacts/results-*; do
             [ -d "$dir" ] && cp -r "$dir"/. "$dest/"
           done
+          # .gitignore drops *.log
+          for log in $(find "$dest" -name '*.log'); do mv "$log" "${log%.log}.log.txt"; done
           if [ -f artifacts/rive-native-windows/rive_stride.dll ]; then
             mkdir -p deps/Rive/win-x64
             cp artifacts/rive-native-windows/rive_stride.dll deps/Rive/win-x64/
