@@ -20,7 +20,16 @@ public sealed class GameProcessLauncher : IGameLauncher
         ArgumentNullException.ThrowIfNull(assemblyPath);
         ArgumentNullException.ThrowIfNull(output);
 
-        var startInfo = CreateStartInfo(assemblyPath);
+        return Start(CreateStartInfo(assemblyPath), output);
+    }
+
+    /// <summary>
+    /// Starts a game with the given start line, and sends what it writes to its standard output (info) and error (errors) to a logger.
+    /// </summary>
+    /// <param name="startInfo">The start line of the game; its output is redirected here.</param>
+    /// <param name="output">The logger that receives the output of the game.</param>
+    internal static IGameProcess Start(ProcessStartInfo startInfo, ILogger output)
+    {
         startInfo.RedirectStandardOutput = true;
         startInfo.RedirectStandardError = true;
         var process = new Process { StartInfo = startInfo, EnableRaisingEvents = true };

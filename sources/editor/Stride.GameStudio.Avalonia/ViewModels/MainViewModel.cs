@@ -98,8 +98,13 @@ internal sealed class MainViewModel : ViewModelBase, IMainViewModel, IEditorRest
         Status = new StatusViewModel(ServiceProvider);
         Status.PushStatus("Ready");
         Build = new BuildAndRunViewModel(serviceProvider, Status);
-        // An Android game is installed on a device and started there; a game of the editor's platform starts on this machine
+        // An Android game is installed on a device and started there; a game of the editor's platform starts on this machine, and so
+        // does a Linux game in WSL on Windows, or a Windows game with Wine on Linux, when the settings say so
         Build.RegisterDeployer(PlatformType.Android, new AndroidGameDeployer());
+        if (OperatingSystem.IsWindows())
+            Build.RegisterRunner(PlatformType.Linux, new WslGameRunner());
+        else if (OperatingSystem.IsLinux())
+            Build.RegisterRunner(PlatformType.Windows, new WineGameRunner());
         CodeReload = new GameCodeReloadViewModel(serviceProvider, Build, ReloadSessionAsync);
         Notifications = serviceProvider.TryGet<INotificationService>();
         Build.PropertyChanged += BuildPropertyChanged;

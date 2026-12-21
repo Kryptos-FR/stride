@@ -12,7 +12,8 @@ namespace Stride.GameStudio.Deployment;
 
 /// <summary>
 /// The deploy steps of Game Studio: an Android game goes to a device with <c>adb</c> (the deploy step both editors share), a Linux or
-/// macOS game to a remote host. A Windows game starts on this machine; an iOS game is only built.
+/// macOS game to a remote host. A Windows game starts on this machine, and so does a Linux game in WSL when the settings say so (the
+/// runner both editors share); an iOS game is only built.
 /// </summary>
 internal static class GameDeployers
 {
@@ -28,5 +29,7 @@ internal static class GameDeployers
         var remote = new RemoteGameDeployer(serviceProvider);
         buildAndRun.RegisterDeployer(PlatformType.Linux, remote);
         buildAndRun.RegisterDeployer(PlatformType.macOS, remote);
+        // While it is on, it takes the place of the remote host for the Linux games
+        buildAndRun.RegisterRunner(PlatformType.Linux, new WslGameRunner());
     }
 }

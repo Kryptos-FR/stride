@@ -32,7 +32,7 @@ namespace Stride.Core.Assets.Editor.Components.Build;
 /// <see cref="EditorSettings.SkipUnchangedBuilds"/> is off or the build is forced (<see cref="ForceBuildProjectCommand"/>). A game of
 /// the editor's own platform starts through the
 /// <see cref="IGameLauncher"/> service; the games of the platforms with a deploy step (<see cref="RegisterDeployer"/>) are deployed by
-/// it. Live scripting is not part of it; the reload of the game assemblies is <see cref="GameCodeReloadViewModel"/>, which builds the
+/// it, and those of a platform with an enabled runner (<see cref="RegisterRunner"/>) start on this machine through it. Live scripting is not part of it; the reload of the game assemblies is <see cref="GameCodeReloadViewModel"/>, which builds the
 /// changed code with <see cref="BuildCodeAsync"/>.
 /// </remarks>
 public sealed class BuildAndRunViewModel : DispatcherViewModel
@@ -47,6 +47,7 @@ public sealed class BuildAndRunViewModel : DispatcherViewModel
     // The console output of the games started from the editor: it stays in the Output pane until they exit, across builds
     private readonly List<Logger> gameOutputs = [];
     private readonly Dictionary<PlatformType, IGameDeployer> deployers = [];
+    private readonly Dictionary<PlatformType, IGameRunner> runners = [];
     private readonly GameBuildFastPath fastPath = new();
     private SessionViewModel? session;
     private IGameProjectBuild? currentBuild;
@@ -187,6 +188,12 @@ public sealed class BuildAndRunViewModel : DispatcherViewModel
     public IReadOnlyDictionary<PlatformType, IGameDeployer> Deployers => deployers;
 
     /// <summary>
+    /// The runners that start the games of other platforms on this machine, by platform.
+    /// </summary>
+    [Experimental("STREXP008")]
+    public IReadOnlyDictionary<PlatformType, IGameRunner> Runners => runners;
+
+    /// <summary>
     /// The clock that dates the builds, in the messages that say a build was skipped.
     /// </summary>
     internal TimeProvider Clock { get; init; } = TimeProvider.System;
@@ -209,6 +216,19 @@ public sealed class BuildAndRunViewModel : DispatcherViewModel
     {
         ArgumentNullException.ThrowIfNull(deployer);
         deployers[platform] = deployer;
+    }
+
+    /// <summary>
+    /// Registers the runner that starts the games of another platform on this machine (WSL, Wine): while it is enabled, it prepares
+    /// their builds and starts them instead of the deploy step of the platform.
+    /// </summary>
+    /// <param name="platform">The platform of the games.</param>
+    /// <param name="runner">The runner; it replaces the one registered before for this platform.</param>
+    [Experimental("STREXP008")]
+    public void RegisterRunner(PlatformType platform, IGameRunner runner)
+    {
+        ArgumentNullException.ThrowIfNull(runner);
+        runners[platform] = runner;
     }
 
     /// <inheritdoc/>
@@ -461,11 +481,15 @@ public sealed class BuildAndRunViewModel : DispatcherViewModel
             return (GameBuildOutcome.Failed, null);
         }
 
-        // A game started another way (start) is not deployed
-        var deployer = start is null ? deployers.GetValueOrDefault(project.Platform) : null;
-        if (deployer is not null)
+        // A game started another way (start) is not deployed; an enabled runner takes the place of the deploy step
+        var runner = start is null && runners.TryGetValue(project.Platform, out var registered) && registered.IsEnabled ? registered : null;
+        var deployer = start is null && runner is null ? deployers.GetValueOrDefault(project.Platform) : null;
+        Func<Task<GameProjectBuildRequest?>>? prepare = runner is not null ? () => runner.PrepareBuildAsync(project, request, logger, cancellationToken)
+            : deployer is not null ? () => deployer.PrepareBuildAsync(project, request, startProject, logger, cancellationToken)
+            : null;
+        if (prepare is not null)
         {
-            var prepared = await RunDeployStepAsync(() => deployer.PrepareBuildAsync(project, request, startProject, logger, cancellationToken), logger);
+            var prepared = await RunDeployStepAsync(prepare, logger);
             if (cancellationToken.IsCancellationRequested)
                 return (Canceled(project.Name, logger), null);
             if (prepared is null)
@@ -498,7 +522,26 @@ public sealed class BuildAndRunViewModel : DispatcherViewModel
             return (GameBuildOutcome.Succeeded, null);
         }
 
-        var game = StartGame(project, build!.AssemblyPath, logger);
+        IGameProcess? game;
+        if (runner is not null)
+        {
+            game = await StartGameAsync(project, build!.AssemblyPath, output => runner.StartAsync(project, build, output, logger, cancellationToken), logger);
+            if (cancellationToken.IsCancellationRequested && game is null)
+                return (Canceled(project.Name, logger), null);
+        }
+        else
+        {
+            // The games of the other platforms go to a device or another machine, through their deploy step (none registered for this one)
+            if (project.Platform != Platform.Type)
+            {
+                logger.Error(string.Format(Tr._p("Message", "{0} is a {1} game: this editor can only start the games of its own platform ({2})."), project.Name, project.Platform, Platform.Type));
+                if (runners.TryGetValue(project.Platform, out var disabled))
+                    logger.Info(disabled.EnableHint);
+                return (GameBuildOutcome.StartFailed, null);
+            }
+            var assemblyPath = build!.AssemblyPath;
+            game = await StartGameAsync(project, assemblyPath, output => Task.FromResult<IGameProcess?>(ServiceProvider.Get<IGameLauncher>().Start(assemblyPath, output)), logger);
+        }
         return (game is not null ? GameBuildOutcome.Succeeded : GameBuildOutcome.StartFailed, game);
     }
 
@@ -731,30 +774,33 @@ public sealed class BuildAndRunViewModel : DispatcherViewModel
     }
 
     /// <summary>
-    /// Starts the game that was just built, when it runs on this machine, and reports its exit in the Output pane.
+    /// Starts the game that was just built on this machine, and reports its exit in the Output pane.
     /// </summary>
+    /// <param name="project">The project of the game.</param>
+    /// <param name="assemblyPath">The assembly of the game, for the log.</param>
+    /// <param name="start">Starts the game with the logger of its output; <c>null</c> when it did not start, once the reason is logged.</param>
+    /// <param name="logger">The log of the build.</param>
     /// <returns>The game, or <c>null</c> when it did not start.</returns>
-    private IGameProcess? StartGame(ProjectViewModel project, string assemblyPath, LoggerResult logger)
+    private async Task<IGameProcess?> StartGameAsync(ProjectViewModel project, string assemblyPath, Func<ILogger, Task<IGameProcess?>> start, LoggerResult logger)
     {
-        // The games of the other platforms go to a device or another machine, through their deploy step (none registered for this one)
-        if (project.Platform != Platform.Type)
-        {
-            logger.Error(string.Format(Tr._p("Message", "{0} is a {1} game: this editor can only start the games of its own platform ({2})."), project.Name, project.Platform, Platform.Type));
-            return null;
-        }
-
         // The game's own output is logged under its name, and only kept in the Output pane
         var output = new GameOutputLogger(project.Name);
-        IGameProcess game;
+        IGameProcess? game;
         try
         {
-            game = ServiceProvider.Get<IGameLauncher>().Start(assemblyPath, output);
+            game = await start(output);
+        }
+        catch (OperationCanceledException)
+        {
+            return null;
         }
         catch (Exception e)
         {
             logger.Error(string.Format(Tr._p("Message", "Unable to start {0}."), assemblyPath), e);
             return null;
         }
+        if (game is null)
+            return null;
 
         gameOutputs.Add(output);
         BuildLog.AddLogger(output);

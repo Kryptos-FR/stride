@@ -71,6 +71,32 @@ public static class EditorSettings
             DisplayName = $"{Build}/{Tr._p("Settings", "Skip the build when nothing changed")}",
             Description = Tr._p("Settings", "Build project and Start project don't build again when no file of the game changed since its last successful build"),
         };
+        // The keys of a runner show in the dialog on the OS it runs on only: a display name without a category keeps them out of it
+        RunLinuxGamesInWsl = new SettingsKey<bool>("Build/RunLinuxGamesInWsl", SettingsContainer, false)
+        {
+            DisplayName = OperatingSystem.IsWindows() ? $"{Build}/{Tr._p("Settings", "Run Linux games in WSL")}" : "RunLinuxGamesInWsl",
+            Description = Tr._p("Settings", "Start project starts a Linux game in the Windows Subsystem for Linux (WSL 2), with the .NET runtime installed in it"),
+        };
+        WslDistribution = new SettingsKey<string>("Build/WslDistribution", SettingsContainer, "")
+        {
+            DisplayName = OperatingSystem.IsWindows() ? $"{Build}/{Tr._p("Settings", "WSL distribution")}" : "WslDistribution",
+            Description = Tr._p("Settings", "The WSL distribution that runs the Linux games; empty for the default one"),
+        };
+        RunWindowsGamesWithWine = new SettingsKey<bool>("Build/RunWindowsGamesWithWine", SettingsContainer, false)
+        {
+            DisplayName = OperatingSystem.IsLinux() ? $"{Build}/{Tr._p("Settings", "Run Windows games with Wine")}" : "RunWindowsGamesWithWine",
+            Description = Tr._p("Settings", "Start project builds a Windows game with Vulkan and starts it with Wine or Proton, with the Windows .NET runtimes installed in the Wine prefix"),
+        };
+        WineCommand = new SettingsKey<string>("Build/WineCommand", SettingsContainer, "wine")
+        {
+            DisplayName = OperatingSystem.IsLinux() ? $"{Build}/{Tr._p("Settings", "Wine command")}" : "WineCommand",
+            Description = Tr._p("Settings", "The command that runs Windows programs: wine, or umu-run for Proton (with PROTONPATH set)"),
+        };
+        WinePrefix = new SettingsKey<string>("Build/WinePrefix", SettingsContainer, "")
+        {
+            DisplayName = OperatingSystem.IsLinux() ? $"{Build}/{Tr._p("Settings", "Wine prefix")}" : "WinePrefix",
+            Description = Tr._p("Settings", "The Wine prefix the Windows games run in; empty for WINEPREFIX, else ~/.wine"),
+        };
         FallbackBuildCacheDirectory = new UDirectory(Path.Combine(EditorPath.DefaultTempPath, "BuildCache"));
         UseEffectCompilerServer = new SettingsKey<bool>("Tools/UseEffectCompilerServer", SettingsContainer, false)
         {
@@ -143,6 +169,31 @@ public static class EditorSettings
     /// Whether Build project and Start project skip the build when nothing changed since the last successful build of the same project.
     /// </summary>
     public static SettingsKey<bool> SkipUnchangedBuilds { get; }
+
+    /// <summary>
+    /// Whether Start project starts the Linux games in WSL, on Windows.
+    /// </summary>
+    public static SettingsKey<bool> RunLinuxGamesInWsl { get; }
+
+    /// <summary>
+    /// The WSL distribution that runs the Linux games; empty for the default one.
+    /// </summary>
+    public static SettingsKey<string> WslDistribution { get; }
+
+    /// <summary>
+    /// Whether Start project starts the Windows games with Wine, on Linux.
+    /// </summary>
+    public static SettingsKey<bool> RunWindowsGamesWithWine { get; }
+
+    /// <summary>
+    /// The command that runs the Windows games on Linux: <c>wine</c>, or <c>umu-run</c> for Proton.
+    /// </summary>
+    public static SettingsKey<string> WineCommand { get; }
+
+    /// <summary>
+    /// The Wine prefix the Windows games run in; empty for the <c>WINEPREFIX</c> environment variable, else <c>~/.wine</c>.
+    /// </summary>
+    public static SettingsKey<string> WinePrefix { get; }
 
     public static UDirectory FallbackBuildCacheDirectory { get; }
 

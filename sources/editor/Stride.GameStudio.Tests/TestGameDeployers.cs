@@ -21,7 +21,7 @@ namespace Stride.GameStudio.Tests;
 public class TestGameDeployers
 {
     [Fact]
-    public void GameStudioRegistersTheAndroidAndRemoteDeploySteps()
+    public void GameStudioRegistersTheAndroidAndRemoteDeployStepsAndTheWslRunner()
     {
         var serviceProvider = new ViewModelServiceProvider([new DispatcherService(Dispatcher.CurrentDispatcher)]);
         var buildAndRun = new BuildAndRunViewModel(serviceProvider);
@@ -32,6 +32,9 @@ public class TestGameDeployers
             Assert.IsType<AndroidGameDeployer>(buildAndRun.Deployers[PlatformType.Android]);
             Assert.IsType<RemoteGameDeployer>(buildAndRun.Deployers[PlatformType.Linux]);
             Assert.Same(buildAndRun.Deployers[PlatformType.Linux], buildAndRun.Deployers[PlatformType.macOS]);
+            // While its setting is on, WSL takes the place of the remote host for the Linux games
+            Assert.IsType<WslGameRunner>(Assert.Single(buildAndRun.Runners).Value);
+            Assert.True(buildAndRun.Runners.ContainsKey(PlatformType.Linux));
             // A Windows game starts on this machine, an iOS game is only built
             Assert.False(buildAndRun.Deployers.ContainsKey(PlatformType.Windows));
             Assert.False(buildAndRun.Deployers.ContainsKey(PlatformType.iOS));

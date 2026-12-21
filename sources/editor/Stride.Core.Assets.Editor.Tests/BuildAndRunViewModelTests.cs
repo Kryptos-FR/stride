@@ -544,6 +544,70 @@ public sealed class BuildAndRunViewModelTests
     }
 
     [Fact]
+    public async Task AnEnabledRunnerBuildsAndStartsAGameOfAnotherPlatformOnThisMachine()
+    {
+        await using var fixture = await EditorSessionFixture.OpenExecutableAsync(OtherPlatform);
+        var (builder, launcher) = RegisterFakes(fixture);
+        var deployer = new FakeGameDeployer();
+        var runner = new FakeGameRunner();
+        var buildAndRun = new BuildAndRunViewModel(fixture.ServiceProvider) { Session = fixture.Session };
+        buildAndRun.RegisterDeployer(OtherPlatform, deployer);
+        buildAndRun.RegisterRunner(OtherPlatform, runner);
+        Assert.Same(runner, buildAndRun.Runners[OtherPlatform]);
+
+        Assert.Equal(GameBuildOutcome.Succeeded, await buildAndRun.BuildAsync(true));
+
+        // The runner takes the place of the deploy step, and of the launcher of the editor's games
+        Assert.Empty(deployer.Preparations);
+        Assert.Empty(launcher.Games);
+        Assert.Equal("Vulkan", Assert.Single(builder.Requests).Properties[FakeGameRunner.Property]);
+        var game = Assert.Single(runner.Launcher.Games);
+        Assert.Equal(builder.AssemblyPath, game.AssemblyPath);
+        Assert.Contains($"{ProjectName} started (process {game.Id}).", Messages(buildAndRun));
+
+        // Its game shows its output and its exit as a game of the editor's platform does
+        game.Output.Info("Hello from WSL");
+        Assert.Equal(ProjectName, (await WaitForMessageAsync(buildAndRun, "Hello from WSL")).Module);
+        game.Exit(1);
+        await WaitForMessageAsync(buildAndRun, $"{ProjectName} exited with code 1.");
+    }
+
+    [Fact]
+    public async Task ADisabledRunnerSaysHowToTurnItOn()
+    {
+        await using var fixture = await EditorSessionFixture.OpenExecutableAsync(OtherPlatform);
+        var (builder, launcher) = RegisterFakes(fixture);
+        var runner = new FakeGameRunner { IsEnabled = false };
+        var buildAndRun = new BuildAndRunViewModel(fixture.ServiceProvider) { Session = fixture.Session };
+        buildAndRun.RegisterRunner(OtherPlatform, runner);
+
+        Assert.Equal(GameBuildOutcome.StartFailed, await buildAndRun.BuildAsync(true));
+
+        // Built as before, without the runner's properties
+        Assert.DoesNotContain(FakeGameRunner.Property, Assert.Single(builder.Requests).Properties.Keys);
+        Assert.Empty(runner.Launcher.Games);
+        Assert.Empty(launcher.Games);
+        var messages = Messages(buildAndRun);
+        Assert.Contains($"{ProjectName} is a {OtherPlatform} game: this editor can only start the games of its own platform ({Platform.Type}).", messages);
+        Assert.Contains(FakeGameRunner.Hint, messages);
+    }
+
+    [Fact]
+    public async Task ARunnerThatCannotStartTheGameIsReported()
+    {
+        await using var fixture = await EditorSessionFixture.OpenExecutableAsync(OtherPlatform);
+        RegisterFakes(fixture);
+        var status = new StatusViewModel(fixture.ServiceProvider);
+        var buildAndRun = new BuildAndRunViewModel(fixture.ServiceProvider, status) { Session = fixture.Session };
+        buildAndRun.RegisterRunner(OtherPlatform, new FakeGameRunner { FailToStart = true });
+
+        Assert.Equal(GameBuildOutcome.StartFailed, await buildAndRun.BuildAsync(true));
+
+        Assert.Contains("The runner isn't installed.", Messages(buildAndRun));
+        Assert.Equal("Build successful, but the game did not start", status.CurrentStatus);
+    }
+
+    [Fact]
     public async Task AGameThatCannotStartIsReported()
     {
         await using var fixture = await EditorSessionFixture.OpenExecutableAsync(Platform.Type);
