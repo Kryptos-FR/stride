@@ -132,6 +132,36 @@
     </ItemGroup>
   </Target>
 
+  <!-- A package built per API without the API of the build: _StrideSelectGraphicsApiPackageFiles keeps its default
+       copy, built for another API, and the game fails when it creates its graphics device. An engine built locally
+       has only the APIs of StrideGraphicsApis. -->
+  <Target Name="_StrideWarnMissingGraphicsApiPackageFiles"
+          AfterTargets="ResolvePackageAssets"
+          BeforeTargets="_StrideSelectGraphicsApiPackageFiles"
+          DependsOnTargets="_StrideComputeOutputGraphicsApis"
+          Condition="'$(StrideGraphicsApi)' != '' And '$(StrideMultiGraphicsApiHost)' != 'true'">
+    <ItemGroup>
+      <_StrideGraphicsApiFolder Include="$(_StrideGraphicsApiFolders)" />
+      <_StrideGraphicsApiAssetFolder Include="@(RuntimeCopyLocalItems->'%(RootDir)%(Directory)')"
+        Condition="'%(RuntimeCopyLocalItems.PathInPackage)' != '' And !Exists('%(RootDir)%(Directory)$(StrideGraphicsApi)')" />
+      <!-- Each folder with each API: the folders that have one are those of a package built per API -->
+      <_StrideGraphicsApiAssetProbe Include="@(_StrideGraphicsApiAssetFolder)">
+        <Api>%(_StrideGraphicsApiFolder.Identity)</Api>
+      </_StrideGraphicsApiAssetProbe>
+      <_StrideGraphicsApiMissingAsset Include="@(_StrideGraphicsApiAssetProbe)" Condition="Exists('%(Identity)%(Api)')" />
+      <_StrideGraphicsApiMissingPackage Include="%(_StrideGraphicsApiMissingAsset.NuGetPackageId)" />
+    </ItemGroup>
+    <Warning Condition="'@(_StrideGraphicsApiMissingPackage)' != ''"
+             Text="The packages @(_StrideGraphicsApiMissingPackage, ', ') have no $(StrideGraphicsApi) build: the game gets the one they have for another graphics API, and fails when it creates its graphics device. Build the engine with $(StrideGraphicsApi) in StrideGraphicsApis, or use the published packages." />
+    <ItemGroup>
+      <_StrideGraphicsApiFolder Remove="@(_StrideGraphicsApiFolder)" />
+      <_StrideGraphicsApiAssetFolder Remove="@(_StrideGraphicsApiAssetFolder)" />
+      <_StrideGraphicsApiAssetProbe Remove="@(_StrideGraphicsApiAssetProbe)" />
+      <_StrideGraphicsApiMissingAsset Remove="@(_StrideGraphicsApiMissingAsset)" />
+      <_StrideGraphicsApiMissingPackage Remove="@(_StrideGraphicsApiMissingPackage)" />
+    </ItemGroup>
+  </Target>
+
   <!-- Package items, before the deps.json and ReferenceCopyLocalPaths (ResolveLockFileCopyLocalFiles) are made from
        them. Restore still downloads every package: only the copy to the output changes. -->
   <Target Name="_StrideSelectGraphicsApiPackageFiles"
