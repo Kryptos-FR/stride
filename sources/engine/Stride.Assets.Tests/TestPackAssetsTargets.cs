@@ -174,6 +174,15 @@ namespace Stride.Assets.Tests
             Assert.True(File.Exists(packed));
         }
 
+        [Fact]
+        public void ProjectThatIsNotPackableRunsNoProgram()
+        {
+            // dotnet pack of a solution runs the pack target of its test projects too
+            var instance = new ProjectInstance(project, new Dictionary<string, string> { ["IsPackable"] = "false" }, null, new ProjectCollection());
+            Assert.True(instance.Build("_StridePrepareAssetsForPack", null));
+            Assert.Equal(0, Runs());
+        }
+
         private (string SourcePath, string PackagePath) PackedItem => (packed, Path.Combine("stride", "Assets", "Spin.sdspin"));
 
         /// <returns>The packed item of the project.</returns>
