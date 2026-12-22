@@ -146,7 +146,7 @@ namespace Stride.Core.Assets.Presentation.ViewModels
             string error;
             if (!IsValidNewName(newName, out error))
             {
-                ServiceProvider.Get<IDialogService2>().BlockingMessageBox(string.Format(Tr._p("Message", "Unable to rename folder. {0}"), error), MessageBoxButton.OK, MessageBoxImage.Error);
+                ServiceProvider.Get<IDialogService>().MessageBoxAsync(string.Format(Tr._p("Message", "Unable to rename folder. {0}"), error), MessageBoxButton.OK, MessageBoxImage.Error).Forget();
                 return;
             }
 

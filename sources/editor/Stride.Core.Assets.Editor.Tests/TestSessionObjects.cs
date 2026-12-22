@@ -181,6 +181,20 @@ public class TestSessionObjects
     }
 
     [Fact]
+    public void AssetRenameToAnExistingNameShowsAMessage()
+    {
+        var package = session.CreateLocalPackage("Game");
+        package.CreateAsset(package.AssetMountPoint, new AssetItem("Sphere", new TestSessionAsset()), true, new LoggerResult());
+        var asset = package.CreateAsset(package.AssetMountPoint, new AssetItem("Cube", new TestSessionAsset()), true, new LoggerResult());
+
+        asset.Name = "sphere";
+
+        Assert.Equal("Cube", asset.Name);
+        var message = Assert.Single(session.Messages);
+        Assert.Equal("Unable to rename asset to 'sphere' because an asset with the same name exists in the same directory", message);
+    }
+
+    [Fact]
     public void AssetDeletionIsUndoable()
     {
         var package = session.CreateLocalPackage("Game");

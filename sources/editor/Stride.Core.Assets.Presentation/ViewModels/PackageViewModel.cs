@@ -591,7 +591,7 @@ namespace Stride.Core.Assets.Presentation.ViewModels
             string error;
             if (!IsValidNewName(newName, out error))
             {
-                ServiceProvider.Get<IDialogService2>().BlockingMessageBox(string.Format(Tr._p("Message", "This package couldn't be renamed. {0}"), error), MessageBoxButton.OK, MessageBoxImage.Information);
+                ServiceProvider.Get<IDialogService>().MessageBoxAsync(string.Format(Tr._p("Message", "This package couldn't be renamed. {0}"), error), MessageBoxButton.OK, MessageBoxImage.Information).Forget();
                 return;
             }
             var newPath = UFile.Combine(PackagePath.GetFullDirectory(), newName + PackagePath.GetFileExtension());

@@ -534,7 +534,7 @@ namespace Stride.Core.Assets.Presentation.ViewModels
             string error;
             if (!IsNewNameValid(newName, out error))
             {
-                ServiceProvider.Get<IDialogService2>().BlockingMessageBox(error, MessageBoxButton.OK, MessageBoxImage.Information);
+                ServiceProvider.Get<IDialogService>().MessageBoxAsync(error, MessageBoxButton.OK, MessageBoxImage.Information).Forget();
                 return;
             }
 

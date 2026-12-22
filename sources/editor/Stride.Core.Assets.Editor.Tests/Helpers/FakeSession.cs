@@ -75,10 +75,10 @@ public sealed class FakeSession : ISessionViewModel, ISessionInternals
 
     public FakeThumbnailDataFactory Thumbnails { get; } = new();
 
-    public IDialogService2 Dialogs { get; }
+    public IDialogService Dialogs { get; }
 
     /// <summary>
-    /// Gets the messages that the session objects showed with a blocking message box.
+    /// Gets the messages that the session objects showed with a message box.
     /// </summary>
     public IReadOnlyList<string> Messages => ((DialogRecorder)(object)Dialogs).Messages;
 
@@ -327,20 +327,20 @@ public sealed class FakeAssetLog : IAssetLogViewModel
 }
 
 /// <summary>
-/// A dialog service that records the blocking message boxes and answers OK; the other dialogs are not supported.
+/// A dialog service that records the message boxes and answers OK; the other dialogs are not supported.
 /// </summary>
 public class DialogRecorder : DispatchProxy
 {
     public List<string> Messages { get; } = [];
 
-    public static IDialogService2 Create() => Create<IDialogService2, DialogRecorder>();
+    public static IDialogService Create() => Create<IDialogService, DialogRecorder>();
 
     protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
     {
-        if (targetMethod?.Name == nameof(IDialogService2.BlockingMessageBox) && targetMethod.ReturnType == typeof(MessageBoxResult))
+        if (targetMethod?.Name == nameof(IDialogService.MessageBoxAsync) && targetMethod.ReturnType == typeof(Task<MessageBoxResult>))
         {
             Messages.Add((string)args![0]!);
-            return MessageBoxResult.OK;
+            return Task.FromResult(MessageBoxResult.OK);
         }
         throw new NotSupportedException($"{targetMethod?.Name} is not supported by the fake dialog service.");
     }
