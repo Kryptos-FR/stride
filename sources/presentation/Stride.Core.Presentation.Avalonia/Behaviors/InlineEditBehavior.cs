@@ -124,8 +124,12 @@ public sealed class InlineEditBehavior : Behavior<TextBox>
 
         var text = textBox.Text;
         IsEditing = false;
-        if (!string.IsNullOrWhiteSpace(text) && text != Name)
-            Name = text;
+        if (string.IsNullOrWhiteSpace(text) || text == Name)
+            return;
+
+        Name = text;
+        // The view model can refuse the name without a notification: take back the one it has
+        BindingOperations.GetBindingExpressionBase(this, NameProperty)?.UpdateTarget();
     }
 
     private void Cancel()

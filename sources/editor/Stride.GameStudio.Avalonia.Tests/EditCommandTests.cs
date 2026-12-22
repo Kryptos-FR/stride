@@ -212,6 +212,50 @@ public sealed class EditCommandTests
         }
     }
 
+    /// <summary>
+    /// A name that an asset can't have, typed in the box of its name: a message says why, and the asset and the next edit keep its name.
+    /// </summary>
+    [AvaloniaFact]
+    public async Task RenamingAnAssetToAnInvalidNameShowsAMessage()
+    {
+        var (fixture, window) = await OpenAsync((AssetLocation, new TextPropertiesAsset { Label = "label" }));
+        using (fixture)
+        {
+            var dialogs = fixture.ReplaceDialogService();
+            try
+            {
+                var asset = fixture.Asset(AssetLocation);
+                var list = AssetList(window);
+                fixture.Session.AssetCollection.SelectAssets([asset]);
+                await WindowTestHelper.PumpAsync();
+                Assert.True(list.Focus());
+
+                await BeginRenameAsync();
+                window.KeyTextInput("Red/Sphere");
+                window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+                window.KeyReleaseQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+                await WindowTestHelper.PumpAsync();
+                Assert.Equal(["The name contains invalid characters."], dialogs.Messages);
+                Assert.Equal("Sphere", asset.Name);
+                Assert.False(asset.IsEditing);
+
+                Assert.Equal("Sphere", (await BeginRenameAsync()).Text);
+
+                async Task<TextBox> BeginRenameAsync()
+                {
+                    asset.IsEditing = true;
+                    TextBox? box = null;
+                    await WindowTestHelper.WaitUntilAsync(() => (box = list.GetVisualDescendants().OfType<TextBox>().FirstOrDefault(x => x.IsFocused)) is not null, "the name box");
+                    return box!;
+                }
+            }
+            finally
+            {
+                await window.CloseAsync();
+            }
+        }
+    }
+
     [AvaloniaFact]
     public async Task TheAssetContextMenuHasItsItems()
     {
