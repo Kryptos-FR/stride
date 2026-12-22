@@ -473,7 +473,7 @@ namespace Stride.Core.Assets.Presentation.ViewModels
                 }
                 catch (InvalidOperationException e)
                 {
-                    await ServiceProvider.Get<IDialogService2>().MessageBoxAsync(string.Format(Tr._p("Message", "The dependency was added, but its packages couldn't be restored. {0}"), e.Message), MessageBoxButton.OK, MessageBoxImage.Error);
+                    await ServiceProvider.Get<IDialogService>().MessageBoxAsync(string.Format(Tr._p("Message", "The dependency was added, but its packages couldn't be restored. {0}"), e.Message), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
