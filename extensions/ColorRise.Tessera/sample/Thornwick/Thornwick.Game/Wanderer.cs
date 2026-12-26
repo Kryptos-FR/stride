@@ -50,7 +50,7 @@ public sealed class Wanderer : SyncScript
         }
 
         Entity.Transform.UpdateWorldMatrix();
-        var cell = place.Component.WorldToCell(Entity.Transform.WorldMatrix.TranslationVector);
+        var cell = place.Component.WorldToCell(Entity.Transform.WorldMatrix.Translation);
         if (!place.IsFree(cell))
         {
             Log.Error($"The villager '{Entity.Name}' stands on ({cell.X}, {cell.Y}) of '{Place}', which is not free: move the entity in the scene.");

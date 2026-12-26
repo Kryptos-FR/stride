@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Assets;
 using ColorRise.Tessera.Editor.Canvas;
 using ColorRise.Tessera.Editor.TileSetEditor;

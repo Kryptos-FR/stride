@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Rendering;
 using Stride.Core;
 using Stride.Core.Mathematics;
@@ -102,7 +103,7 @@ public sealed class TileMapComponent : ActivableEntityComponent, IEntityComponen
 
     private Vector2 CellSize => Map?.CellSize ?? Vector2.One;
 
-    private Matrix World => Entity?.Transform.WorldMatrix ?? Matrix.Identity;
+    private Matrix4x4 World => Entity?.Transform.WorldMatrix ?? Matrix4x4.Identity;
 
     /// <summary>
     /// The cell under a point of the world, through the entity's world matrix; (0, 0) without a map.
@@ -113,7 +114,8 @@ public sealed class TileMapComponent : ActivableEntityComponent, IEntityComponen
         {
             return Int2.Zero;
         }
-        var local = Vector3.TransformCoordinate(world, Matrix.Invert(World));
+        Matrix4x4.InvertSafe(World, out var toLocal);
+        var local = Vector3.Transform(world, toLocal);
         return new Int2(FloorToInt(local.X / CellSize.X), FloorToInt(local.Y / CellSize.Y));
     }
 
@@ -125,7 +127,7 @@ public sealed class TileMapComponent : ActivableEntityComponent, IEntityComponen
         var size = CellSize;
         var shift = anchor == TileAnchor.Center ? 0.5 : 0;
         var local = new Vector3((float)((cell.X + shift) * size.X), (float)((cell.Y + shift) * size.Y), 0);
-        return Vector3.TransformCoordinate(local, World);
+        return Vector3.Transform(local, World);
     }
 
     /// <summary>
@@ -169,14 +171,14 @@ public sealed class TileMapComponent : ActivableEntityComponent, IEntityComponen
         }
 
         // The cells under the rectangle, in the map's space; a turned entity takes the box around the turned rectangle
-        var toLocal = Matrix.Invert(World);
+        Matrix4x4.InvertSafe(World, out var toLocal);
         var min = new Vector2(float.MaxValue);
         var max = new Vector2(float.MinValue);
         var (left, bottom) = (worldRectangle.X, worldRectangle.Y);
         var (right, top) = (worldRectangle.X + worldRectangle.Width, worldRectangle.Y + worldRectangle.Height);
         foreach (var corner in new[] { new Vector3(left, bottom, 0), new Vector3(right, bottom, 0), new Vector3(left, top, 0), new Vector3(right, top, 0) })
         {
-            var local = Vector3.TransformCoordinate(corner, toLocal);
+            var local = Vector3.Transform(corner, toLocal);
             min = Vector2.Min(min, new Vector2(local.X, local.Y));
             max = Vector2.Max(max, new Vector2(local.X, local.Y));
         }

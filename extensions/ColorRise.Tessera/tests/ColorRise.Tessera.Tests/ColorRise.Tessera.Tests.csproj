@@ -3,6 +3,10 @@
     <RootNamespace>ColorRise.Tessera.Tests</RootNamespace>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+    <!-- Stride's asset packing runs with dotnet pack on every project of a solution; this one is not packable, and its Assets
+         folder is code (docs/plugin-findings.md) -->
+    <StridePackAssets>false</StridePackAssets>
+    <StrideContainsAssetTypes>false</StrideContainsAssetTypes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />

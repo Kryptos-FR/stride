@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core;
 using Stride.Core.Mathematics;
 using Stride.Rendering;
@@ -29,7 +30,7 @@ public sealed class TileAxisSortMode : SortMode
     /// </summary>
     public override unsafe void GenerateSortKey(RenderView renderView, RenderViewStage renderViewStage, SortKey* sortKeys)
     {
-        Matrix.Invert(ref renderView.View, out var viewInverse);
+        Matrix4x4.InvertSafe(renderView.View, out var viewInverse);
         var axis = Axis.LengthSquared() > 0 ? Vector3.Normalize(Axis) : Vector3.UnitZ;
         // The side the camera looks at: the depth grows away from the camera
         var away = Vector3.Dot(axis, viewInverse.Forward) >= 0 ? axis : -axis;

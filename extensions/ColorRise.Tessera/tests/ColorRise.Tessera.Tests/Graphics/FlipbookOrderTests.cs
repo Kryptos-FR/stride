@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Rendering;
 using Stride.Core.Mathematics;
 using Stride.Engine;
@@ -198,7 +199,7 @@ public sealed class FlipbookOrderTests
             scene.SetView(point, 4);
             return;
         }
-        var tilt = Quaternion.RotationX(MathUtil.DegreesToRadians(30));
+        var tilt = Quaternion.CreateRotationX(MathUtil.DegreesToRadians(30));
         scene.SetView(point, 4, tilt);
         var forward = Vector3.Transform(-Vector3.UnitZ, tilt);
         scene.Camera.Transform.Position = new Vector3(point, 0) - forward * 10;

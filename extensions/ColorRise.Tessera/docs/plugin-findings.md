@@ -4,7 +4,7 @@ What Tessera met in Stride's plugin model while being built as a third party wou
 
 Tessera is the second extension of this kind, after [Skein](https://github.com/Kryptos-FR/stride/tree/feature/colorrise-skein/extensions/ColorRise.Skein). Where Tessera meets a point Skein already wrote about, the third table says only whether Skein's finding still holds. Tessera draws, which Skein did not: its findings are mostly about render features, batches, shaders and graphics tests.
 
-Built on Stride's `master` at `659bb239e` (2026-11-24).
+Built on Stride's `master` at `659bb239e` (2026-11-24), and since 2026-12-26 at `5dc27323a` (Stride 4.6.2).
 
 ## Findings
 
@@ -41,7 +41,7 @@ Tessera is meant to move to a repository of its own. What still depends on the c
 |---|---|---|---|
 | T1 | `nuget.config` has a source `stride-dev` pointing at `../../bin/packages` | The Stride packages with the plugin model exist only as the output of a local engine build | A released Stride has the plugin model; nuget.org then serves the packages |
 | T2 | `Directory.Build.targets` names the asset compiler under `$(StrideRoot)sources/assets/Stride.AssetCompiler/bin/` | Skein's finding 1. Only in dev-redirect builds, from properties the dev package stubs set; nothing is read from the tree by Tessera itself | Skein's finding 1 is fixed, or Tessera builds against published packages |
-| T3 | Tessera's packages depend on a prerelease Stride (4.5.4-dev), so they have a prerelease version too (0.1.0-dev); a stable version on a prerelease dependency makes `dotnet pack` warn NU5104 | No released Stride has the plugin model | A released Stride: Tessera then gets a stable version |
+| T3 | Tessera's packages depend on a prerelease Stride (4.6.2-dev), so they have a prerelease version too (0.1.0-dev); a stable version on a prerelease dependency makes `dotnet pack` warn NU5104 | No released Stride has the plugin model | A released Stride: Tessera then gets a stable version |
 
 ## Skein's findings, met again
 

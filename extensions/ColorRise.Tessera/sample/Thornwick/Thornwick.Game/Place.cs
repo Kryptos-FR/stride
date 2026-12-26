@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera;
 using Stride.Core.Mathematics;
 
@@ -94,8 +95,8 @@ public sealed class Place
     {
         var size = Component.Map?.CellSize ?? Vector2.One;
         var local = new Vector3(cells.X * size.X, cells.Y * size.Y, WalkerZ);
-        var world = Component.Entity?.Transform.WorldMatrix ?? Matrix.Identity;
-        return Vector3.TransformCoordinate(local, world);
+        var world = Component.Entity?.Transform.WorldMatrix ?? Matrix4x4.Identity;
+        return Vector3.Transform(local, world);
     }
 
     /// <summary>

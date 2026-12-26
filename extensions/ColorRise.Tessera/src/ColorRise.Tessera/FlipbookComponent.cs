@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Rendering;
 using Stride.Core;
 using Stride.Core.Mathematics;
@@ -159,7 +160,7 @@ public sealed class FlipbookComponent : ActivableEntityComponent, IEntityCompone
     /// </summary>
     [DataMemberIgnore]
     public BoundingBox LocalBounds
-        => Flipbook is { } flipbook && CurrentFrame is { } frame && FlipbookQuads.Bounds(flipbook, frame, Matrix.Identity, FlipX) is { } bounds
+        => Flipbook is { } flipbook && CurrentFrame is { } frame && FlipbookQuads.Bounds(flipbook, frame, Matrix4x4.Identity, FlipX) is { } bounds
             ? (BoundingBox)bounds
             : BoundingBox.Empty;
 

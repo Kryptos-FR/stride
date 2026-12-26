@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core;
 using Stride.Core.Mathematics;
 using static ColorRise.Tessera.Tests.Graphics.FlipbookDrawTests;

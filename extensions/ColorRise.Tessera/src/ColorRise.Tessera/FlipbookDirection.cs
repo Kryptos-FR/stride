@@ -1,5 +1,5 @@
+using System.Numerics;
 using Stride.Core;
-using Stride.Core.Mathematics;
 
 namespace ColorRise.Tessera;
 

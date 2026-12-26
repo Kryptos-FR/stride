@@ -10,7 +10,7 @@ using ColorRise.Tessera.Editor.Tests;
 using Stride.Assets.Editor.Testing;
 using Stride.Core.Presentation.Avalonia.Services;
 using Int2 = Stride.Core.Mathematics.Int2;
-using Vector2 = Stride.Core.Mathematics.Vector2;
+using Vector2 = System.Numerics.Vector2;
 
 namespace ColorRise.Tessera.Editor.Avalonia.Tests;
 

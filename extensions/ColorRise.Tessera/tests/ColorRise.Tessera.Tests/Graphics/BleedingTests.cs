@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Assets;
 using ColorRise.Tessera.Tests.Assets;
 using Stride.Core.Assets;

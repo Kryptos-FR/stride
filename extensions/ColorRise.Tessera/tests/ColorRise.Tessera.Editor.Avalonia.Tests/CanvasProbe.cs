@@ -6,7 +6,7 @@ using Avalonia.Platform;
 using Avalonia.Threading;
 using ColorRise.Tessera.Editor.Canvas;
 using StrideColor = Stride.Core.Mathematics.Color;
-using Vector2 = Stride.Core.Mathematics.Vector2;
+using Vector2 = System.Numerics.Vector2;
 
 namespace ColorRise.Tessera.Editor.Avalonia.Tests;
 

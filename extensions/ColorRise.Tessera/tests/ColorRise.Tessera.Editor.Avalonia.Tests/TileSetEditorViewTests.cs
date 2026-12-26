@@ -16,7 +16,7 @@ using Stride.Assets.Editor.Avalonia;
 using Stride.Assets.Editor.Testing;
 using Stride.Core.Presentation.Avalonia.Services;
 using StrideColor = Stride.Core.Mathematics.Color;
-using Vector2 = Stride.Core.Mathematics.Vector2;
+using Vector2 = System.Numerics.Vector2;
 
 namespace ColorRise.Tessera.Editor.Avalonia.Tests;
 

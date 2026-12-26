@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core.Mathematics;
 using Stride.Graphics;
 using Stride.Rendering;
@@ -36,5 +37,5 @@ internal sealed class HarnessOptions
     /// <summary>
     /// Draws in place of the scene, after the clear. The matrix is the camera's view times its projection.
     /// </summary>
-    public Action<RenderDrawContext, Matrix>? CustomDraw { get; init; }
+    public Action<RenderDrawContext, Matrix4x4>? CustomDraw { get; init; }
 }

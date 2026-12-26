@@ -42,7 +42,7 @@ public sealed class FlipbookRenderProcessor : EntityProcessor<FlipbookComponent,
                     render.RenderGroup = component.RenderGroup;
                     render.BoundingBox = bounds;
                     // Among the flipbooks of one depth, the higher is drawn first, so that the lower goes over it
-                    render.StateSortKey = component.SortByY ? FlipbookSortKey.FromY(world.TranslationVector.Y) : 0;
+                    render.StateSortKey = component.SortByY ? FlipbookSortKey.FromY(world.Translation.Y) : 0;
                     shown = true;
                 }
             }

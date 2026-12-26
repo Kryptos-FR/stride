@@ -1,5 +1,5 @@
+using System.Numerics;
 using ColorRise.Tessera;
-using Stride.Core.Mathematics;
 using Stride.Engine;
 
 namespace StudioCheck;

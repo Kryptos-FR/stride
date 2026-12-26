@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 using Stride.Core.Mathematics;
 using Stride.Graphics;
@@ -17,7 +18,7 @@ public sealed class TileBatch : BatchBase<TileBatch.DrawInfo>
 {
     private static readonly VertexDeclaration VertexLayout = new(VertexElement.Position<Vector4>(), VertexElement.TextureCoordinate<Vector2>());
 
-    private Matrix viewProjection;
+    private Matrix4x4 viewProjection;
     private Color4 color;
 
     /// <summary>
@@ -38,7 +39,7 @@ public sealed class TileBatch : BatchBase<TileBatch.DrawInfo>
     /// <param name="depthStencil">Depth read and not written when null.</param>
     /// <param name="rasterizer">No culling when null; a multisampled output takes one of its sample count.</param>
     /// <param name="premultipliedAlpha">Whether the colours of the textures are multiplied by their alpha.</param>
-    public void Begin(GraphicsContext context, in Matrix viewProjection, Color4 color, SamplerState? sampler = null,
+    public void Begin(GraphicsContext context, in Matrix4x4 viewProjection, Color4 color, SamplerState? sampler = null,
         BlendStateDescription? blend = null, DepthStencilStateDescription? depthStencil = null, RasterizerStateDescription? rasterizer = null,
         bool premultipliedAlpha = true)
     {
@@ -55,7 +56,7 @@ public sealed class TileBatch : BatchBase<TileBatch.DrawInfo>
     /// conversion and no blending, and the depth is written, so that the quad in front wins whatever the order of the draws.
     /// </summary>
     /// <param name="id">The id of the component in the red channel, as the scene editor reads it.</param>
-    public void BeginPicking(GraphicsContext context, in Matrix viewProjection, Color4 id)
+    public void BeginPicking(GraphicsContext context, in Matrix4x4 viewProjection, Color4 id)
     {
         CheckEndHasBeenCalled("begin");
         this.viewProjection = viewProjection;

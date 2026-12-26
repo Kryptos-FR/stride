@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core;
 using Stride.Core.Mathematics;
 using Stride.Graphics;
@@ -151,9 +152,9 @@ public sealed class TileRenderFeature : RootRenderFeature
             {
                 // A tile of another size than the cell: from the cell's bottom-left corner, up and to the right
                 var (left, bottom) = (x * cellSize.X + offset.X, y * cellSize.Y + offset.Y);
-                quad.BottomRight = Vector3.TransformCoordinate(new Vector3(left + size.X, bottom, z), world);
-                quad.TopRight = Vector3.TransformCoordinate(new Vector3(left + size.X, bottom + size.Y, z), world);
-                quad.TopLeft = Vector3.TransformCoordinate(new Vector3(left, bottom + size.Y, z), world);
+                quad.BottomRight = Vector3.Transform(new Vector3(left + size.X, bottom, z), world);
+                quad.TopRight = Vector3.Transform(new Vector3(left + size.X, bottom + size.Y, z), world);
+                quad.TopLeft = Vector3.Transform(new Vector3(left, bottom + size.Y, z), world);
             }
 
             // The region is in the pixels of the texture at full quality, which a streamed texture may not have yet

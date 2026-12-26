@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Numerics;
 using Stride.Core.Mathematics;
 
 namespace ColorRise.Tessera.Editor.Canvas;

@@ -19,7 +19,7 @@ using Stride.Core.Presentation.Avalonia.Services;
 using Stride.Core.Serialization;
 using Int2 = Stride.Core.Mathematics.Int2;
 using StrideColor = Stride.Core.Mathematics.Color;
-using Vector2 = Stride.Core.Mathematics.Vector2;
+using Vector2 = System.Numerics.Vector2;
 
 namespace ColorRise.Tessera.Editor.Avalonia.Tests;
 

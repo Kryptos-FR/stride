@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Rendering;
 using Stride.Core.Mathematics;
 
@@ -8,7 +9,7 @@ public sealed class TileQuadsTests
     [Fact]
     public void A_corner_shared_by_two_cells_is_the_same_bits()
     {
-        var world = Matrix.Translation(0.1f, 0.7f, 0) * Matrix.RotationZ(MathUtil.DegreesToRadians(17));
+        var world = Matrix4x4.CreateTranslation(0.1f, 0.7f, 0) * Matrix4x4.CreateRotationZ(MathUtil.DegreesToRadians(17));
         var cellSize = new Vector2(1.3f, 0.7f);
         for (var x = -40; x <= 40; x++)
         {
@@ -21,7 +22,7 @@ public sealed class TileQuadsTests
 
     [Fact]
     public void A_corner_is_the_grid_point_moved_by_the_offset_at_the_layer_z()
-        => Assert.Equal(new Vector3(2 * 1.5f + 0.25f, 3 * 0.5f - 1, 0.2f), TileQuads.Corner(Matrix.Identity, new Vector2(1.5f, 0.5f), new Vector2(0.25f, -1), 0.2f, 2, 3));
+        => Assert.Equal(new Vector3(2 * 1.5f + 0.25f, 3 * 0.5f - 1, 0.2f), TileQuads.Corner(Matrix4x4.Identity, new Vector2(1.5f, 0.5f), new Vector2(0.25f, -1), 0.2f, 2, 3));
 
     [Theory]
     // region (16, 32, 16, 16) of a 64 by 64 texture: left 0.25, right 0.5, top 0.5, bottom 0.75

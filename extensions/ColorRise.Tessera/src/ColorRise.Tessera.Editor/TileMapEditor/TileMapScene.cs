@@ -1,4 +1,5 @@
 using System.Collections.Specialized;
+using System.Numerics;
 using ColorRise.Tessera.Editor.Canvas;
 using ColorRise.Tessera.Editor.Palette;
 using ColorRise.Tessera.Editor.Pictures;

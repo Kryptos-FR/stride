@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Text;
 using ColorRise.Tessera.Tests.Assets;
 using ColorRise.Tessera.Tests.Graphics;

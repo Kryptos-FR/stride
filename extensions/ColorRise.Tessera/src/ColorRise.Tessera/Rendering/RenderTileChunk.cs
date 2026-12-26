@@ -1,4 +1,4 @@
-using Stride.Core.Mathematics;
+using System.Numerics;
 using Stride.Rendering;
 
 namespace ColorRise.Tessera.Rendering;
@@ -40,7 +40,7 @@ public sealed class RenderTileChunk : RenderObject
     /// <summary>
     /// The entity's world matrix in the frame being drawn.
     /// </summary>
-    internal Matrix World;
+    internal Matrix4x4 World;
 
     /// <summary>
     /// The frame in which the processor last saw the chunk, to remove the render objects of chunks that are gone.

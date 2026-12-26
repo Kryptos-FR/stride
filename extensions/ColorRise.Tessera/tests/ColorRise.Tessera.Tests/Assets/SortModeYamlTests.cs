@@ -1,10 +1,10 @@
+using System.Numerics;
 using System.Text;
 using ColorRise.Tessera.Rendering;
 using Stride.Assets.Rendering;
 using Stride.Core.Assets;
 using Stride.Core.Assets.Serializers;
 using Stride.Core.IO;
-using Stride.Core.Mathematics;
 using Stride.Rendering;
 
 namespace ColorRise.Tessera.Tests.Assets;

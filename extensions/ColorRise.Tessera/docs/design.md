@@ -440,7 +440,7 @@ One render feature, `TileRenderFeature`, draws tile layers and flipbooks, alpha 
 
 ```csharp
 var map = entity.Get<TileMapComponent>();
-Int2 cell = map.WorldToCell(player.Transform.WorldMatrix.TranslationVector);
+Int2 cell = map.WorldToCell(player.Transform.WorldMatrix.Translation);
 Vector3 center = map.CellToWorld(cell, TileAnchor.Center);
 
 TileLayer ground = map.Map.Layers["Ground"];

@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core.Mathematics;
 
 namespace ColorRise.Tessera.Rendering;
@@ -11,8 +12,8 @@ internal static class TileQuads
     /// The world position of the grid corner (x, y) of a layer. Every tile that has this corner gets it from this call, so
     /// two cells that share a corner share its bits too, and no gap opens between them.
     /// </summary>
-    public static Vector3 Corner(in Matrix world, Vector2 cellSize, Vector2 layerOffset, float layerZ, int x, int y)
-        => Vector3.TransformCoordinate(new Vector3(x * cellSize.X + layerOffset.X, y * cellSize.Y + layerOffset.Y, layerZ), world);
+    public static Vector3 Corner(in Matrix4x4 world, Vector2 cellSize, Vector2 layerOffset, float layerZ, int x, int y)
+        => Vector3.Transform(new Vector3(x * cellSize.X + layerOffset.X, y * cellSize.Y + layerOffset.Y, layerZ), world);
 
     /// <summary>
     /// The texture coordinates of a tile's region after its flips, in the order bottom-left, bottom-right, top-right, top-left.

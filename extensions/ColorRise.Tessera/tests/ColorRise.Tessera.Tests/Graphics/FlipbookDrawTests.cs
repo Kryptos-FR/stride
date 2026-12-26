@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Rendering;
 using Stride.Core.Mathematics;
 using Stride.Graphics;

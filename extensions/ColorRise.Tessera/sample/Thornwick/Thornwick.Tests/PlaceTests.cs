@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera;
 using Stride.Core.Mathematics;
 using static Thornwick.Tests.TestMaps;

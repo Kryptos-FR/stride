@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Editor.Pictures;
 using ColorRise.Tessera.Editor.TileMapEditor;
 using Stride.Core.Mathematics;

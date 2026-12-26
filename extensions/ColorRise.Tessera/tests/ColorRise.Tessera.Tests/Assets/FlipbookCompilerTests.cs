@@ -1,7 +1,7 @@
+using System.Numerics;
 using ColorRise.Tessera.Assets;
 using Stride.Core.Assets;
 using Stride.Core.BuildEngine;
-using Stride.Core.Mathematics;
 using Stride.Core.Serialization;
 using Stride.Core.Serialization.Contents;
 using static ColorRise.Tessera.Tests.Assets.FlipbookAssetYamlTests;

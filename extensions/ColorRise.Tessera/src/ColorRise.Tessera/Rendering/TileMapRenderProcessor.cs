@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core.Mathematics;
 using Stride.Engine;
 using Stride.Games;
@@ -108,7 +109,7 @@ public sealed class TileMapRenderProcessor : EntityProcessor<TileMapComponent, T
 
     // The box of the chunk's cells at the layer's z, made larger up and to the right by how far the largest tile reaches
     // beyond its cell, then turned into the world
-    private static BoundingBoxExt Bounds(in Matrix world, Vector2 cellSize, Vector2 offset, float z, Int2 chunk, Vector2 reach)
+    private static BoundingBoxExt Bounds(in Matrix4x4 world, Vector2 cellSize, Vector2 offset, float z, Int2 chunk, Vector2 reach)
     {
         var (left, bottom) = (chunk.X * (float)TileChunk.Size * cellSize.X + offset.X, chunk.Y * (float)TileChunk.Size * cellSize.Y + offset.Y);
         var (right, top) = (left + TileChunk.Size * cellSize.X + reach.X, bottom + TileChunk.Size * cellSize.Y + reach.Y);

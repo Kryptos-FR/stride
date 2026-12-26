@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Rendering;
 using Stride.Core.Mathematics;
 using Stride.Engine;
@@ -125,7 +126,7 @@ public sealed class TileMapDrawTests
     {
         var frame = DrawMap(ThreeLayers, new Vector2(1.5f, 0.5f), 3, (scene, _) =>
         {
-            var tilt = Quaternion.RotationX(MathUtil.DegreesToRadians(30));
+            var tilt = Quaternion.CreateRotationX(MathUtil.DegreesToRadians(30));
             scene.SetView(new Vector2(1.5f, 0.5f), 3, tilt);
             // Keeps the map in the middle of the frame: the camera looks at it from 10 units away
             var forward = Vector3.Transform(-Vector3.UnitZ, tilt);

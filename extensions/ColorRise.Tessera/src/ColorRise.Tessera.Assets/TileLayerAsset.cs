@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core;
 using Stride.Core.Annotations;
 using Stride.Core.Mathematics;

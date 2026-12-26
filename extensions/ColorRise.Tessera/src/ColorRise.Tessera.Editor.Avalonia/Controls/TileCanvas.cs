@@ -12,7 +12,7 @@ using Avalonia.VisualTree;
 using ColorRise.Tessera.Editor.Canvas;
 using RectangleF = Stride.Core.Mathematics.RectangleF;
 using StrideColor = Stride.Core.Mathematics.Color;
-using Vector2 = Stride.Core.Mathematics.Vector2;
+using Vector2 = System.Numerics.Vector2;
 
 namespace ColorRise.Tessera.Editor.Avalonia.Controls;
 

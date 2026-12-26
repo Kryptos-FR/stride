@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 using Stride.Core.Mathematics;
 
 namespace ColorRise.Tessera.Rendering;
@@ -13,7 +14,7 @@ internal static class FlipbookQuads
     /// The quad of one cell of a frame in the world, and its tile; false when the set lacks the tile, the tile has no
     /// texture, or the set's pixels per unit is not above 0.
     /// </summary>
-    public static bool TryCell(Flipbook flipbook, FlipbookFrame frame, int cell, in Matrix world, bool flipX, out TileQuad quad,
+    public static bool TryCell(Flipbook flipbook, FlipbookFrame frame, int cell, in Matrix4x4 world, bool flipX, out TileQuad quad,
         [MaybeNullWhen(false)] out Tile tile)
     {
         quad = default;
@@ -22,10 +23,10 @@ internal static class FlipbookQuads
             return false;
         }
 
-        quad.BottomLeft = Vector3.TransformCoordinate(new Vector3(bottomLeft, 0), world);
-        quad.BottomRight = Vector3.TransformCoordinate(new Vector3(topRight.X, bottomLeft.Y, 0), world);
-        quad.TopRight = Vector3.TransformCoordinate(new Vector3(topRight, 0), world);
-        quad.TopLeft = Vector3.TransformCoordinate(new Vector3(bottomLeft.X, topRight.Y, 0), world);
+        quad.BottomLeft = Vector3.Transform(new Vector3(bottomLeft, 0), world);
+        quad.BottomRight = Vector3.Transform(new Vector3(topRight.X, bottomLeft.Y, 0), world);
+        quad.TopRight = Vector3.Transform(new Vector3(topRight, 0), world);
+        quad.TopLeft = Vector3.Transform(new Vector3(bottomLeft.X, topRight.Y, 0), world);
 
         // The region is in the pixels of the texture at full quality, which a streamed texture may not have yet. Mirrored, the
         // corners on the left take the texture coordinates of the right, so that the quad keeps its corners in their places
@@ -41,7 +42,7 @@ internal static class FlipbookQuads
     /// <summary>
     /// The box of the cells of a frame that can be drawn, in the world; null when none can.
     /// </summary>
-    public static BoundingBoxExt? Bounds(Flipbook flipbook, FlipbookFrame frame, in Matrix world, bool flipX)
+    public static BoundingBoxExt? Bounds(Flipbook flipbook, FlipbookFrame frame, in Matrix4x4 world, bool flipX)
     {
         var minimum = new Vector3(float.MaxValue);
         var maximum = new Vector3(float.MinValue);
@@ -55,7 +56,7 @@ internal static class FlipbookQuads
             any = true;
             foreach (var corner in (ReadOnlySpan<Vector2>)[bottomLeft, new Vector2(topRight.X, bottomLeft.Y), topRight, new Vector2(bottomLeft.X, topRight.Y)])
             {
-                var point = Vector3.TransformCoordinate(new Vector3(corner, 0), world);
+                var point = Vector3.Transform(new Vector3(corner, 0), world);
                 minimum = Vector3.Min(minimum, point);
                 maximum = Vector3.Max(maximum, point);
             }

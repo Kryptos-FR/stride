@@ -1,5 +1,5 @@
+using System.Numerics;
 using Stride.Core;
-using Stride.Core.Mathematics;
 using Stride.Core.Serialization;
 using Stride.Core.Serialization.Contents;
 using Stride.Engine.Design;

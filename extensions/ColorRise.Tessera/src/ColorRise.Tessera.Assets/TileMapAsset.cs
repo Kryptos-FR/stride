@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Numerics;
 using Stride.Core;
 using Stride.Core.Assets;
 using Stride.Core.Mathematics;

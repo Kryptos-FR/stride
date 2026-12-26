@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core.Mathematics;
 using Stride.Graphics;
 using Stride.Rendering;
@@ -8,7 +9,7 @@ namespace ColorRise.Tessera.Rendering;
 /// One batch for each run of quads of the same colour, sampler and alpha, in a stage of the render features; with a picking
 /// texture, every quad is drawn with it, and the colour is an id.
 /// </summary>
-internal struct TileBatchRun(TileBatch batch, RenderDrawContext context, Matrix viewProjection, RasterizerStateDescription? rasterizer,
+internal struct TileBatchRun(TileBatch batch, RenderDrawContext context, Matrix4x4 viewProjection, RasterizerStateDescription? rasterizer,
     Texture? pickingTexture)
 {
     private bool begun;

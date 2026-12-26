@@ -14,7 +14,7 @@ using ColorRise.Tessera.Editor.Pictures;
 using Rectangle = Stride.Core.Mathematics.Rectangle;
 using RectangleF = Stride.Core.Mathematics.RectangleF;
 using StrideColor = Stride.Core.Mathematics.Color;
-using Vector2 = Stride.Core.Mathematics.Vector2;
+using Vector2 = System.Numerics.Vector2;
 
 namespace ColorRise.Tessera.Editor.Avalonia.Tests;
 

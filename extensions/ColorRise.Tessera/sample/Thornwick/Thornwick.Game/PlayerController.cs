@@ -103,6 +103,6 @@ public sealed class PlayerController : SyncScript
     private Int2 CellUnder(Place place)
     {
         Entity.Transform.UpdateWorldMatrix();
-        return place.Component.WorldToCell(Entity.Transform.WorldMatrix.TranslationVector);
+        return place.Component.WorldToCell(Entity.Transform.WorldMatrix.Translation);
     }
 }

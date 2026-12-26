@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Rendering;
 using Stride.Core.Mathematics;
 using Stride.Graphics;
@@ -18,7 +19,7 @@ public sealed class FlipbookQuadsTests
         var flipbook = Flipbook(Set(4, 4));
         var frame = Frame(Cell(0));
 
-        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 0, Matrix.Identity, false, out var quad, out var tile));
+        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 0, Matrix4x4.Identity, false, out var quad, out var tile));
 
         Assert.Same(flipbook.TileSet!.GetTile(TileId.FromGrid(1, 0, 0)), tile);
         AssertCorners(quad, new Vector2(-0.5f, 0), new Vector2(0.5f, 1));
@@ -31,7 +32,7 @@ public sealed class FlipbookQuadsTests
         // 4 by 6 pixels at 4 a unit, in a set whose tiles are 4 by 4: the frame's size comes from its tile
         var flipbook = Flipbook(Set(4, 6));
 
-        Assert.True(FlipbookQuads.TryCell(flipbook, Frame(Cell(0)), 0, Matrix.Identity, false, out var quad, out _));
+        Assert.True(FlipbookQuads.TryCell(flipbook, Frame(Cell(0)), 0, Matrix4x4.Identity, false, out var quad, out _));
 
         AssertCorners(quad, new Vector2(-0.5f, 0), new Vector2(0.5f, 1.5f));
     }
@@ -42,7 +43,7 @@ public sealed class FlipbookQuadsTests
         var flipbook = Flipbook(Set(4, 4));
         var frame = Frame(Cell(0), Cell(1, new Int2(0, 4)));
 
-        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 1, Matrix.Identity, false, out var quad, out var tile));
+        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 1, Matrix4x4.Identity, false, out var quad, out var tile));
 
         Assert.Equal(TileId.FromGrid(1, 1, 0), tile.Id);
         AssertCorners(quad, new Vector2(-0.5f, 1), new Vector2(0.5f, 2));
@@ -55,8 +56,8 @@ public sealed class FlipbookQuadsTests
         flipbook.Pivot = Vector2.Zero;
         var frame = Frame(Cell(0), Cell(1, new Int2(4, 0)));
 
-        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 0, Matrix.Identity, true, out var first, out _));
-        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 1, Matrix.Identity, true, out var second, out _));
+        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 0, Matrix4x4.Identity, true, out var first, out _));
+        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 1, Matrix4x4.Identity, true, out var second, out _));
 
         // The quads keep their corners in their places on screen, the bottom-left one at the left
         AssertCorners(first, new Vector2(-1, 0), new Vector2(0, 1));
@@ -67,7 +68,7 @@ public sealed class FlipbookQuadsTests
     public void The_entitys_world_moves_the_quads()
     {
         var flipbook = Flipbook(Set(4, 4));
-        var world = Matrix.Scaling(2) * Matrix.Translation(10, 20, 3);
+        var world = Matrix4x4.CreateScale(2) * Matrix4x4.CreateTranslation(10, 20, 3);
 
         Assert.True(FlipbookQuads.TryCell(flipbook, Frame(Cell(0)), 0, world, false, out var quad, out _));
 
@@ -78,7 +79,7 @@ public sealed class FlipbookQuadsTests
     public void The_bounds_cover_the_cells_that_can_be_drawn()
     {
         var flipbook = Flipbook(Set(4, 4));
-        var world = Matrix.Translation(10, 20, 3);
+        var world = Matrix4x4.CreateTranslation(10, 20, 3);
 
         var two = FlipbookQuads.Bounds(flipbook, Frame(Cell(0), Cell(1, new Int2(4, 4))), world, false);
         Assert.NotNull(two);
@@ -105,20 +106,20 @@ public sealed class FlipbookQuadsTests
         var frame = Frame(Cell(9), Cell(1), Cell(0));
 
         // A tile the set does not have, a tile without a texture, a cell past the end
-        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 0, Matrix.Identity, false, out _, out _));
-        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 1, Matrix.Identity, false, out _, out _));
-        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 3, Matrix.Identity, false, out _, out _));
+        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 0, Matrix4x4.Identity, false, out _, out _));
+        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 1, Matrix4x4.Identity, false, out _, out _));
+        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 3, Matrix4x4.Identity, false, out _, out _));
         // The first cell's tile is gone: the set's tile size places the frame
-        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 2, Matrix.Identity, false, out var quad, out _));
+        Assert.True(FlipbookQuads.TryCell(flipbook, frame, 2, Matrix4x4.Identity, false, out var quad, out _));
         AssertCorners(quad, new Vector2(-0.5f, 0), new Vector2(0.5f, 1));
 
         // A pixels per unit that is not above 0, and no tile set
         flipbook.TileSet.PixelsPerUnit = 0;
-        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 2, Matrix.Identity, false, out _, out _));
-        Assert.Null(FlipbookQuads.Bounds(flipbook, frame, Matrix.Identity, false));
+        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 2, Matrix4x4.Identity, false, out _, out _));
+        Assert.Null(FlipbookQuads.Bounds(flipbook, frame, Matrix4x4.Identity, false));
         flipbook.TileSet = null;
-        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 2, Matrix.Identity, false, out _, out _));
-        Assert.Null(FlipbookQuads.Bounds(flipbook, frame, Matrix.Identity, false));
+        Assert.False(FlipbookQuads.TryCell(flipbook, frame, 2, Matrix4x4.Identity, false, out _, out _));
+        Assert.Null(FlipbookQuads.Bounds(flipbook, frame, Matrix4x4.Identity, false));
     }
 
     // A set of tiles 1:0,0 to 1:3,0 of the given size in pixels, in a set whose tiles are 4 by 4 at 4 pixels a unit

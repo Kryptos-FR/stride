@@ -21,7 +21,7 @@ The design is in [docs/design.md](docs/design.md), the plan of the work in [docs
 
 All paths are from the root of the Stride checkout. You need the .NET 10 SDK.
 
-**1. Build the engine and the editor.** Tessera reaches Stride through packages only. A local engine build makes them: it puts `.nupkg` files in `bin/packages` at version `4.5.4-dev`.
+**1. Build the engine and the editor.** Tessera reaches Stride through packages only. A local engine build makes them: it puts `.nupkg` files in `bin/packages` at version `4.6.2-dev`.
 
 ```sh
 dotnet build sources/Stride.Editor.Avalonia.slnf

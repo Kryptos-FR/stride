@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using ColorRise.Tessera.Rendering;
@@ -52,7 +53,7 @@ internal sealed class HarnessScene
 
     private readonly int width;
     private readonly int height;
-    private Matrix viewProjection;
+    private Matrix4x4 viewProjection;
 
     public HarnessScene(Game game, Scene scene, Entity camera, int width, int height)
     {
@@ -84,8 +85,8 @@ internal sealed class HarnessScene
         var camera = Camera.Get<CameraComponent>();
         camera.OrthographicSize = unitsHigh;
 
-        var view = Matrix.Invert(Matrix.RotationQuaternion(rotation) * Matrix.Translation(center.X, center.Y, CameraZ));
-        var projection = Matrix.OrthoRH(unitsHigh * width / height, unitsHigh, Near, Far);
+        Matrix4x4.InvertSafe(Matrix4x4.CreateFromQuaternion(rotation) * Matrix4x4.CreateTranslation(center.X, center.Y, CameraZ), out var view);
+        var projection = Matrix4x4.CreateOrthographic(unitsHigh * width / height, unitsHigh, Near, Far);
         viewProjection = view * projection;
     }
 
@@ -94,7 +95,7 @@ internal sealed class HarnessScene
     /// </summary>
     public Int2 ToPixel(Vector2 world)
     {
-        var clip = Vector3.TransformCoordinate(new Vector3(world, 0), viewProjection);
+        var clip = Vector3.Transform(new Vector3(world, 0), viewProjection);
         return new Int2((int)MathF.Floor((clip.X + 1) / 2 * width), (int)MathF.Floor((1 - clip.Y) / 2 * height));
     }
 

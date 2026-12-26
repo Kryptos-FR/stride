@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Rendering;
 using Stride.Core.Mathematics;
 using Stride.Engine;
@@ -35,7 +36,7 @@ public sealed class AxisSortTests
     {
         // The same scene, the camera turned 180 degrees around Y and placed behind the map, looking at (8, 8): Layer0 is now
         // in front, so where both layers have tiles the pixel is black
-        var frame = Draw(8f, new TileAxisSortMode(), Quaternion.RotationY(MathF.PI), target: new Vector3(8, 8, 0));
+        var frame = Draw(8f, new TileAxisSortMode(), Quaternion.CreateRotationY(MathF.PI), target: new Vector3(8, 8, 0));
         // Seen from behind, x is mirrored: the columns 0 to 7 of the map are on the right half of the frame
         Assert.Equal(K, frame[40, 32]);
     }
@@ -63,7 +64,7 @@ public sealed class AxisSortTests
             sprite.Transform.Position = spriteCentre;
 
             var look = target ?? spriteCentre;
-            var tilt = rotation ?? Quaternion.RotationX(MathUtil.DegreesToRadians(30));
+            var tilt = rotation ?? Quaternion.CreateRotationX(MathUtil.DegreesToRadians(30));
             scene.SetView(new Vector2(look.X, look.Y), 4, tilt);
             // The camera looks at the point from 10 units away
             var forward = Vector3.Transform(-Vector3.UnitZ, tilt);

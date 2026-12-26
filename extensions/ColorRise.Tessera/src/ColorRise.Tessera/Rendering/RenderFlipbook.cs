@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core.Mathematics;
 using Stride.Rendering;
 
@@ -33,7 +34,7 @@ public sealed class RenderFlipbook : RenderObject
     /// <summary>
     /// The entity's world matrix in the frame being drawn.
     /// </summary>
-    internal Matrix World;
+    internal Matrix4x4 World;
 
     /// <summary>
     /// The component's mirror, colour and sampler in the frame being drawn.

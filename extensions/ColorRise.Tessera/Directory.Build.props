@@ -11,9 +11,9 @@
 
   <PropertyGroup>
     <!-- What a local build of the Stride engine packs today: no released Stride has the plugin model Tessera uses -->
-    <TesseraStrideVersion Condition="'$(TesseraStrideVersion)' == ''">4.5.4-dev</TesseraStrideVersion>
+    <TesseraStrideVersion Condition="'$(TesseraStrideVersion)' == ''">4.6.2-dev</TesseraStrideVersion>
     <!-- The Avalonia version must be the one Game Studio ships with -->
-    <TesseraAvaloniaVersion Condition="'$(TesseraAvaloniaVersion)' == ''">12.1.1</TesseraAvaloniaVersion>
+    <TesseraAvaloniaVersion Condition="'$(TesseraAvaloniaVersion)' == ''">12.2.2</TesseraAvaloniaVersion>
   </PropertyGroup>
 
   <PropertyGroup>

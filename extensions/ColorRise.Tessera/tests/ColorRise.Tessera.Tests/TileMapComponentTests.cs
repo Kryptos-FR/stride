@@ -1,3 +1,4 @@
+using System.Numerics;
 using Stride.Core.Mathematics;
 using Stride.Engine;
 
@@ -31,7 +32,7 @@ public sealed class TileMapComponentTests
     {
         var map = new TileMapComponent { Map = new TileMap() };
         var entity = new Entity { map };
-        entity.Transform.Rotation = Quaternion.RotationZ(MathUtil.PiOverTwo);
+        entity.Transform.Rotation = Quaternion.CreateRotationZ(MathUtil.PiOverTwo);
         entity.Transform.Scale = new Vector3(2);
         entity.Transform.Position = new Vector3(3, -4, 1);
         entity.Transform.UpdateWorldMatrix();

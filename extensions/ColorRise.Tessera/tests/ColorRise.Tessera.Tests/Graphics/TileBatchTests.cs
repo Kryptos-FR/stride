@@ -1,3 +1,4 @@
+using System.Numerics;
 using ColorRise.Tessera.Rendering;
 using Stride.Core.Mathematics;
 using Stride.Graphics;
@@ -82,9 +83,9 @@ public sealed class TileBatchTests
     // Draws a grid of 8 by 8 white quads of one unit, from (0, 0) to (8, 8), turned about its centre, once for each view
     private static Frame[] DrawGrid((Vector2 Center, float UnitsHigh)[] views, float rotation)
     {
-        var turn = Matrix.RotationZ(rotation);
+        var turn = Matrix4x4.CreateRotationZ(rotation);
         Vector3 Corner(int x, int y)
-            => Vector3.TransformCoordinate(new Vector3(x - GridSize / 2, y - GridSize / 2, 0), turn) + new Vector3(GridSize / 2, GridSize / 2, 0);
+            => Vector3.Transform(new Vector3(x - GridSize / 2, y - GridSize / 2, 0), turn) + new Vector3(GridSize / 2, GridSize / 2, 0);
 
         return Draw(128, Magenta, device => TestTextures.Flat(device, Color.White), Color4.White, (batch, texture) =>
         {
@@ -124,14 +125,14 @@ public sealed class TileBatchTests
     {
         var pixelsPerUnit = frame.Height / unitsHigh;
         var margin = 1.5f / pixelsPerUnit;
-        var back = Matrix.RotationZ(-rotation);
+        var back = Matrix4x4.CreateRotationZ(-rotation);
         var count = 0;
         for (var y = 0; y < frame.Height; y++)
         {
             for (var x = 0; x < frame.Width; x++)
             {
                 var world = new Vector3(center.X + (x + 0.5f - frame.Width / 2f) / pixelsPerUnit, center.Y - (y + 0.5f - frame.Height / 2f) / pixelsPerUnit, 0);
-                var grid = Vector3.TransformCoordinate(world - new Vector3(GridSize / 2, GridSize / 2, 0), back) + new Vector3(GridSize / 2, GridSize / 2, 0);
+                var grid = Vector3.Transform(world - new Vector3(GridSize / 2, GridSize / 2, 0), back) + new Vector3(GridSize / 2, GridSize / 2, 0);
                 if (grid.X > margin && grid.X < GridSize - margin && grid.Y > margin && grid.Y < GridSize - margin && frame[x, y] == color)
                 {
                     count++;
