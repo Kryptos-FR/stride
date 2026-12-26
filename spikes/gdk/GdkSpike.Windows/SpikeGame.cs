@@ -38,7 +38,6 @@ internal sealed class SpikeGame(SpikeOptions options, SpikeLog log, GdkSession s
     {
         base.Initialize();
 
-        log.Info($"Graphics: {GraphicsDevice.Platform} on {GraphicsDevice.Adapter.Description}, {GraphicsDevice.Features.CurrentProfile}");
         if (options.NoShaderCompiler)
             EffectSystem.Compiler = EffectCompilerFactory.CreateEffectCompiler(Content.FileProvider, EffectSystem, null, EffectCompilationMode.None);
         if (options.RecordEffects)
@@ -48,6 +47,7 @@ internal sealed class SpikeGame(SpikeOptions options, SpikeLog log, GdkSession s
     protected override void BeginRun()
     {
         base.BeginRun();
+        log.Info($"Graphics: {GraphicsDevice.Platform} on {GraphicsDevice.Adapter.Description}, {GraphicsDevice.Features.CurrentProfile}");
         Input.Sources.Add(gameInput);
         session.Start();
         if (options.SignIn)
