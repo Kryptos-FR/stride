@@ -12,8 +12,9 @@ It lives on this branch of a Stride fork only to build against the engine's deve
 | `ColorRise.Tessera.Assets` | The tile set, tile map and flipbook assets, their compilers and templates (loaded by the asset compiler and Game Studio). |
 | `ColorRise.Tessera.Editor` | Game Studio: the editors of tile sets, tile maps and flipbooks (any toolkit). |
 | `ColorRise.Tessera.Editor.Avalonia` | The views of the cross-platform Game Studio. |
+| `ColorRise.Tessera.Templates` | A game template, "Top-down town (Tessera)", and two asset packs, "Tiny Town tiles" and "Townspeople", for Game Studio and the `stride` command line. |
 
-The runtime declares the last three as its companions: whoever loads a game that references `ColorRise.Tessera` (the asset compiler, Game Studio) loads them too. A game never references them itself.
+The runtime declares the last four as its companions. Whoever loads a game that references `ColorRise.Tessera` (the asset compiler, Game Studio) loads the assets and editor packages too, and Game Studio offers the asset packs of the templates package for that game. A game never references them itself.
 
 The design is in [docs/design.md](docs/design.md), the plan of the work in [docs/plan.md](docs/plan.md), and what Tessera found in Stride's plugin model in [docs/plugin-findings.md](docs/plugin-findings.md). [docs/guide.md](docs/guide.md) makes a small game with Tessera, the sample Thornwick.
 
@@ -26,9 +27,11 @@ All paths are from the root of the Stride checkout. You need the .NET 10 SDK.
 ```sh
 dotnet build sources/Stride.Editor.Avalonia.slnf
 dotnet build sources/assets/Stride.AssetCompiler/Stride.AssetCompiler.csproj
+dotnet build sources/templates/Stride.Templates.Build/Stride.Templates.Build.csproj
+dotnet build sources/launcher/Stride.Cli/Stride.Cli.csproj
 ```
 
-Both are Debug builds. Build the engine again after you pull engine changes.
+All are Debug builds. The third makes the package that builds Tessera's template package, and the last the `stride` command line, which only step 5 uses. Build the engine again after you pull engine changes.
 
 **2. Build and test Tessera.**
 
@@ -50,9 +53,27 @@ dotnet build extensions/ColorRise.Tessera/sample/Thornwick/Thornwick.Linux
 
 The arrows or W, A, S and D walk, Space cuts, Escape closes it. [docs/guide.md](docs/guide.md) makes the same game step by step, in Game Studio.
 
+**5. Make a game from the template.** The template gives the same game under a name of your own, to change as you like. The game takes Tessera from packages, so tell NuGet where the ones of step 3 are, once. Run this outside the checkout, whose `nuget.config` it would change instead of yours:
+
+```sh
+dotnet nuget add source <checkout>/extensions/ColorRise.Tessera/bin/packages -n tessera
+```
+
+- **In Game Studio:** on the start screen, *Template packages...* lists `ColorRise.Tessera.Templates`: a template package in a folder that is a NuGet source counts as installed. Without that source, *Add from a file...* takes its `.nupkg`. "Top-down town (Tessera)" is then under *New project > Other*. *New game* lists the two asset packs, and *Project > Add asset pack...* adds them to a game that exists.
+- **On the command line,** with `stride` for `sources/launcher/Stride.Cli/bin/Debug/net10.0/stride`:
+
+  ```sh
+  stride new tessera-topdown -n MyTown
+  (cd MyTown && stride new tessera-pack-people)
+  ```
+
+  `stride template add <file or package id>` installs the template package when it is not in a source of yours.
+
+The packages keep the version 0.1.0-dev from one build to the next, and NuGet keeps the first it sees: remove `colorrise.tessera*` from `~/.nuget/packages` after you pack Tessera again.
+
 ### What works today
 
-This section follows the work: it says what can be tried at the current commit. The four steps of the design are done: the runtime, the assets and their compilers, the editors of tile sets and tile maps in the cross-platform Game Studio, animated tiles and flipbooks, and the sample game Thornwick with [the guide](docs/guide.md) that makes it. The game of the packages check, `tests/PackagesCheck/Game`, has a tile set, a map, a flipbook and the code that draws them. The check game `tests/StudioCheck` opens in Game Studio (see its README), and [docs/studio-check.md](docs/studio-check.md) says what was seen in it.
+This section follows the work: it says what can be tried at the current commit. The four steps of the design are done: the runtime, the assets and their compilers, the editors of tile sets and tile maps in the cross-platform Game Studio, animated tiles and flipbooks, and the sample game Thornwick with [the guide](docs/guide.md) that makes it. Since then, Thornwick is a game template too, in a package with two asset packs. The game of the packages check, `tests/PackagesCheck/Game`, has a tile set, a map, a flipbook and the code that draws them. The check game `tests/StudioCheck` opens in Game Studio (see its README), and [docs/studio-check.md](docs/studio-check.md) says what was seen in it.
 
 In Game Studio:
 
@@ -115,6 +136,9 @@ In the runtime and the build:
 - **The compositor** needs Tessera's two render features: see [Setting up the compositor](#setting-up-the-compositor).
 - **From packages only.** `extensions/ColorRise.Tessera/tests/PackagesCheck/run.sh` packs Tessera, copies a small game to a new folder outside the checkout, builds it with only Tessera's and Stride's packages (the asset compiler builds its tile set, its map and its flipbook), draws one frame without a window and checks five pixels, four of the map and one of the flipbook. It prints `TESSERA-PACKAGES-CHECK OK`. Set `STRIDE_FEED` to build the game against other Stride packages than those of the local engine build; Tessera itself is still packed against the local build.
 
+- **Templates.** `ColorRise.Tessera.Templates` has the game template "Top-down town (Tessera)" (`tessera-topdown`), made from Thornwick as it is in this repository, and two asset packs: "Tiny Town tiles" (`tessera-pack-town`), a tile set of a small town, and "Townspeople" (`tessera-pack-people`), a tile set of six figures with a flipbook for a hero and for three villagers. A pack put in a game that does not reference `ColorRise.Tessera` adds the reference. A pack goes in folders of its own, so "Tiny Town tiles" can go in a game made from the template, which has its own copy of that art.
+- **From the template package only.** `extensions/ColorRise.Tessera/tests/TemplatesCheck/run.sh` packs Tessera, adds the template package with the `stride` command line, makes games from the template and puts the packs in games, builds them outside the checkout from packages, and removes the package again. It prints `TESSERA-TEMPLATES-CHECK OK`. It removes Tessera's packages from NuGet's global packages folder, before and after. `STRIDE_FEED` works as above, and `STRIDE_CLI` names another `stride.dll` than the checkout's.
+
 ### Not yet
 
 - A list of the flipbook's animations in the component's property grid: the animation is a name typed by hand.
@@ -126,7 +150,7 @@ In the runtime and the build:
 - Painting in the scene view: a map is painted in its own editor.
 - Thumbnails that show the tiles: the asset view shows an icon for tile sets, maps and flipbooks.
 - Rebinding the map editor's keys: the commands can get shortcuts, but the single keys stay as they are (finding 13).
-- The WPF Game Studio, which gets none of Tessera's views and was not checked at all.
+- The WPF Game Studio, which gets none of Tessera's views and was not checked at all, its windows for templates included.
 - A check on Windows: everything here is built and run on Linux, with a software Vulkan driver.
 
 ## Setting up the compositor
@@ -185,9 +209,10 @@ What still depends on the checkout Tessera sits in, and what removes it:
 - `nuget.config` takes the Stride packages from `../../bin/packages`, the output of a local engine build. Once a released Stride has the plugin model, nuget.org serves them and that source goes.
 - `Directory.Build.targets` tells the build where the engine's asset compiler is when Tessera is built in another configuration than the engine (a Release pack after a Debug engine build). It only acts against a local engine build, and goes with it.
 - The packages have a prerelease version, 0.1.0-dev, because they depend on a development version of Stride. They get a stable version with a released Stride.
+- `ColorRise.Tessera.Templates` needs a Stride that knows template packages: `Stride.Templates.Build` makes it, and Game Studio and the `stride` command line use it. Stride's `master` has them since December 2026 (4.6); the 4.5 releases do not.
 
 ## Credits and licenses
 
 Tessera is under the MIT license: see [LICENSE](LICENSE). The licenses of what it ships from others are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-The sample's art is by Kenney (www.kenney.nl), from the packs Tiny Town, Tiny Dungeon and RPG Urban Pack, under Creative Commons Zero (CC0 1.0): the notice lists the files taken and the two pictures drawn from them. It is in the repository only, and in no package.
+The sample's art is by Kenney (www.kenney.nl), from the packs Tiny Town, Tiny Dungeon and RPG Urban Pack, under Creative Commons Zero (CC0 1.0): the notice lists the files taken and the two pictures drawn from them. It is in the repository and in the package `ColorRise.Tessera.Templates`, whose template and asset packs use it; the other packages have none of it.
