@@ -1,6 +1,7 @@
 // Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ & https://stride3d.net)
 // Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
 
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Xml.Linq;
 using GDK.Net;
@@ -27,8 +28,8 @@ internal sealed class GdkSession(SpikeLog log) : IDisposable
         }
         catch (Exception e)
         {
-            log.Info($"Gaming Runtime: not started: {e.GetType().Name} 0x{e.HResult:X8}: {e.Message} {e.InnerException?.Message}");
-            log.Info($"xgameruntime.dll in System32: {File.Exists(Path.Combine(Environment.SystemDirectory, "xgameruntime.dll"))}");
+            log.Info($"Gaming Runtime: not started: {e.GetType().Name} 0x{e.HResult:X8}: {e.Message}");
+            log.Info($"xgameruntime.dll in System32: {File.Exists(Path.Combine(Environment.SystemDirectory, "xgameruntime.dll"))}; {DescribeLoad("xgameruntime.thunks.dll")}");
         }
     }
 
@@ -65,6 +66,23 @@ internal sealed class GdkSession(SpikeLog log) : IDisposable
     }
 
     public void Dispose() => runtime?.Dispose();
+
+    private static string DescribeLoad(string library)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, library);
+        if (!File.Exists(path))
+            return $"{library} is missing";
+
+        try
+        {
+            NativeLibrary.Free(NativeLibrary.Load(path));
+            return $"{library} loads";
+        }
+        catch (Exception e)
+        {
+            return e.Message;
+        }
+    }
 
     private static async Task<User> AddUserAsync(GameRuntime runtime)
     {

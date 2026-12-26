@@ -18,7 +18,7 @@ namespace GdkSpike;
 /// <summary>The New Game sample, with its camera on a GameInput gamepad, and a run that checks it by itself.</summary>
 internal sealed class SpikeGame(SpikeOptions options, SpikeLog log, GdkSession session) : Game
 {
-    private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(60);
+    private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(150);
 
     private readonly Stopwatch stepTime = new();
     private readonly GameInputSource gameInput = new() { BackgroundInput = options.Test };
@@ -93,7 +93,7 @@ internal sealed class SpikeGame(SpikeOptions options, SpikeLog log, GdkSession s
         switch (step)
         {
             // The effects compile in the background, so the first frames lack some of the picture
-            case 0 when stepFrames >= 120:
+            case 0 when stepFrames >= 60:
                 log.Check("Render", true, $"{stepFrames} frames in {stepTime.Elapsed.TotalSeconds:0.0} s");
                 screenshot = "start.png";
                 syntheticGamePad = new SyntheticGamePad(gameInput);

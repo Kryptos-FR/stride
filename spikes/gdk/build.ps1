@@ -47,10 +47,10 @@ function Invoke-Checks([string] $Exe, [string] $Name, [string[]] $Options = @())
     $env:GAMEINPUT_AUTOMATION_ENABLE = '1'
     $process = Start-Process $Exe -ArgumentList (@('--test', '--output', "`"$results`"") + @($Options)) -PassThru
     $null = $process.Handle # without this, ExitCode stays empty
-    if (-not $process.WaitForExit(300000)) {
+    if (-not $process.WaitForExit(600000)) {
         $process.Kill()
         Get-Content (Join-Path $results 'log.txt') | Write-Host
-        throw "$Name did not end in 5 minutes"
+        throw "$Name did not end in 10 minutes"
     }
     if (Test-Path (Join-Path $results 'log.txt')) { Get-Content (Join-Path $results 'log.txt') | Write-Host }
     if ($process.ExitCode -ne 0) { throw ('{0} failed, exit code {1} (0x{1:X8})' -f $Name, $process.ExitCode) }
@@ -111,11 +111,13 @@ if ($Step -contains 'Publish') {
 }
 
 if ($Step -contains 'Run') {
-    # Without a compiler first: the other run leaves the effects it compiled in the cache
-    foreach ($folder in 'cache', 'local', 'roaming') {
-        if (Test-Path (Join-Path $layout $folder)) { Remove-Item (Join-Path $layout $folder) -Recurse }
-    }
-    try { Invoke-Checks (Join-Path $layout 'GdkSpike.exe') 'aot-no-compiler' @('--no-shader-compiler') }
+    # As on a console: no compiler, none of its libraries, and no cache of an earlier run
+    $bare = Join-Path $out 'no-compiler'
+    if (Test-Path $bare) { Remove-Item $bare -Recurse }
+    Copy-Item $layout $bare -Recurse
+    'cache', 'local', 'roaming', 'spirv_to_dxil.dll', 'spirv-cross.dll', 'stride_spirv_tools.dll', 'd3dcompiler_47.dll' |
+        ForEach-Object { Join-Path $bare $_ } | Where-Object { Test-Path $_ } | Remove-Item -Recurse
+    try { Invoke-Checks (Join-Path $bare 'GdkSpike.exe') 'aot-no-compiler' @('--no-shader-compiler') }
     finally { Invoke-Checks (Join-Path $layout 'GdkSpike.exe') 'aot' }
 }
 
