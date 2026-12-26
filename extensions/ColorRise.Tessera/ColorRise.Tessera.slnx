@@ -5,6 +5,9 @@
     <Project Path="src/ColorRise.Tessera.Editor/ColorRise.Tessera.Editor.csproj" />
     <Project Path="src/ColorRise.Tessera.Editor.Avalonia/ColorRise.Tessera.Editor.Avalonia.csproj" />
   </Folder>
+  <Folder Name="/templates/">
+    <Project Path="templates/ColorRise.Tessera.Templates/ColorRise.Tessera.Templates.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ColorRise.Tessera.Tests/ColorRise.Tessera.Tests.csproj" />
     <Project Path="tests/ColorRise.Tessera.Editor.Tests/ColorRise.Tessera.Editor.Tests.csproj" />

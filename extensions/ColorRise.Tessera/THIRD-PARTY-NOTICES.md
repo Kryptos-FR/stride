@@ -1,10 +1,10 @@
 # Third-party notices
 
-Tessera's packages contain no code or art of a third party. They depend on Stride, which is under the MIT license, through its packages.
+Tessera's packages contain no code of a third party, and only the template package, `ColorRise.Tessera.Templates`, contains art of one. They depend on Stride, which is under the MIT license, through its packages.
 
 ## The sample game's art
 
-The sample game, Thornwick, uses art from three packs by Kenney (www.kenney.nl), each under Creative Commons Zero (CC0 1.0): http://creativecommons.org/publicdomain/zero/1.0/. The art is in the repository only, in the sample's folder; no package of Tessera contains it. Each folder below has the pack's own `License.txt`.
+The sample game, Thornwick, uses art from three packs by Kenney (www.kenney.nl), each under Creative Commons Zero (CC0 1.0): http://creativecommons.org/publicdomain/zero/1.0/. The art is in the sample's folder. The template package `ColorRise.Tessera.Templates` contains it too, in the game template made from the sample; no other package of Tessera does. Each folder below has the pack's own `License.txt`.
 
 | Pack | Files taken | Where they are |
 |---|---|---|
@@ -18,3 +18,8 @@ Two pictures beside the sheets are derived from them by scripts of the sample, a
 
 - `sample/Thornwick/Thornwick.Game/Resources/Kenney/RpgUrbanPack/people.png`, derived from the RPG Urban Pack's sheet by `sample/Thornwick/tools/draw-people.sh`: the pack's six people, laid out a row for each side they face, their outer line in the colour of Tiny Town's outlines.
 - `sample/Thornwick/Thornwick.Game/Resources/Kenney/TinyTown/water.png`, derived from Tiny Town's sheet by `sample/Thornwick/tools/draw-water.sh`: a pond made of the pack's patch of earth and its grass banks, the earth turned to the blue of the pack's well, with waves.
+
+The two asset packs of the template package, in `templates/packs`, are copies of the same files:
+
+- `templates/packs/TinyTown/Resources/TinyTown/`: Tiny Town's `tilemap_packed.png` and `License.txt`, and `water.png`.
+- `templates/packs/People/Resources/Townspeople/`: `people.png`, and the RPG Urban Pack's `License.txt`.

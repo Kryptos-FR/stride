@@ -11,6 +11,8 @@
          A game references this project (or its package) only. -->
     <StrideCompanionProject Include="..\ColorRise.Tessera.Assets\ColorRise.Tessera.Assets.csproj" />
     <StrideCompanionProject Include="..\ColorRise.Tessera.Editor\ColorRise.Tessera.Editor.csproj" />
+    <!-- Its templates, whose asset packs Game Studio offers in the projects that use Tessera; no host loads them -->
+    <StrideCompanionProject Include="..\..\templates\ColorRise.Tessera.Templates\ColorRise.Tessera.Templates.csproj" Kind="Templates" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="ColorRise.Tessera.Tests" />

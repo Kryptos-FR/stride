@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.Build.NoTargets/3.7.134">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>ColorRise.Tessera.Templates</PackageId>
+    <Description>Tessera's templates for Stride: the game "Top-down town" and two asset packs, Tiny Town tiles and Townspeople.</Description>
+    <!-- The code is MIT; the art of the game and of the packs is Kenney's, CC0 -->
+    <PackageLicenseExpression>MIT AND CC0-1.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <PackageReference Include="Stride.Templates.Build" Version="$(TesseraStrideVersion)" PrivateAssets="all" />
+    <!-- The engine version these templates are made for: Game Studio and the stride CLI read it -->
+    <PackageReference Include="Stride.Core" Version="$(TesseraStrideVersion)" IncludeAssets="contentfiles" />
+  </ItemGroup>
+  <ItemGroup>
+    <StrideSampleTemplate Include="tessera-topdown" SamplePath="..\..\sample\Thornwick" ExcludeFolders="Thornwick.Tests;tools" />
+    <StrideSampleTemplate Include="tessera-pack-town" SamplePath="..\packs\TinyTown" />
+    <StrideSampleTemplate Include="tessera-pack-people" SamplePath="..\packs\People" />
+    <StrideTemplatePackageProject Include="..\..\src\ColorRise.Tessera\ColorRise.Tessera.csproj" />
+  </ItemGroup>
+</Project>
