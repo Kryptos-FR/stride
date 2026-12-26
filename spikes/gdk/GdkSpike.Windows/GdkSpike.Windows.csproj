@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- No -windows suffix: Stride's Windows Forms and WPF code stays out, and the window is SDL's -->
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>GdkSpike</AssemblyName>
+    <RootNamespace>GdkSpike</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StridePlatform>Windows</StridePlatform>
+    <StrideGraphicsApi>Direct3D12</StrideGraphicsApi>
+    <StrideCurrentPackagePath>$(MSBuildThisFileDirectory)..\GdkSpike.Game\MyTemplate.Game.sdpkg</StrideCurrentPackagePath>
+    <SelfContained>true</SelfContained>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GdkSpike.Game\MyTemplate.Game.csproj" />
+    <ProjectReference Include="..\Stride.Gdk\Stride.Gdk.csproj" />
+    <None Update="MicrosoftGame.config" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(GdkNetRoot)eng\packaging\ShellVisuals\*.png" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- What a title has to bring itself: the entry points of the Gaming Runtime, and GameInput beside the game -->
+    <None Include="$(SpikeExternal)gdk-windows\native\260406\windows\bin\x64\xgameruntime.thunks.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(SpikeExternal)gameinput\native\bin\x64\GameInputR*" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

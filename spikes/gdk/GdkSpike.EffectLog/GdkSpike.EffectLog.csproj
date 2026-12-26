@@ -1,0 +1,16 @@
+<!-- Writes the effects a run recorded into an effect log, so that the next asset build compiles them all. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <OutputType>Exe</OutputType>
+    <StridePlatform>Windows</StridePlatform>
+    <StrideGraphicsApi>Direct3D12</StrideGraphicsApi>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Stride.Assets" Version="$(StrideVersion)" />
+    <PackageReference Include="Stride.Particles" Version="$(StrideVersion)" />
+    <PackageReference Include="Stride.UI" Version="$(StrideVersion)" />
+  </ItemGroup>
+</Project>

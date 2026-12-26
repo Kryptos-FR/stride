@@ -1,0 +1,68 @@
+name: GDK spike
+
+# Builds, runs and packages spikes/gdk. The GDK's license forbids sharing its files: upload no build output here.
+
+on:
+  push:
+    branches: [feature/gdk-spike]
+    paths: ['spikes/gdk/**', '.github/workflows/gdk-spike.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gdk-spike-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: spikes/gdk
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      STRIDE_GRAPHICS_SOFTWARE_RENDERING: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            spikes/gdk
+            samples/NewGame
+      - name: Pull the skybox
+        run: git lfs pull --include "samples/NewGame/NewGame/MyTemplate.Game/Resources/skybox_texture_hdr.dds"
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Prepare
+        run: ./build.ps1 Prepare
+      - name: Record (JIT)
+        run: ./build.ps1 Record
+      - name: Publish (NativeAOT)
+        if: ${{ !cancelled() }}
+        run: ./build.ps1 Publish
+      - name: Run (NativeAOT)
+        id: run
+        if: ${{ !cancelled() }}
+        run: ./build.ps1 Run
+      - name: Package
+        if: ${{ !cancelled() }}
+        run: ./build.ps1 Package
+      # The logs are all that can be read back from here, so the pictures go into them
+      - name: Screenshots
+        if: ${{ !cancelled() }}
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          foreach ($file in Get-ChildItem out/run-*/*.png) {
+            $image = [Drawing.Image]::FromFile($file.FullName)
+            $jpeg = [IO.MemoryStream]::new()
+            $image.Save($jpeg, [Drawing.Imaging.ImageFormat]::Jpeg)
+            Write-Host "IMAGE $($file.Directory.Name)-$($file.BaseName)"
+            [Convert]::ToBase64String($jpeg.ToArray()) -split '(.{2000})' -ne '' | ForEach-Object { Write-Host "B64 $_" }
+          }
+      - name: Effect log
+        if: ${{ !cancelled() }}
+        run: if (Test-Path GdkSpike.Game/Assets/EffectCompileLog.sdeffectlog) { Get-Content GdkSpike.Game/Assets/EffectCompileLog.sdeffectlog }

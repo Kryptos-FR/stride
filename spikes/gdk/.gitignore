@@ -1,0 +1,8 @@
+# Fetched or copied by build.ps1. GDK files must never be committed: its license forbids sharing them.
+external
+out/
+GdkSpike.Game/Assets/
+GdkSpike.Game/Resources/
+GdkSpike.Game/MyTemplate.Game.sdpkg
+bin/
+obj/

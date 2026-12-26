@@ -1,0 +1,13 @@
+<!-- The spike uses Stride as packages, as a game does: nothing of the repository's own build applies here. -->
+<Project>
+  <PropertyGroup>
+    <StrideVersion Condition="'$(StrideVersion)' == ''">4.5.12-beta</StrideVersion>
+    <!-- Filled by build.ps1 -->
+    <SpikeExternal>$(MSBuildThisFileDirectory)external\</SpikeExternal>
+    <GdkNetRoot Condition="'$(GdkNetRoot)' == ''">$(SpikeExternal)xbox-gdk-dotnet\</GdkNetRoot>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>
