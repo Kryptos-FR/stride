@@ -27,7 +27,8 @@ internal sealed class GdkSession(SpikeLog log) : IDisposable
         }
         catch (Exception e)
         {
-            log.Info($"Gaming Runtime: not started: {e.GetType().Name} 0x{e.HResult:X8}: {e.Message}");
+            log.Info($"Gaming Runtime: not started: {e.GetType().Name} 0x{e.HResult:X8}: {e.Message} {e.InnerException?.Message}");
+            log.Info($"xgameruntime.dll in System32: {File.Exists(Path.Combine(Environment.SystemDirectory, "xgameruntime.dll"))}");
         }
     }
 

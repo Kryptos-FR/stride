@@ -85,9 +85,18 @@ if ($Step -contains 'Prepare') {
 
 if ($Step -contains 'Record') {
     $jit = Join-Path $out 'jit'
+    $effectLog = Join-Path $PSScriptRoot 'GdkSpike.Game\Assets\EffectCompileLog.sdeffectlog'
+    if (Test-Path $effectLog) { Remove-Item $effectLog }
+    if (Test-Path $jit) { Remove-Item $jit -Recurse }
     dotnet build $windowsProject -c Release -o $jit
+
+    # Without an effect log the asset build misses effects. If this run passed, the one in "Run" would prove nothing.
+    $passed = $true
+    try { Invoke-Checks (Join-Path $jit 'GdkSpike.exe') 'control' @('--no-shader-compiler') } catch { $passed = $false; Write-Host "Failed as it should: $_" }
+    if ($passed) { throw 'The game needs no shader compiler even without an effect log' }
+
     Invoke-Checks (Join-Path $jit 'GdkSpike.exe') 'jit' @('--record-effects')
-    dotnet run --project (Join-Path $PSScriptRoot 'GdkSpike.EffectLog') -c Release -- (Join-Path $out 'run-jit\effects.bin') (Join-Path $PSScriptRoot 'GdkSpike.Game\Assets\EffectCompileLog.sdeffectlog')
+    dotnet run --project (Join-Path $PSScriptRoot 'GdkSpike.EffectLog') -c Release -- (Join-Path $out 'run-jit\effects.bin') $effectLog
 }
 
 if ($Step -contains 'Publish') {

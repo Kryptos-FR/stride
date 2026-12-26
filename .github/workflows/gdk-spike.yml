@@ -54,6 +54,18 @@ jobs:
       - name: Package
         if: ${{ !cancelled() }}
         run: ./build.ps1 Package
+      # An Xbox console mounts the installed game read-only
+      - name: Run from a read-only folder
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          Copy-Item out/layout out/readonly -Recurse
+          icacls out/readonly /deny "${env:USERNAME}:(OI)(CI)(WD,AD)" /q
+          $process = Start-Process out/readonly/GdkSpike.exe -ArgumentList '--test','--no-shader-compiler','--output',"$pwd\out\run-readonly" -PassThru
+          $null = $process.Handle
+          if (-not $process.WaitForExit(180000)) { $process.Kill() }
+          Get-Content out/run-readonly/log.txt
+          exit $process.ExitCode
       # The logs are all that can be read back from here, so the pictures go into them
       - name: Screenshots
         if: ${{ !cancelled() }}
