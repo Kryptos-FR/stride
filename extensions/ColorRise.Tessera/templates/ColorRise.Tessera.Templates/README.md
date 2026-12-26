@@ -10,6 +10,8 @@ Templates for [Stride](https://www.stride3d.net) games made with Tessera, the ti
 
 A game made from the template, or that gets one of the packs, references the package `ColorRise.Tessera`, at the version of this package.
 
+A game draws maps and flipbooks once its graphics compositor has Tessera's render features. A game made from the template has them. In another game, open the graphics compositor in Game Studio and use *Add package features*, above the render features: without them, a map or a flipbook in a scene does not show, and nothing warns about it.
+
 The code is under the MIT license. The art is by Kenney (www.kenney.nl), under Creative Commons Zero (CC0 1.0).
 
 Tessera is not affiliated with or endorsed by the Stride project.

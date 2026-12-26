@@ -59,6 +59,16 @@ public sealed class PackTests
         Assert.Equal(["ColorRise.Tessera"], template.List("Requires"));
     }
 
+    // Without them the game draws nothing, and says nothing
+    [Theory]
+    [MemberData(nameof(Packs))]
+    public void A_pack_says_that_a_game_draws_it_with_Tessera_s_render_features(string pack)
+        => Assert.Contains("Add package features", new TemplateFile(Path.Combine(Folder(pack), pack + ".sdtpl")).Value("Description"));
+
+    [Fact]
+    public void The_package_s_readme_says_how_a_game_draws_a_pack()
+        => Assert.Contains("*Add package features*", File.ReadAllText(Path.Combine(Folder("People"), "..", "..", "ColorRise.Tessera.Templates", "README.md")));
+
     [Theory]
     [MemberData(nameof(Packs))]
     public void A_pack_s_assets_load_and_find_their_pictures(string pack)

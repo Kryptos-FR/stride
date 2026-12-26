@@ -14,7 +14,7 @@ cd Thornwick.Linux
 dotnet run
 ```
 
-On another system, the same with its project, such as `Thornwick.Windows`. The build compiles the assets first, and puts the game in `Bin/Linux/Debug` (its assets in `data`), or in the folder of the other system.
+On another system, the same with its project, such as `Thornwick.Windows`: the game was made and played on Linux, and is not tried on the others yet. The build compiles the assets first, and puts the game in `Bin/Linux/Debug` (its assets in `data`), or in the folder of the other system.
 
 ## Play
 
@@ -45,8 +45,10 @@ Build the game once: Game Studio then lists the game's scripts, and shows the he
 
 ## What it needs
 
-The game library uses the package `ColorRise.Tessera`. Game Studio and the build find Tessera's editors and asset compilers from it, so the game references nothing else of Tessera.
+The game library uses the package `ColorRise.Tessera`. It is not on nuget.org yet: its packages must be in a NuGet source of yours (`dotnet nuget add source <folder>`), or the build stops at "Unable to find package ColorRise.Tessera". Game Studio and the build find Tessera's editors and asset compilers from it, so the game references nothing else of Tessera.
 
-## The art
+## Licences
+
+The code is under the MIT license, by Color-Rise.
 
 The art is by Kenney (www.kenney.nl), under Creative Commons Zero (CC0 1.0): Tiny Town, Tiny Dungeon and the RPG Urban Pack. The licence of each pack is beside its pictures, in `Thornwick.Game/Resources/Kenney/<Pack>/License.txt`. Color-Rise drew two of the pictures from the packs' own: the figures (`RpgUrbanPack/people.png`) and the pond (`TinyTown/water.png`).

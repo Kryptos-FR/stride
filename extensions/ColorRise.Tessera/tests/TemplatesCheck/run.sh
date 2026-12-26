@@ -3,7 +3,8 @@
 # this folder: adds it, makes games from "Top-down town (Tessera)", puts the asset packs in games, builds them, and removes
 # it. Prints TESSERA-TEMPLATES-CHECK OK and exits with 0, or says what failed and exits with 1. Runs on Linux and macOS.
 #
-# It removes Tessera's packages from NuGet's global packages folder, before and after.
+# It removes Tessera's packages from NuGet's global packages folder, before and after. It reads nothing of the user's NuGet
+# configuration: one with a source that holds the template package would show it as installed at any time.
 #
 # STRIDE_FEED: the folder of the Stride packages to build against; by default the packages of the engine build of the
 # checkout Tessera sits in (nuget.config's stride-dev source).
@@ -62,11 +63,35 @@ says_not() {
 is_file() {
     [ -f "$1" ] || fail "$2: no file $1"
 }
+# add_root_assets <game> <asset...>: adds assets, by their path without extension, to the root assets of a game. A build
+# compiles only what the start scene and the root assets reach, so the assets of a pack that was just added are left out.
+add_root_assets() {
+    local game=$1 asset line id
+    local package=$game.Game/$game.Game.sdpkg
+    shift
+    grep -qxF 'RootAssets:' "$package" || echo 'RootAssets:' >> "$package"
+    for asset in "$@"; do
+        id=
+        while IFS= read -r line; do
+            case $line in 'Id: '*) id=${line#Id: }; break ;; esac
+        done < "$(ls "$game.Game/Assets/$asset".*)"
+        echo "    - $id:/$game/$asset" >> "$package"
+    done
+}
+# built_assets <what> <asset...>: fails when an asset is not in the bundle of the game of the current folder
+built_assets() {
+    local what=$1 asset
+    shift
+    for asset in "$@"; do
+        grep -qaF "$asset" "Bin/$host/Debug/data/db/bundles/default.bundle" || fail "$what: $asset is not in the game's bundle"
+    done
+}
 # The state of every file of a folder
 files_of() {
     (cd "$1" && find . -type f -print0 | sort -z | xargs -0 cksum)
 }
-global_packages=$(dotnet nuget locals global-packages --list | sed 's/^global-packages: //')
+global_packages=$(dotnet nuget locals global-packages --list)
+global_packages=${global_packages#global-packages: }
 forget_tessera() {
     rm -rf "$global_packages"/colorrise.tessera "$global_packages"/colorrise.tessera.*
 }
@@ -115,12 +140,15 @@ forget_tessera
 trap forget_tessera EXIT
 
 echo "Working in $work"
-mkdir "$work/feed" "$work/templates" "$work/games" "$work/nofeed"
+mkdir -p "$work/feed" "$work/templates" "$work/games" "$work/nofeed" "$work/home/.nuget/NuGet"
 cp "$tessera/bin/packages/ColorRise.Tessera"*".$tessera_version.nupkg" "$work/feed/"
 mv "$work/feed/$templates.$tessera_version.nupkg" "$work/templates/"
 cp "$tessera/global.json" "$work/"
 nuget_config "$work/nuget.config" "$work/feed"
 nuget_config "$work/nofeed/nuget.config" ""
+# A home of its own for what follows, with the packages the user has already
+nuget_config "$work/home/.nuget/NuGet/NuGet.Config" ""
+export NUGET_PACKAGES=$global_packages HOME=$work/home
 
 echo "The generator builds a game from the template"
 cd "$work"
@@ -130,6 +158,8 @@ says "built TemplateCheck.Game" "the generator's check"
 forget_tessera
 
 echo "Adding the template package"
+run 0 "stride template list" stride template list
+says_not "$templates" "stride template list before the package is added"
 run 0 "stride template add" stride template add "$work/templates/$templates.$tessera_version.nupkg" --yes
 run 0 "stride template list" stride template list
 says "$templates" "stride template list"
@@ -160,8 +190,10 @@ echo "Tiny Town tiles in the game made from the template, which has that art alr
 cd "$work/games/Foo"
 run 0 "the pack in Foo" stride new tessera-pack-town
 is_file Foo.Game/Assets/TinyTown/Town.sdtileset "the pack in Foo"
-[ "$(grep -c 'Include="ColorRise.Tessera"' Foo.Game/Foo.Game.csproj)" -eq 1 ] || fail "the pack in Foo: not one reference to ColorRise.Tessera in Foo.Game.csproj"
+[ "$(grep -cF 'Include="ColorRise.Tessera"' Foo.Game/Foo.Game.csproj)" -eq 1 ] || fail "the pack in Foo: not one reference to ColorRise.Tessera in Foo.Game.csproj"
+add_root_assets Foo TinyTown/Town
 run 0 "the build of Foo with the pack" dotnet build "Foo.$host"
+built_assets "the build of Foo with the pack" TinyTown/Town
 before=$(files_of .)
 run 1 "the pack in Foo a second time" stride new tessera-pack-town
 says "Assets/TinyTown/Town.sdtileset" "the pack in Foo a second time"
@@ -173,8 +205,11 @@ run 0 "the game Blank" stride new stride-game -n Blank --version "$stride_versio
 cd Blank
 run 0 "the pack in Blank" stride new tessera-pack-people
 is_file Blank.Game/Assets/Townspeople/Hero.sdflipbook "the pack in Blank"
-grep -q "Include=\"ColorRise.Tessera\" Version=\"$tessera_version\"" Blank.Game/Blank.Game.csproj || fail "the pack in Blank: no reference to ColorRise.Tessera $tessera_version in Blank.Game.csproj"
+grep -qF "Include=\"ColorRise.Tessera\" Version=\"$tessera_version\"" Blank.Game/Blank.Game.csproj || fail "the pack in Blank: no reference to ColorRise.Tessera $tessera_version in Blank.Game.csproj"
+people=(Townspeople/People Townspeople/Hero Townspeople/Villager1 Townspeople/Villager2 Townspeople/Villager3)
+add_root_assets Blank "${people[@]}"
 run 0 "the build of Blank" dotnet build "Blank.$host"
+built_assets "the build of Blank" "${people[@]}"
 
 echo "Removing the template package"
 cd "$work"

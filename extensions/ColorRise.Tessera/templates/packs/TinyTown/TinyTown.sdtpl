@@ -1,7 +1,7 @@
 !TemplateAssetPack
 Id: 853d7aa7-965b-4f48-a411-195120baaf95
 Name: "Tiny Town tiles"
-Description: A tile set of a small town, with its pictures (Kenney, CC0).
+Description: 'A tile set of a small town, with its pictures (Kenney, CC0). To see it in a game, use "Add package features" in the graphics compositor.'
 Group: AssetPacks
 Requires:
     - ColorRise.Tessera

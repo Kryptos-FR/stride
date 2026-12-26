@@ -1,7 +1,7 @@
 !TemplateAssetPack
 Id: f75c7054-c610-496f-b17b-4e5cb5f3b771
 Name: "Townspeople"
-Description: A tile set of six figures, with a flipbook for a hero and for three villagers (Kenney, CC0).
+Description: 'A tile set of six figures, with a flipbook for a hero and for three villagers (Kenney, CC0). To see it in a game, use "Add package features" in the graphics compositor.'
 Group: AssetPacks
 Requires:
     - ColorRise.Tessera

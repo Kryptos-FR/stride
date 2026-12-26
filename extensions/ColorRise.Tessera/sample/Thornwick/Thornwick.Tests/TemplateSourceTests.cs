@@ -50,4 +50,12 @@ public sealed class TemplateSourceTests
     [InlineData("../")]
     public void The_game_s_readme_names_nothing_of_the_repository(string text)
         => Assert.DoesNotContain(text, File.ReadAllText(Path.Combine(Sample, "README.md")));
+
+    // The licence of the code, where NuGet finds Tessera, and what was tried
+    [Theory]
+    [InlineData("MIT license")]
+    [InlineData("NuGet source")]
+    [InlineData("made and played on Linux")]
+    public void The_game_s_readme_says_what_its_owner_must_know(string text)
+        => Assert.Contains(text, File.ReadAllText(Path.Combine(Sample, "README.md")));
 }

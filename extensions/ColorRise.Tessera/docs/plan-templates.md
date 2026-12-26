@@ -332,10 +332,12 @@ No commit.
 
 ### Task 9: Review, report
 
-- [ ] **Step 1.** Write `/mnt/project-files/plugins/templates-step4/review-brief.md` for a fresh reviewer (Opus) of the commits after the replayed Tessera stack: the design's 6.8, this plan, the ledger, the review focus list. The review goes in `review.md`.
-- [ ] **Step 2.** Fix what the review finds; a finding left is written with its reason. Run task 6's script again after the fixes.
-- [ ] **Step 3.** `report.md`: what was built, the four points with their screenshots, **what the proof found in the three PRs** (each finding: what, where, how to see it, a fix if one is clear), what is left.
-- [ ] **Step 4.** Project memory `templates-step4-execution` (branch, head, state, what waits), linked from `MEMORY.md`. Push. Reply to Nicolas with the report; the thread stays open for his review.
+- [x] **Step 1.** Write `/mnt/project-files/plugins/templates-step4/review-brief.md` for a fresh reviewer (Opus) of the commits after the replayed Tessera stack: the design's 6.8, this plan, the ledger, the review focus list. The review goes in `review.md`.
+- [x] **Step 2.** Fix what the review finds; a finding left is written with its reason. Run task 6's script again after the fixes.
+- [x] **Step 3.** `report.md`: what was built, the four points with their screenshots, **what the proof found in the three PRs** (each finding: what, where, how to see it, a fix if one is clear), what is left.
+- [x] **Step 4.** Project memory `templates-step4-execution` (branch, head, state, what waits), linked from `MEMORY.md`. Push. Reply to Nicolas with the report; the thread stays open for his review.
+
+**Done.** The fresh reviewer found no critical issue, three important and seven minor. Fixed, each with a test or a run that failed first: the templates check failed for whoever has Tessera's packages in a NuGet source of their own (it has a home folder of its own now); its two builds with a pack did not compile the pack (its assets are root assets now, and looked for in the bundle); a pack in a game not made from the template draws nothing until the compositor gets Tessera's render features, which the packs' descriptions and the package's README now say. Two of the minor ones are fixed too, as the README they are about goes in every game made from the template: it gives the code's licence, says where the package comes from and that only Linux was tried. The script's patterns on a project file are plain text searches now. The others wait: what the check prints and leaves behind, the project URL of the packages, Thornwick's door and bramble data in "Tiny Town tiles", and an old version number in `design.md`.
 
 ## 7. Done when
 
