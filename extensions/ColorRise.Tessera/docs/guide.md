@@ -73,7 +73,7 @@ The result: the `Tiles:` list of `Thornwick.Game/Assets/Tiles/Town.sdtileset` an
 
 Thornwick's house has two layers: the floor on `Ground`, the walls, the furniture and the mat on `Details`. The town has three: `Ground`, `Details` (walls, trees, fences, brambles: where the hero walks) and `Overhead` (the roofs and the crowns of the trees, drawn over the hero). The game treats a solid tile on any layer as a wall, so a roof is not solid, and the wall under the roof's lower row is.
 
-**A large map, written by a tool.** The town is 60 by 40 cells on three layers, 7200 cells, too many to paint by hand. Thornwick writes it from a text picture, a character for each cell, with a small tool: see ["The town" in the sample's README](../sample/Thornwick/README.md#the-town). Game Studio opens the written map as any other, and a stamp and a save change one line of its file.
+**A large map, written by a tool.** The town is 60 by 40 cells on three layers, 7200 cells, too many to paint by hand. Thornwick writes it from a text picture, a character for each cell, with a small tool: see ["The town" in the README of the samples](../sample/README.md#the-town). Game Studio opens the written map as any other, and a stamp and a save change one line of its file.
 
 ![The town, written by the tool, in the map editor](guide/3-town.png)
 

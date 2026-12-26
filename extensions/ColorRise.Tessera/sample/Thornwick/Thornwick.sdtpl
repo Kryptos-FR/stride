@@ -1,0 +1,10 @@
+!TemplateSample
+Id: 75a76490-adcf-4451-a235-5d84ebeef303
+Name: "Top-down town (Tessera)"
+Scope: Session
+Description: A small top-down game made with Tessera, with a town, a house, a hero and villagers.
+FullDescription: |
+    A hero walks a town of three layers, cuts brambles and goes into a house and out again, among villagers who wander. The maps, the tile sets and the flipbooks are Tessera assets, edited in Game Studio. The art is Kenney's (CC0).
+DefaultOutputName: TopDownTown
+Screenshots:
+    - .sdtpl/screenshot.png
