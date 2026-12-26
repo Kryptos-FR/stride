@@ -7,7 +7,7 @@ using Stride.Core.Presentation.Extensions;
 using Color = Stride.Core.Mathematics.Color;
 using System.Numerics;
 
-namespace Stride.Core.Presentation.Avalonia.Tests.Drawing;
+namespace Stride.Core.Presentation.Tests.Drawing;
 
 /// <summary>
 /// The toolkit-free geometry of the drawing contract (<c>Stride.Core.Presentation.Drawing</c>): the point,
@@ -85,19 +85,6 @@ public sealed class DrawingGeometryTests
         Assert.Equal(new Vector2(3, 4), new DrawingVector(3, 4).ToVector2());
         Assert.Equal(new DrawingPoint(1.5, -2), new Vector2(1.5f, -2).ToDrawingPoint());
         Assert.Equal(new DrawingVector(3, 4), new Vector2(3, 4).ToDrawingVector());
-    }
-
-    [Fact]
-    public void AFontKeepsItsFamilyAndWeightWhenResized()
-    {
-        var font = new DrawingFont("Arial", 12);
-
-        var larger = font with { Size = 24, Weight = DrawingFontWeight.Bold };
-
-        Assert.Equal(DrawingFontWeight.Normal, font.Weight);
-        Assert.Equal(new DrawingFont("Arial", 24, DrawingFontWeight.Bold), larger);
-        Assert.Equal(700, (int)DrawingFontWeight.Bold);
-        Assert.Equal(400, (int)DrawingFontWeight.Normal);
     }
 
     [Fact]

@@ -5,9 +5,9 @@ using Stride.Core.Presentation.Dirtiables;
 using Stride.Core.Presentation.Services;
 using Stride.Core.Presentation.ViewModels;
 
-namespace Stride.Core.Presentation.Quantum.Tests;
+namespace Stride.Core.Presentation.Tests.ViewModels;
 
-public class TestEditableViewModel
+public sealed class TestEditableViewModel
 {
     private sealed class Item(IViewModelServiceProvider serviceProvider) : EditableViewModel(serviceProvider)
     {

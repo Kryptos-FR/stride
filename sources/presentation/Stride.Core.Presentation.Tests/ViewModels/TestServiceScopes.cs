@@ -3,7 +3,7 @@
 
 using Stride.Core.Presentation.ViewModels;
 
-namespace Stride.Core.Assets.Editor.Tests;
+namespace Stride.Core.Presentation.Tests.ViewModels;
 
 /// <summary>
 /// The scopes of the view model service providers: lookups through a parent made before or after the child, factory

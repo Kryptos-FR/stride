@@ -153,6 +153,7 @@
   </Folder>
   <Folder Name="/51-Presentation.Tests/">
     <Project Path="sources/presentation/Stride.Core.Presentation.Quantum.Tests/Stride.Core.Presentation.Quantum.Tests.csproj" />
+    <Project Path="sources/presentation/Stride.Core.Presentation.Tests/Stride.Core.Presentation.Tests.csproj" />
     <Project Path="sources/presentation/Stride.Core.Quantum.Tests/Stride.Core.Quantum.Tests.csproj" />
   </Folder>
   <Folder Name="/51-Presentation.Tests/Avalonia/">
