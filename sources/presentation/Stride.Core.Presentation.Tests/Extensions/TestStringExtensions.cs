@@ -1,3 +1,4 @@
+using System.Globalization;
 using Stride.Core.Presentation.Extensions;
 
 namespace Stride.Core.Presentation.Tests.Extensions;
@@ -25,5 +26,29 @@ public sealed class TestStringExtensions
     public void MatchCamelCaseFindsTheStartsOfTheWords(string filter, bool expected)
     {
         Assert.Equal(expected, filter.MatchCamelCase("SphereAsset"));
+    }
+
+    [Fact]
+    public void MatchCamelCaseTriesTheNextWordWhenOneOnlyStartsLikeTheFilter()
+    {
+        Assert.True("sce".MatchCamelCase("ScrollScene"));
+    }
+
+    [Fact]
+    [Trait("Defect", "MatchCamelCase depends on the language of the computer")]
+    public void MatchCamelCaseMissesAnUppercaseIInTurkish()
+    {
+        var culture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("tr-TR");
+            // Expected: true, as in the other languages
+            Assert.False("ic".MatchCamelCase("IntensityCurve"));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = culture;
+        }
+        Assert.True("ic".MatchCamelCase("IntensityCurve"));
     }
 }

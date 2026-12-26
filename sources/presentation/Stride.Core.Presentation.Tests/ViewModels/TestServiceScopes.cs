@@ -195,6 +195,20 @@ public sealed class TestServiceScopes
     }
 
     [Fact]
+    public void ASecondServiceOfTheSameTypeThrowsUntilTheFirstIsRemoved()
+    {
+        var first = new Greeter("first");
+        var provider = new ViewModelServiceProvider([first]);
+        Assert.Throws<InvalidOperationException>(() => provider.RegisterService(new Greeter("second")));
+
+        provider.UnregisterService(first);
+        Assert.Throws<InvalidOperationException>(provider.Get<IGreeter>);
+        provider.RegisterService(new Greeter("second"));
+
+        Assert.Equal("second", provider.Get<IGreeter>().Name);
+    }
+
+    [Fact]
     public void AFactoryRegisteredTwiceInTheSameProviderThrows()
     {
         var provider = new ViewModelServiceProvider();

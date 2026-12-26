@@ -55,6 +55,22 @@ public sealed class TestDirtiable : IDisposable
     }
 
     [Fact]
+    public void AChangeNestedInATransactionMakesItDirty()
+    {
+        using (stack.CreateTransaction())
+        {
+            Change(stack, new SimpleDirtiable());
+            using (stack.CreateTransaction())
+            {
+                stack.PushOperation(new SimpleDirtyingOperation(new SimpleDirtiable()));
+                stack.PushOperation(new SimpleDirtyingOperation(dirtiable));
+            }
+        }
+
+        Assert.True(dirtiable.IsDirty);
+    }
+
+    [Fact]
     public void SavingOneObjectLeavesTheOtherOneToItsOwnChanges()
     {
         var other = new SimpleDirtiable();

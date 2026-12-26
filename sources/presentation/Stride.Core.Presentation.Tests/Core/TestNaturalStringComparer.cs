@@ -23,6 +23,14 @@ public sealed class TestNaturalStringComparer
         Assert.Equal(1, Math.Sign(comparer.Compare(higher, lower)));
     }
 
+    [Theory]
+    [InlineData("Sphere 2", "sphere02")]
+    [InlineData(null, null)]
+    public void SpacesCaseAndLeadingZerosDontCount(string? x, string? y)
+    {
+        Assert.Equal(0, new NaturalStringComparer().Compare(x, y));
+    }
+
     [Fact]
     public void TheOrderDoesNotDependOnTheInitialOne()
     {

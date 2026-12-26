@@ -115,6 +115,28 @@ public sealed class DrawingGeometryTests
     }
 
     [Fact]
+    public void MathTextDrawsASuperscriptAndASubscriptAtTheirHeights()
+    {
+        var context = new RecordingDrawingContext();
+
+        context.DrawMathText(new DrawingPoint(0, 0), Color.Black, "A^{2}_{i,j}+B", new DrawingFont("Arial", 10));
+
+        Assert.Equal(["A", "2", "i,j", "+B"], context.Texts.Select(x => x.Text));
+        Assert.Equal([0, 0, 6, 0], context.Texts.Select(x => x.Point.Y));
+        Assert.Equal([10, 6.2, 6.2, 10], context.Texts.Select(x => x.Font.Size));
+    }
+
+    [Fact]
+    public void MathTextKeepsABraceThatIsNotClosed()
+    {
+        var context = new RecordingDrawingContext();
+
+        context.DrawMathText(new DrawingPoint(0, 0), Color.Black, "x^{2", new DrawingFont("Arial", 10));
+
+        Assert.Equal("x^{2", string.Concat(context.Texts.Select(x => x.Text)));
+    }
+
+    [Fact]
     public void PlainTextIsDrawnOnceWithItsAlignment()
     {
         var context = new RecordingDrawingContext();

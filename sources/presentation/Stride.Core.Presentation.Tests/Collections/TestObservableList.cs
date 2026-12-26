@@ -33,4 +33,26 @@ public sealed class TestObservableList : ObservableListContract
         Assert.Equal(["aaa", "bbb"], list);
         Assert.Empty(recorder.Changes);
     }
+
+    [Fact]
+    public void RemoveRangeNotifiesEachItemWithTheIndexItHadWhenItWent()
+    {
+        var list = new ObservableList<string>(["aaa", "bbb", "ccc", "ddd"]);
+        var recorder = new CollectionChangeRecorder(list);
+
+        list.RemoveRange(1, 2);
+
+        Assert.Equal(["aaa", "ddd"], list);
+        Assert.Equal(["Remove 2: ccc", "Remove 1: bbb"], recorder.Changes);
+    }
+
+    [Theory]
+    [InlineData('b', 1)]
+    [InlineData('z', -1)]
+    public void FindIndexGivesTheFirstMatch(char start, int expected)
+    {
+        var list = new ObservableList<string>(["aaa", "bbb", "bbc"]);
+
+        Assert.Equal(expected, list.FindIndex(x => x.StartsWith(start)));
+    }
 }
