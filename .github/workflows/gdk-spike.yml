@@ -42,6 +42,31 @@ jobs:
           dotnet-version: 10.0.x
       - name: Prepare
         run: ./build.ps1 Prepare
+      # The published packages write next to the game. This puts the fix of branch fix/user-data-folders into them, built
+      # on the sources of the packages' version.
+      - name: Put the user folders fix into the Stride packages
+        working-directory: .
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          dotnet restore spikes/gdk/GdkSpike.Windows -v:q
+          $engine = "$env:RUNNER_TEMP/engine"
+          git fetch -q --depth 1 --filter=blob:none origin feature/gdk-spike fix/user-data-folders
+          $fix = git rev-parse origin/fix/user-data-folders
+          git fetch -q --depth 1 --filter=blob:none https://github.com/stride3d/stride 50617502188d830035d3e504f8c9585a70cfd2e2
+          git worktree add -q --no-checkout --detach $engine FETCH_HEAD
+          cd $engine
+          git sparse-checkout set --no-cone '/*.*' '/sources/core/' '/sources/sdk/' '/sources/shared/' '/sources/*.*' '/sources/targets/' '/sources/engine/Stride.Graphics/build/' '/sources/engine/Stride.Engine/buildTransitive/' '/sources/assets/Stride.AssetCompiler/build/' '/build/' '/deps/AssemblyProcessor/' '/deps/Stride.Build.Tasks/' '/deps/NativePath/'
+          git -c filter.lfs.smudge= -c filter.lfs.process= -c filter.lfs.required=false checkout -q
+          git lfs pull --include 'deps/**'
+          git checkout -q $fix -- sources/core/Stride.Core/PlatformFolders.cs sources/core/Stride.Core.Serialization/Serialization/Contents/ContentIndexMap.cs
+          dotnet build sources/core/Stride.Core.Serialization/Stride.Core.Serialization.csproj -c Release -f net10.0 -v:q -nologo -clp:ErrorsOnly
+          $packages = "$env:USERPROFILE/.nuget/packages"
+          foreach ($name in 'Stride.Core', 'Stride.Core.Serialization') {
+            $target = Get-Item "$packages/$name/*/lib/net10.0/$name.dll"
+            Copy-Item "sources/core/$name/bin/Release/net10.0/$name.dll" $target -Force
+            Write-Host "$target replaced"
+          }
       - name: Record (JIT)
         run: ./build.ps1 Record
       - name: Publish (NativeAOT)
@@ -54,17 +79,21 @@ jobs:
       - name: Package
         if: ${{ !cancelled() }}
         run: ./build.ps1 Package
-      # An Xbox console mounts the installed game read-only
+      # An Xbox console mounts the installed game read-only, and players can't write in Program Files
       - name: Run from a read-only folder
         if: ${{ !cancelled() }}
-        continue-on-error: true
         run: |
+          $user = "$env:LOCALAPPDATA/GdkSpike", "$env:APPDATA/GdkSpike"
+          $user | Where-Object { Test-Path $_ } | Remove-Item -Recurse
           Copy-Item out/layout out/readonly -Recurse
+          $written = 'cache', 'local', 'roaming' | Where-Object { Test-Path "out/readonly/$_" }
+          if ($written) { throw "The earlier runs wrote next to the game: $written" }
           icacls out/readonly /deny "${env:USERNAME}:(OI)(CI)(WD,AD)" /q
           $process = Start-Process out/readonly/GdkSpike.exe -ArgumentList '--test','--no-shader-compiler','--output',"$pwd\out\run-readonly" -PassThru
           $null = $process.Handle
           if (-not $process.WaitForExit(180000)) { $process.Kill() }
           Get-Content out/run-readonly/log.txt
+          Get-ChildItem $user -Recurse | ForEach-Object { Write-Host "USER $($_.FullName)" }
           exit $process.ExitCode
       # The logs are all that can be read back from here, so the pictures go into them
       - name: Screenshots
