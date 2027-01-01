@@ -46,27 +46,27 @@ jobs:
       # on the sources of the packages' version.
       - name: Put the user folders fix into the Stride packages
         working-directory: .
+        shell: bash
         run: |
-          $PSNativeCommandUseErrorActionPreference = $true
-          $ErrorActionPreference = 'Stop'
           dotnet restore spikes/gdk/GdkSpike.Windows -v:q
-          $engine = "$env:RUNNER_TEMP/engine"
-          git fetch -q --depth 1 --filter=blob:none origin feature/gdk-spike fix/user-data-folders
-          $fix = git rev-parse origin/fix/user-data-folders
+          engine="$(cygpath -u "$RUNNER_TEMP")/engine"
+          git fetch -q --depth 1 --filter=blob:none origin fix/user-data-folders
+          fix=$(git rev-parse FETCH_HEAD)
           git fetch -q --depth 1 --filter=blob:none https://github.com/stride3d/stride 50617502188d830035d3e504f8c9585a70cfd2e2
-          git worktree add -q --no-checkout --detach $engine FETCH_HEAD
-          cd $engine
-          git sparse-checkout set --no-cone '/*.*' '/sources/core/' '/sources/sdk/' '/sources/shared/' '/sources/*.*' '/sources/targets/' '/sources/engine/Stride.Graphics/build/' '/sources/engine/Stride.Engine/buildTransitive/' '/sources/assets/Stride.AssetCompiler/build/' '/build/' '/deps/AssemblyProcessor/' '/deps/Stride.Build.Tasks/' '/deps/NativePath/'
-          git -c filter.lfs.smudge= -c filter.lfs.process= -c filter.lfs.required=false checkout -q
-          git lfs pull --include 'deps/**'
-          git checkout -q $fix -- sources/core/Stride.Core/PlatformFolders.cs sources/core/Stride.Core.Serialization/Serialization/Contents/ContentIndexMap.cs
+          git worktree add -q --no-checkout --detach "$engine" FETCH_HEAD
+          cd "$engine"
+          MSYS_NO_PATHCONV=1 git sparse-checkout set --no-cone '/*.*' '/sources/core/' '/sources/sdk/' '/sources/shared/' '/sources/*.*' '/sources/targets/' '/sources/engine/Stride.Graphics/build/' '/sources/engine/Stride.Engine/buildTransitive/' '/sources/assets/Stride.AssetCompiler/build/' '/build/' '/deps/AssemblyProcessor/' '/deps/Stride.Build.Tasks/' '/deps/NativePath/'
+          GIT_LFS_SKIP_SMUDGE=1 git checkout -q
+          # One by one, as for the skybox
+          for file in $(grep -rlI '^version https://git-lfs' deps); do
+            git lfs smudge < "$file" > "$RUNNER_TEMP/lfs" && mv "$RUNNER_TEMP/lfs" "$file"
+          done
+          git checkout -q "$fix" -- sources/core/Stride.Core/PlatformFolders.cs sources/core/Stride.Core.Serialization/Serialization/Contents/ContentIndexMap.cs
           dotnet build sources/core/Stride.Core.Serialization/Stride.Core.Serialization.csproj -c Release -f net10.0 -v:q -nologo -clp:ErrorsOnly
-          $packages = "$env:USERPROFILE/.nuget/packages"
-          foreach ($name in 'Stride.Core', 'Stride.Core.Serialization') {
-            $target = Get-Item "$packages/$name/*/lib/net10.0/$name.dll"
-            Copy-Item "sources/core/$name/bin/Release/net10.0/$name.dll" $target -Force
-            Write-Host "$target replaced"
-          }
+          packages="$(cygpath -u "$USERPROFILE")/.nuget/packages"
+          for name in Stride.Core Stride.Core.Serialization; do
+            cp -v "sources/core/$name/bin/Release/net10.0/$name.dll" "$packages/${name,,}"/*/lib/net10.0/
+          done
       - name: Record (JIT)
         run: ./build.ps1 Record
       - name: Publish (NativeAOT)
