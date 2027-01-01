@@ -89,6 +89,7 @@ jobs:
           $written = 'cache', 'local', 'roaming' | Where-Object { Test-Path "out/readonly/$_" }
           if ($written) { throw "The earlier runs wrote next to the game: $written" }
           icacls out/readonly /deny "${env:USERNAME}:(OI)(CI)(WD,AD)" /q
+          $env:GAMEINPUT_AUTOMATION_ENABLE = '1'
           $process = Start-Process out/readonly/GdkSpike.exe -ArgumentList '--test','--no-shader-compiler','--output',"$pwd\out\run-readonly" -PassThru
           $null = $process.Handle
           if (-not $process.WaitForExit(180000)) { $process.Kill() }
