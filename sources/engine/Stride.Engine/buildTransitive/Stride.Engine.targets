@@ -35,6 +35,15 @@
     <RuntimeHostConfigurationOption Include="Stride.Shaders.WriteDebugFiles" Value="$(StrideShaderDebugFiles)" />
   </ItemGroup>
 
+  <!--
+    On desktop, a game writes its saves, settings and caches in the folders of the user, under the name of its executable
+    project. StrideUserDataFolder gives another name, such as MyCompany/MyGame, or . to write next to the executable, for
+    a portable game. Players lose sight of their saves when the name changes after a release.
+  -->
+  <ItemGroup Condition="'$(StrideUserDataFolder)' != ''">
+    <RuntimeHostConfigurationOption Include="Stride.Core.UserDataFolder" Value="$(StrideUserDataFolder)" />
+  </ItemGroup>
+
   <!-- Asset URL constants generator inputs (in-repo projects import this from Sdk.targets instead) -->
   <Import Project="$(MSBuildThisFileDirectory)Stride.AssetConstants.targets" Condition="'$(StrideAssetConstantsImported)' == ''" />
 </Project>

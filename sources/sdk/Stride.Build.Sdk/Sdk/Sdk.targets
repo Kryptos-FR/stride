@@ -88,6 +88,19 @@
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 
   <!-- ================================================================ -->
+  <!-- Folders of the tools and tests -->
+  <!-- ================================================================ -->
+  <!-- Games write in the folders of the user (PlatformFolders). The programs of this repository keep writing next to
+       their executable: each build of Game Studio, the asset compiler and the tests has its own cache, and CI finds
+       the one of each test suite. -->
+  <PropertyGroup>
+    <StrideUserDataFolder Condition="'$(StrideUserDataFolder)' == ''">.</StrideUserDataFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="Stride.Core.UserDataFolder" Value="$(StrideUserDataFolder)" />
+  </ItemGroup>
+
+  <!-- ================================================================ -->
   <!-- Workaround: _CreateAar runs twice under parallel builds (XARLP7024) -->
   <!-- ================================================================ -->
   <!-- The Android SDK wires _CreateAar into _UpdateAndroidResourcesDependsOn AND, via NuGet's

@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("Stride.Core.Serialization")]
 [assembly: InternalsVisibleTo("Stride.Core.Serializers")]
 [assembly: InternalsVisibleTo("Stride.Core.IO")]
+[assembly: InternalsVisibleTo("Stride.Core.Tests")]
 [assembly: InternalsVisibleTo("Stride.Engine")]
 [assembly: InternalsVisibleTo("Stride.Foundation")]
 [assembly: InternalsVisibleTo("Stride.Games")]

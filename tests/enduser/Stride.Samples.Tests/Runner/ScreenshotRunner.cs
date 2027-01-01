@@ -34,6 +34,10 @@ public static class ScreenshotRunner
     // A cold NativeAOT publish (ILC compile + native link) is far slower than a JIT build.
     private const int AotPublishTimeoutSeconds = 1200;
     internal const string SamplesGeneratedDirName = "samplesGenerated";
+
+    // The samples write next to their exe, where this runner puts their effects, and not in the folders of the user
+    private const string PortableGame = "-p:StrideUserDataFolder=.";
+
     // A folder that every sample of the run shares as its cache folder (compiled effects, parsed shaders, pipeline cache)
     private const string SharedEffectCacheVariable = "STRIDE_TESTS_EFFECT_CACHE";
 
@@ -173,7 +177,7 @@ public static class ScreenshotRunner
         File.Delete(log);
         Console.WriteLine($"building {sampleNames.Count} samples (Configuration={configuration}, StrideGraphicsApi={GraphicsDevice.Platform})...");
         var (exitCode, output) = SampleGenerator.RunDotnet(
-            ["build", solution, "-p:StrideAutoTesting=true", $"-p:Configuration={configuration}", $"-p:StrideGraphicsApi={GraphicsDevice.Platform}"],
+            ["build", solution, "-p:StrideAutoTesting=true", PortableGame, $"-p:Configuration={configuration}", $"-p:StrideGraphicsApi={GraphicsDevice.Platform}"],
             root, log, BuildSamplesTimeoutSeconds);
 
         // MSBuild names the project of each error, and of each output it writes
@@ -280,7 +284,7 @@ public static class ScreenshotRunner
         {
             Console.WriteLine($"[{sampleName}] AOT publishing (Configuration={configuration}, StrideGraphicsApi={graphicsApi})...");
             var publishArgs = $"publish \"{platformCsproj}\" -c {configuration} -r {HostPlatform.Rid} -p:PublishAot=true -p:SelfContained=true " +
-                              $"-p:StrideAutoTesting=true -p:StrideAutoTestingAot=true -p:StrideGraphicsApi={graphicsApi}";
+                              $"-p:StrideAutoTesting=true {PortableGame} -p:StrideAutoTestingAot=true -p:StrideGraphicsApi={graphicsApi}";
             buildOk = RunProcess("dotnet", publishArgs, buildLog, sampleDir, AotBuildEnv(), AotPublishTimeoutSeconds) is null;
         }
         else if (build is not null)
@@ -292,7 +296,7 @@ public static class ScreenshotRunner
         else
         {
             Console.WriteLine($"[{sampleName}] building (Configuration={configuration}, StrideGraphicsApi={graphicsApi})...");
-            buildOk = RunProcess("dotnet", $"build \"{platformCsproj}\" -p:StrideAutoTesting=true -p:Configuration={configuration} -p:StrideGraphicsApi={graphicsApi}", buildLog, sampleDir, env: null, BuildTimeoutSeconds) is null;
+            buildOk = RunProcess("dotnet", $"build \"{platformCsproj}\" -p:StrideAutoTesting=true {PortableGame} -p:Configuration={configuration} -p:StrideGraphicsApi={graphicsApi}", buildLog, sampleDir, env: null, BuildTimeoutSeconds) is null;
         }
         if (!buildOk)
         {

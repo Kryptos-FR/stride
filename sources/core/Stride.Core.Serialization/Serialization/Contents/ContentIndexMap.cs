@@ -58,7 +58,7 @@ public sealed partial class ContentIndexMap : DictionaryStore<string, ObjectId>,
                     VirtualFileAccess.ReadWrite,
                     VirtualFileShare.ReadWrite);
             }
-            catch (UnauthorizedAccessException)
+            catch (Exception e) when (e is UnauthorizedAccessException || IsReadOnlyFileSystem(e))
             {
                 isAppDataWriteable = false;
             }
@@ -76,6 +76,14 @@ public sealed partial class ContentIndexMap : DictionaryStore<string, ObjectId>,
         result.LoadNewValues();
 
         return result;
+    }
+
+    // A disk mounted read-only, such as an AppImage or a macOS application that runs from its disk image, gives EROFS,
+    // which .NET turns into an IOException with the error number
+    private static bool IsReadOnlyFileSystem(Exception exception)
+    {
+        const int EROFS = 30;
+        return !OperatingSystem.IsWindows() && exception is IOException { HResult: EROFS };
     }
 
     public IEnumerable<KeyValuePair<string, ObjectId>> GetTransactionIdMap()

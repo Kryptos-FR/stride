@@ -14,6 +14,21 @@ public static class PlatformFolders
     // TODO: This class should not try to initialize directories...etc. Try to find another way to do this
 
     /// <summary>
+    /// The runtime option that chooses where a desktop application writes: the name of its folder in the folders of the user,
+    /// or <see cref="PortableUserDataFolder"/>. The MSBuild property StrideUserDataFolder sets it.
+    /// </summary>
+    private const string UserDataFolderKey = "Stride.Core.UserDataFolder";
+
+    /// <summary>
+    /// The value of <see cref="UserDataFolderKey"/> for an application that writes next to its executable.
+    /// </summary>
+    private const string PortableUserDataFolder = ".";
+
+    private const string LocalName = "local";
+    private const string RoamingName = "roaming";
+    private const string CacheName = "cache";
+
+    /// <summary>
     /// The system temporary directory.
     /// </summary>
     public static readonly string TemporaryDirectory = GetTemporaryDirectory();
@@ -26,16 +41,27 @@ public static class PlatformFolders
     /// <summary>
     /// The application local directory, where user can write local data (included in backup).
     /// </summary>
+    /// <remarks>
+    /// On desktop, it is in the folder of the user, under the name of the application or the MSBuild property StrideUserDataFolder.
+    /// It stays next to the executable when an earlier version of the application left files there.
+    /// </remarks>
     public static readonly string ApplicationLocalDirectory = GetApplicationLocalDirectory();
 
     /// <summary>
     /// The application roaming directory, where user can write roaming data (included in backup).
     /// </summary>
+    /// <remarks>
+    /// On desktop, it is in the folder of the user, under the name of the application or the MSBuild property StrideUserDataFolder.
+    /// It stays next to the executable when an earlier version of the application left files there.
+    /// </remarks>
     public static readonly string ApplicationRoamingDirectory = GetApplicationRoamingDirectory();
 
     /// <summary>
     /// The application cache directory, where user can write data that won't be backup.
     /// </summary>
+    /// <remarks>
+    /// On desktop, it is in the folder of the user, under the name of the application or the MSBuild property StrideUserDataFolder.
+    /// </remarks>
     public static readonly string ApplicationCacheDirectory = GetApplicationCacheDirectory();
 
     /// <summary>
@@ -88,10 +114,7 @@ public static class PlatformFolders
         Directory.CreateDirectory(directory);
         return directory;
 #else
-        // TODO: Should we add "local" ?
-        var directory = Path.Combine(GetApplicationBinaryDirectory(), "local");
-        Directory.CreateDirectory(directory);
-        return directory;
+        return GetDesktopDirectory(LocalName);
 #endif
     }
 
@@ -106,10 +129,7 @@ public static class PlatformFolders
         Directory.CreateDirectory(directory);
         return directory;
 #else
-        // TODO: Should we add "local" ?
-        var directory = Path.Combine(GetApplicationBinaryDirectory(), "roaming");
-        Directory.CreateDirectory(directory);
-        return directory;
+        return GetDesktopDirectory(RoamingName);
 #endif
     }
 
@@ -117,14 +137,102 @@ public static class PlatformFolders
     {
 #if STRIDE_PLATFORM_ANDROID
         var directory = Path.Combine(PlatformAndroid.Context.FilesDir.AbsolutePath, "cache");
-#elif STRIDE_PLATFORM_IOS
-        var directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "..", "Library", "Caches");
-#else
-        // TODO: Should we add "local" ?
-        var directory = Path.Combine(GetApplicationBinaryDirectory(), "cache");
-#endif
         Directory.CreateDirectory(directory);
         return directory;
+#elif STRIDE_PLATFORM_IOS
+        var directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "..", "Library", "Caches");
+        Directory.CreateDirectory(directory);
+        return directory;
+#else
+        return GetDesktopDirectory(CacheName);
+#endif
+    }
+
+    private static string GetDesktopDirectory(string name)
+    {
+        return GetDesktopDirectory(name, GetApplicationBinaryDirectory(), GetUserRoot(name), AppContext.GetData(UserDataFolderKey) as string, GetApplicationName());
+    }
+
+    /// <summary>
+    /// Gets a folder where a desktop application writes, and makes it when it doesn't exist.
+    /// </summary>
+    /// <param name="name">The name of the folder: <c>local</c>, <c>roaming</c> or <c>cache</c>.</param>
+    /// <param name="binaryDirectory">The folder of the executable, which can be read-only.</param>
+    /// <param name="userRoot">The folder of the user for the files of every application; empty when the system has none.</param>
+    /// <param name="userDataFolder">The value of <see cref="UserDataFolderKey"/>.</param>
+    /// <param name="applicationName">The name to use without <paramref name="userDataFolder"/>.</param>
+    internal static string GetDesktopDirectory(string name, string binaryDirectory, string userRoot, string? userDataFolder, string applicationName)
+    {
+        var portableDirectory = Path.Combine(binaryDirectory, name);
+        var directory = userDataFolder == PortableUserDataFolder || string.IsNullOrEmpty(userRoot)
+            ? portableDirectory
+            : Path.Combine(userRoot, string.IsNullOrEmpty(userDataFolder) ? applicationName : userDataFolder, name);
+
+        // Files next to the executable are the saves of a game made with Stride 4.5 or earlier, then updated in place.
+        // A cache holds nothing to keep.
+        if (directory != portableDirectory && name != CacheName && HoldsWritableFiles(portableDirectory))
+            return portableDirectory;
+
+        try
+        {
+            Directory.CreateDirectory(directory);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // This runs in a static constructor: an exception would stop an application that may never write there.
+            // One that does gets the error of its own write.
+        }
+        return directory;
+    }
+
+    /// <summary>
+    /// Gets the folder where the applications of the user keep files of the given kind.
+    /// </summary>
+    private static string GetUserRoot(string name)
+    {
+        // .NET has no special folder for caches: on Windows they go with the local data
+        if (name == CacheName && !OperatingSystem.IsWindows())
+        {
+            if (!OperatingSystem.IsMacOS() && Environment.GetEnvironmentVariable("XDG_CACHE_HOME") is { } cacheHome && Path.IsPathRooted(cacheHome))
+                return cacheHome;
+
+            var home = GetSpecialFolder(Environment.SpecialFolder.UserProfile);
+            if (home.Length == 0)
+                return home;
+            return OperatingSystem.IsMacOS() ? Path.Combine(home, "Library", "Caches") : Path.Combine(home, ".cache");
+        }
+
+        // Only Windows has roaming data. On Linux, ApplicationData is for configuration files (~/.config).
+        return GetSpecialFolder(name == RoamingName && OperatingSystem.IsWindows()
+            ? Environment.SpecialFolder.ApplicationData
+            : Environment.SpecialFolder.LocalApplicationData);
+
+        // DoNotVerify: the default option gives an empty path for a folder that doesn't exist yet
+        static string GetSpecialFolder(Environment.SpecialFolder folder) => Environment.GetFolderPath(folder, Environment.SpecialFolderOption.DoNotVerify);
+    }
+
+    private static string GetApplicationName()
+    {
+        // No entry assembly when a native program hosts .NET
+        return Assembly.GetEntryAssembly()?.GetName().Name
+            ?? Path.GetFileNameWithoutExtension(Environment.ProcessPath)
+            ?? "Stride";
+    }
+
+    private static bool HoldsWritableFiles(string directory)
+    {
+        try
+        {
+            if (!Directory.Exists(directory) || !Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories).Any())
+                return false;
+
+            using var probe = new FileStream(Path.Combine(directory, $"{Guid.NewGuid():N}.tmp"), FileMode.CreateNew, FileAccess.Write, FileShare.None, bufferSize: 1, FileOptions.DeleteOnClose);
+            return true;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
     }
 
     [UnconditionalSuppressMessage("SingleFile", "IL3000", Justification = "Falls back to Environment.ProcessPath when Location is empty.")]
